@@ -1,0 +1,118 @@
+[project]
+name = "qaoa-orbital-optimizer"
+version = "0.1.0"
+description = "QAOA vs classical benchmarks for spacecraft collision-avoidance and docking scheduling"
+license = { text = "MIT" }
+authors = [{ name = "Abdullah Ali" }]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    # API
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    # Quantum (exact pins: Qiskit APIs change often, see ARCHITECTURE §3.1 / S-02)
+    "qiskit==2.5.2",
+    "qiskit-algorithms==0.4.0",
+    "qiskit-optimization==0.7.0",
+    "qiskit-aer==0.17.2",
+    "qiskit-ibm-runtime==0.50.0",
+    # Graphs / numerics
+    "networkx>=3.3",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    # Orbital mechanics / data
+    "sgp4>=2.23",
+    "skyfield>=1.49",
+    "astropy>=6.0",
+    "astroquery>=0.4.7",
+    "spiceypy>=6.0",
+    # Classical solvers
+    "ortools>=9.10",
+    "pulp>=2.8",
+    "dwave-neal>=0.6",
+]
+
+[project.optional-dependencies]
+gurobi = ["gurobipy>=11.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.100",
+    "ruff>=0.6",
+    "black>=24.4",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+    "types-pyyaml",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app", "core"]
+
+# ---------------------------------------------------------------- tooling ---
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PL"]
+ignore = [
+    "E501",    # black owns line length
+    "PLR0913", # solver configs legitimately take many args
+    "PLR2004", # magic numbers are common in physics code
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "core"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/", "build/"]
+
+[[tool.mypy.overrides]]
+module = [
+    "qiskit.*", "qiskit_algorithms.*", "qiskit_optimization.*", "qiskit_aer.*",
+    "qiskit_ibm_runtime.*", "networkx.*", "scipy.*", "sgp4.*", "skyfield.*",
+    "astroquery.*", "spiceypy.*", "ortools.*", "pulp.*", "neal.*", "gurobipy.*",
+    "pandas.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers -m 'not hardware and not network'"
+markers = [
+    "hardware: requires IBM Quantum access (excluded from CI)",
+    "network: requires internet access (excluded from CI)",
+    "slow: long-running test",
+]
+
+[tool.coverage.run]
+source = ["app", "core"]
+branch = true
