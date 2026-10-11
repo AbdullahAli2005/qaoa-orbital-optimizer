@@ -1,0 +1,41 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+
+  # Use the project's own pinned tool versions (backend/uv.lock) instead of separate copies.
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run --directory backend ruff check --fix
+        language: system
+        types: [python]
+        files: ^backend/
+      - id: black
+        name: black
+        entry: uv run --directory backend black
+        language: system
+        types: [python]
+        files: ^backend/
+      - id: mypy
+        name: mypy
+        entry: uv run --directory backend mypy app core cli.py
+        language: system
+        types: [python]
+        files: ^backend/
+        pass_filenames: false
+      - id: eslint
+        name: eslint
+        entry: pnpm --dir frontend lint
+        language: system
+        files: ^frontend/src/.*\.(ts|tsx)$
+        pass_filenames: false
