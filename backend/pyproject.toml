@@ -76,12 +76,15 @@ extend-exclude = ["alembic"]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PL"]
 ignore = [
     "E501",    # black owns line length
+    "PLR0911", # dispatch functions (CLI) return per branch
+    "PLR0912", # validation-heavy functions branch a lot
     "PLR0913", # solver configs legitimately take many args
     "PLR2004", # magic numbers are common in physics code
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["PLR2004", "S101"]
+"tests/**" = ["PLR2004", "S101", "PLC0415"]
+"scripts/**" = ["PLC0415"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["app", "core"]

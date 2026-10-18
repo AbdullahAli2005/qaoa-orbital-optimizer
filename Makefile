@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend lint format typecheck bench gen-client docker-up docker-down
+.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend test-network lint format typecheck bench data-sample fixtures gen-client docker-up docker-down
 
 UV    ?= uv
 PNPM  ?= pnpm
@@ -30,6 +30,9 @@ test-frontend: ## Frontend unit tests
 
 test: test-backend test-frontend ## All tests
 
+test-network: ## Live checks against CelesTrak/Horizons/NAIF (needs internet)
+	cd backend && $(UV) run pytest -m network
+
 lint: ## Lint + format check + type check, both halves
 	cd backend && $(UV) run ruff check . && $(UV) run black --check . && $(UV) run mypy app core cli.py
 	cd frontend && $(PNPM) lint && $(PNPM) typecheck
@@ -39,6 +42,14 @@ format: ## Auto-format backend
 
 bench: ## Run a benchmark: make bench CONFIG=configs/experiments/p1_scaling.yaml
 	cd backend && $(UV) run python -m cli bench run --config ../$(CONFIG)
+
+data-sample: ## Fetch a starter data set into data/snapshots
+	cd backend && $(UV) run python -m cli data fetch celestrak --group stations
+	cd backend && $(UV) run python -m cli data fetch celestrak --group cosmos-1408-debris
+	cd backend && $(UV) run python -m cli data kernels --download earth
+
+fixtures: ## Regenerate committed offline test snapshots (needs internet)
+	cd backend && $(UV) run python scripts/refresh_fixtures.py
 
 gen-client: ## Regenerate the typed TS client from the backend OpenAPI schema
 	cd backend && $(UV) run python -c "import json; from app.main import app; print(json.dumps(app.openapi()))" > ../frontend/openapi.json

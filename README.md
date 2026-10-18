@@ -12,7 +12,7 @@ solvers, and benchmarks the two: approximation ratio, runtime, scaling, and nois
 > This is a benchmark study, not a claim of quantum advantage, and not an operational
 > conjunction-assessment tool.
 
-**Status:** early development (project setup done).
+**Status:** early development (project setup and data ingestion done).
 
 ## Stack
 
@@ -54,6 +54,37 @@ API docs: <http://localhost:8000/docs> · UI: <http://localhost:5173>
 | `make format` | Auto-fix backend formatting |
 | `make bench CONFIG=configs/experiments/p1_scaling.yaml` | Run a benchmark suite |
 | `make gen-client` | Regenerate the typed TS API client from OpenAPI |
+
+## Data
+
+Every fetch is stored as an immutable, dated snapshot under `data/snapshots/` with a
+manifest (request, fetch time, SHA-256 per file). Experiments reference snapshot ids, so
+results stay reproducible. A snapshot from today is reused instead of refetched, and if a
+source is down the newest existing snapshot is served and flagged as stale.
+
+```bash
+cd backend
+uv run python -m cli data fetch celestrak --group stations          # OMM/JSON (default)
+uv run python -m cli data fetch celestrak --norad 25544 48274 --label iss-css
+uv run python -m cli data fetch horizons --target iss --start 2026-10-17 --stop 2026-10-18 --step 10m
+uv run python -m cli data fetch donki --event GST --start 2024-05-01 --end 2024-05-31
+uv run python -m cli data fetch spacetrack --norad 25544             # needs SPACETRACK_USER/PASS
+uv run python -m cli data list
+uv run python -m cli data catalog snap_2026-10-18_celestrak_stations --type debris
+uv run python -m cli data verify
+uv run python -m cli data kernels --download earth                   # NAIF SPICE kernels
+```
+
+| Source | Used for | Access |
+|--------|----------|--------|
+| CelesTrak GP | Orbital elements (stations, Starlink, debris clouds) | Open |
+| Space-Track.org | Full catalog, historical element sets | Free account |
+| JPL Horizons | Reference ISS state vectors | Open |
+| NAIF SPICE | Time scales, Earth orientation, Sun position | Open |
+| NASA DONKI | Space-weather events | `NASA_API_KEY` (or `DEMO_KEY`) |
+
+OMM/JSON is the default element format: the TLE format cannot hold NORAD ids above 99999,
+so providers leave those objects out of TLE responses.
 
 ## Layout
 
