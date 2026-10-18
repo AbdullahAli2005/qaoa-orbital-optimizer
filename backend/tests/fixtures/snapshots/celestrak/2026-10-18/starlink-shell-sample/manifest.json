@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "snap_2026-10-18_celestrak_starlink-shell-sample",
+  "source": "celestrak",
+  "group": "starlink-shell-sample",
+  "date": "2026-10-18",
+  "fetched_at": "2026-10-18T17:09:38.772966Z",
+  "format": "omm_json",
+  "request": {
+    "url": "https://celestrak.org/NORAD/elements/gp.php",
+    "params": {
+      "GROUP": "active",
+      "FORMAT": "JSON"
+    }
+  },
+  "files": [
+    {
+      "name": "gp.json",
+      "sha256": "0307f682e6755f79b4f6a0d61d430259f4a896cb53d91a2954de726680dc9587",
+      "bytes": 59067
+    }
+  ],
+  "primary_file": "gp.json",
+  "n_objects": 120,
+  "extras": {
+    "derived_from": "snap_2026-10-18_celestrak_active",
+    "selection": "densest shell: inclination ~53 deg, perigee 460-470 km, lowest NORAD ids first",
+    "n_source_starlink": 11151,
+    "n_shell_objects": 4062
+  }
+}

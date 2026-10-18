@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "snap_2026-10-18_celestrak_stations-tle",
+  "source": "celestrak",
+  "group": "stations-tle",
+  "date": "2026-10-18",
+  "fetched_at": "2026-10-18T17:06:37.661890Z",
+  "format": "tle",
+  "request": {
+    "url": "https://celestrak.org/NORAD/elements/gp.php",
+    "params": {
+      "GROUP": "stations",
+      "FORMAT": "TLE"
+    }
+  },
+  "files": [
+    {
+      "name": "gp.tle",
+      "sha256": "71c78d6205660c2bdf1a0fd7f5455fc9bd0384d12fdcc401b7ba3d1d978d6a6e",
+      "bytes": 2856
+    }
+  ],
+  "primary_file": "gp.tle",
+  "n_objects": 17,
+  "extras": {
+    "n_invalid": 0,
+    "warnings": []
+  }
+}

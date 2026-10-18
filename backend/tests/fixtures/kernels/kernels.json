@@ -1,0 +1,8 @@
+{
+  "naif0012.tls": {
+    "bytes": 5257,
+    "fetched_at": "2026-10-18T17:08:38.610840+00:00",
+    "sha256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls"
+  }
+}

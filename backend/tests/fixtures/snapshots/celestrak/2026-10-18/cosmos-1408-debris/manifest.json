@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "snap_2026-10-18_celestrak_cosmos-1408-debris",
+  "source": "celestrak",
+  "group": "cosmos-1408-debris",
+  "date": "2026-10-18",
+  "fetched_at": "2026-10-18T17:07:01.768094Z",
+  "format": "omm_json",
+  "request": {
+    "url": "https://celestrak.org/NORAD/elements/gp.php",
+    "params": {
+      "GROUP": "cosmos-1408-debris",
+      "FORMAT": "JSON"
+    }
+  },
+  "files": [
+    {
+      "name": "gp.json",
+      "sha256": "c6b4ac90061acc045c2394b0e671a910e66fc9861cc18f6810cb2caf9f7085a3",
+      "bytes": 1280
+    }
+  ],
+  "primary_file": "gp.json",
+  "n_objects": 3,
+  "extras": {
+    "n_invalid": 0,
+    "warnings": []
+  }
+}
