@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "snap_2026-10-18_horizons_iss-20261018t0510-20261018t1710-10m",
+  "source": "horizons",
+  "group": "iss-20261018t0510-20261018t1710-10m",
+  "date": "2026-10-18",
+  "fetched_at": "2026-10-18T17:08:25.295051Z",
+  "format": "horizons_vectors",
+  "request": {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "params": {
+      "format": "json",
+      "COMMAND": "'-125544'",
+      "OBJ_DATA": "NO",
+      "MAKE_EPHEM": "YES",
+      "EPHEM_TYPE": "VECTORS",
+      "CENTER": "'500@399'",
+      "REF_PLANE": "FRAME",
+      "VEC_TABLE": "2",
+      "VEC_CORR": "NONE",
+      "OUT_UNITS": "KM-S",
+      "CSV_FORMAT": "YES",
+      "TIME_TYPE": "UT",
+      "START_TIME": "'2026-10-18 05:10:00'",
+      "STOP_TIME": "'2026-10-18 17:10:00'",
+      "STEP_SIZE": "'10m'"
+    }
+  },
+  "files": [
+    {
+      "name": "vectors.csv",
+      "sha256": "094d8e052117f38e0646dbf0b3d35e9943929ece08f309ccbb2a12a0ed9b1d19",
+      "bytes": 11805
+    },
+    {
+      "name": "horizons.txt",
+      "sha256": "88b29401653d9056170b4aae11f9426f43f7c562531cadc972f5a4c40caa4493",
+      "bytes": 19727
+    }
+  ],
+  "primary_file": "vectors.csv",
+  "n_objects": 1,
+  "extras": {
+    "target_id": "-125544",
+    "target_name": "International Space Station (spacecraft) (-125544)",
+    "center": "500@399",
+    "frame": "ICRF",
+    "time_scale": "UT",
+    "n_epochs": 73
+  }
+}
