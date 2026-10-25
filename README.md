@@ -12,7 +12,7 @@ solvers, and benchmarks the two: approximation ratio, runtime, scaling, and nois
 > This is a benchmark study, not a claim of quantum advantage, and not an operational
 > conjunction-assessment tool.
 
-**Status:** early development (project setup and data ingestion done).
+**Status:** early development (setup, data ingestion and orbital engine done).
 
 ## Stack
 
@@ -86,12 +86,32 @@ uv run python -m cli data kernels --download earth                   # NAIF SPIC
 OMM/JSON is the default element format: the TLE format cannot hold NORAD ids above 99999,
 so providers leave those objects out of TLE responses.
 
+## Orbital engine
+
+SGP4 propagation, frame conversion (TEME → GCRS/ITRS/geodetic), conjunction screening with
+an illustrative collision-probability proxy, and sunlight/eclipse and ground-station
+windows. All of it runs offline. Methods, validation results and limits are in
+[docs/orbital-engine.md](docs/orbital-engine.md).
+
+```bash
+cd backend
+uv run python -m cli orbit propagate snap_2026-10-18_celestrak_stations --norad 25544 --frame geodetic
+uv run python -m cli orbit conjunctions snap_2026-10-18_celestrak_visual --hours 72 --threshold-km 10
+uv run python -m cli orbit conjunctions snap_2026-10-18_celestrak_stations --primary 25544
+uv run python -m cli orbit windows snap_2026-10-18_celestrak_stations --norad 25544 --stations houston
+uv run python -m cli orbit validate --tle-snapshot <stations-id> --horizons-snapshot <horizons-id>
+```
+
+Commands default their start time to the snapshot's newest element-set epoch, so runs are
+reproducible. Add `--json` or `--out file.json` for machine-readable output.
+
 ## Layout
 
 ```
 backend/   FastAPI app (app/) and pure-Python core library (core/)
 frontend/  React dashboard
-configs/   Experiment YAML configs
+configs/   Experiment YAML configs, ground stations
+docs/      Method and validation notes
 data/      Dated data snapshots, SPICE kernels, generated instances (mostly gitignored)
 notebooks/ Exploration and figures
 ```
