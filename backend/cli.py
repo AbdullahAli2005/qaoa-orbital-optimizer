@@ -12,6 +12,10 @@ Examples::
     python -m cli data catalog snap_2026-10-18_celestrak_stations --type debris
     python -m cli data verify
     python -m cli data kernels --download time
+    python -m cli orbit propagate snap_2026-10-18_celestrak_stations --norad 25544 --frame geodetic
+    python -m cli orbit conjunctions snap_2026-10-18_celestrak_visual --hours 72 --threshold-km 10
+    python -m cli orbit windows snap_2026-10-18_celestrak_stations --norad 25544 --stations houston
+    python -m cli orbit validate --tle-snapshot <stations> --horizons-snapshot <horizons>
 """
 
 from __future__ import annotations
@@ -24,6 +28,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+import cli_orbit
 from app.config import Settings, get_settings
 from core.ingestion import (
     Catalog,
@@ -272,6 +277,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="SET_OR_NAME",
         help=f"a kernel set ({', '.join(KERNEL_SETS)}) or a kernel file name",
     )
+    cli_orbit.add_parser(sub)
     return parser
 
 
@@ -289,6 +295,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     store = SnapshotStore(args.snapshots_dir or settings.snapshots_dir)
     try:
+        if args.command == "orbit":
+            return cli_orbit.run(args, store)
         match args.data_command:
             case "fetch":
                 return _fetch(args, settings, store)
