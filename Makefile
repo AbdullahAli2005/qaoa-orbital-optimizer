@@ -34,7 +34,7 @@ test-network: ## Live checks against CelesTrak/Horizons/NAIF (needs internet)
 	cd backend && $(UV) run pytest -m network
 
 lint: ## Lint + format check + type check, both halves
-	cd backend && $(UV) run ruff check . && $(UV) run black --check . && $(UV) run mypy app core cli.py
+	cd backend && $(UV) run ruff check . && $(UV) run black --check . && $(UV) run mypy app core cli.py cli_orbit.py
 	cd frontend && $(PNPM) lint && $(PNPM) typecheck
 
 format: ## Auto-format backend

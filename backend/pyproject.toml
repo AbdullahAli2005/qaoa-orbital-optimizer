@@ -79,7 +79,11 @@ ignore = [
     "PLR0911", # dispatch functions (CLI) return per branch
     "PLR0912", # validation-heavy functions branch a lot
     "PLR0913", # solver configs legitimately take many args
+    "PLR0915", # long numerical pipelines read better as one function
+    "PLR0917", # (same) positional args in internal numerical helpers
     "PLR2004", # magic numbers are common in physics code
+    "RUF002",  # math notation (σ, α, −, ×) is intentional in physics docstrings
+    "RUF003",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -101,7 +105,7 @@ module = [
     "qiskit.*", "qiskit_algorithms.*", "qiskit_optimization.*", "qiskit_aer.*",
     "qiskit_ibm_runtime.*", "networkx.*", "scipy.*", "sgp4.*", "skyfield.*",
     "astroquery.*", "spiceypy.*", "ortools.*", "pulp.*", "neal.*", "gurobipy.*",
-    "pandas.*",
+    "pandas.*", "erfa.*",
 ]
 ignore_missing_imports = true
 
