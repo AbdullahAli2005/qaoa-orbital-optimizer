@@ -12,7 +12,7 @@ solvers, and benchmarks the two: approximation ratio, runtime, scaling, and nois
 > This is a benchmark study, not a claim of quantum advantage, and not an operational
 > conjunction-assessment tool.
 
-**Status:** early development (setup, data ingestion and orbital engine done).
+**Status:** early development (setup, data ingestion, orbital engine and problem formulations done).
 
 ## Stack
 
@@ -104,6 +104,26 @@ uv run python -m cli orbit validate --tle-snapshot <stations-id> --horizons-snap
 
 Commands default their start time to the snapshot's newest element-set epoch, so runs are
 reproducible. Add `--json` or `--out file.json` for machine-readable output.
+
+## Problem instances
+
+Screened conjunctions become a weighted vertex cover (P1: which satellites maneuver), and
+synthetic visiting vehicles plus the station's real lighting/ground contact become a
+weighted independent set (P2: docking schedule). Both map to slack-free QUBO/Ising
+Hamiltonians (qubits = graph nodes). See
+[docs/problem-formulations.md](docs/problem-formulations.md).
+
+```bash
+cd backend
+uv run python -m cli problem p1 snap_2026-10-18_celestrak_starlink-shell-sample --target-qubits 14 --save
+uv run python -m cli problem p2 --vehicles 3 --seed 1 --snapshot-id snap_2026-10-18_celestrak_stations --save
+uv run python -m cli problem synthetic --kind max_independent_set --family regular --n 12 --seed 4 --save
+uv run python -m cli problem list
+uv run python -m cli problem check <instance-id>     # exhaustive penalty/optimum check (n <= 22)
+uv run python -m cli problem show <instance-id> --qubo --ising
+```
+
+Instances are saved to `data/instances/<id>.json`; the id is a content hash.
 
 ## Layout
 

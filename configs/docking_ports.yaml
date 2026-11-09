@@ -1,0 +1,53 @@
+# P2 docking model — ILLUSTRATIVE ONLY, not a real ISS operations model.
+# Port names loosely follow ISS docking/berthing locations; compatibility, corridors and
+# timing rules are simplified so the scheduling problem has realistic *structure*.
+
+station:
+  name: ISS
+  norad_id: 25544
+
+horizon_hours: 48
+slot_minutes: 90 # ~one ISS orbit per slot
+
+ports:
+  - name: fwd # Harmony forward (IDA-2)
+    corridor: v-bar
+    accepts: [crew, cargo]
+  - name: zenith # Harmony zenith (IDA-3)
+    corridor: r-bar # radial approach (shared with nadir in this simplified model)
+    accepts: [crew, cargo]
+  - name: nadir # Unity/Node-1 nadir (CBM, robotic-arm berthing)
+    corridor: r-bar
+    accepts: [cargo]
+  - name: aft # Zvezda aft
+    corridor: v-bar-aft
+    accepts: [cargo]
+
+# A port is busy for the vehicle's dwell plus this many slots (undocking, reconfiguration).
+port_turnaround_slots: 1
+# Two arrivals on the same approach corridor must be at least this many slots apart.
+corridor_separation_slots: 2
+
+arrival_constraints:
+  # Rules are checked over the first N minutes of a slot (final approach + capture).
+  arrival_window_minutes: 15
+  # Fraction of the arrival window the station must be sunlit (visual approach monitoring).
+  min_sunlit_fraction: 0.5
+  # Require some ground-station contact during the arrival window.
+  require_ground_contact: false
+
+# Earlier arrivals within a vehicle's window are worth up to this fraction more
+# (keeps optimal schedules unique and prefers on-time arrivals).
+earliness_bonus: 0.1
+
+vehicle_classes:
+  crew:
+    share: 0.35 # probability a generated vehicle is crewed
+    priority: [8, 10] # integer range, inclusive
+    dwell_slots: [4, 8]
+    window_slots: [2, 4] # length of the allowed arrival window
+  cargo:
+    share: 0.65
+    priority: [3, 6]
+    dwell_slots: [3, 10]
+    window_slots: [2, 5]
