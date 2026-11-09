@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 import cli_orbit
+import cli_problem
 from app.config import Settings, get_settings
 from core.ingestion import (
     Catalog,
@@ -48,6 +49,7 @@ from core.ingestion.celestrak import KNOWN_GROUPS
 from core.ingestion.nasa_open import DONKI_EVENTS, DonkiClient
 from core.ingestion.spacetrack import SpaceTrackClient, SpaceTrackFormat
 from core.ingestion.spice import KERNEL_SETS, KERNELS, KernelManager
+from core.problems.base import ProblemBuildError
 from core.utils import configure_logging, library_versions
 
 
@@ -278,6 +280,7 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"a kernel set ({', '.join(KERNEL_SETS)}) or a kernel file name",
     )
     cli_orbit.add_parser(sub)
+    cli_problem.add_parser(sub)
     return parser
 
 
@@ -297,6 +300,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "orbit":
             return cli_orbit.run(args, store)
+        if args.command == "problem":
+            return cli_problem.run(args, store, settings)
         match args.data_command:
             case "fetch":
                 return _fetch(args, settings, store)
@@ -310,7 +315,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return _catalog(args, store)
             case "kernels":
                 return _kernels(args, settings)
-    except IngestionError as exc:
+    except (IngestionError, ProblemBuildError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     raise AssertionError(args.data_command)
