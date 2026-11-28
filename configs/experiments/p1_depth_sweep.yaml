@@ -1,0 +1,32 @@
+# E1 — QAOA depth sweep on real collision-avoidance (P1) instances.
+# Snapshots: the committed offline fixture, so this runs anywhere. For fresh data, fetch a
+# snapshot (python -m cli data fetch celestrak --group starlink) and point `snapshot` /
+# `snapshots_dir` at it.
+name: p1_depth_sweep
+description: >
+  E1: approximation ratio, success probability and energy gap vs QAOA depth p = 1..5 on
+  P1 vertex-cover instances (8-12 qubits) extracted from a real Starlink conjunction graph.
+seeds: [0, 1, 2, 3, 4]
+instances:
+  - kind: p1
+    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
+    snapshots_dir: backend/tests/fixtures/snapshots
+    screening: {hours: 72, threshold_km: 10, step_s: 30}
+    sizes: [8, 10, 12]
+    extraction: [bfs]
+    extraction_seeds: [0, 1, 2, 3, 4, 5, 6]
+solvers:
+  - name: cpsat
+    seeds: [0]
+  - name: qaoa
+    label: "qaoa-p{p}"
+    config: {optimizer: COBYLA, maxiter: 500}
+    grid: {p: [1, 2, 3, 4, 5]}
+options: {workers: 4, timeout_s: 1800}
+report:
+  group_by: [solver_label, p, n_qubits]
+  figures:
+    - {name: ratio_vs_p, x: p, y: approx_ratio, hue: n_qubits, where: {solver: qaoa}}
+    - {name: success_vs_p, x: p, y: success_probability, hue: n_qubits, where: {solver: qaoa}}
+    - {name: energy_gap_vs_p, x: p, y: energy_gap, hue: n_qubits, where: {solver: qaoa}}
+    - {name: gates_vs_p, x: p, y: two_qubit_gates, hue: n_qubits, where: {solver: qaoa}}

@@ -1,0 +1,40 @@
+# E6 — QAOA under increasing hardware noise.
+name: noise_study
+description: >
+  E6: QAOA p = 2 optimized and sampled under depolarizing noise of increasing two-qubit
+  error rate (readout 2 %), plus the ideal statevector reference and a calibrated IBM
+  device model (FakeBrisbane, with routing) on small P1 instances.
+seeds: [0, 1, 2]
+instances:
+  - kind: p1
+    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
+    snapshots_dir: backend/tests/fixtures/snapshots
+    sizes: [6, 8]
+    extraction_seeds: [0, 1, 2, 3]
+solvers:
+  - name: cpsat
+    seeds: [0]
+  - name: qaoa
+    label: ideal-p2
+    config: {p: 2, maxiter: 300}
+  - name: qaoa
+    label: "noisy-p2err{noise_p2}"
+    config:
+      p: 2
+      backend: aer_noisy
+      optimizer: SPSA
+      maxiter: 100
+      shots: 2000
+      final_shots: 8000
+      noise: {p1: 0.001, readout: 0.02}
+    grid: {noise.p2: [0.0, 0.005, 0.01, 0.02, 0.05]}
+  - name: qaoa
+    label: device-fake_brisbane
+    config: {p: 2, backend: fake_backend, optimize_on: statevector, final_shots: 8000}
+options: {workers: 4, timeout_s: 3600}
+report:
+  group_by: [solver_label, n_qubits]
+  figures:
+    - {name: success_vs_noise, x: noise.p2, y: success_probability, hue: n_qubits, where: {solver: qaoa}}
+    - {name: feasibility_vs_noise, x: noise.p2, y: feasibility_rate, hue: n_qubits, where: {solver: qaoa}}
+    - {name: gap_vs_noise, x: noise.p2, y: energy_gap, hue: n_qubits, where: {solver: qaoa}}

@@ -1,0 +1,33 @@
+# Tiny end-to-end check of the benchmark pipeline (runs in well under a minute).
+name: smoke
+description: >
+  Pipeline smoke test: small synthetic vertex-cover and independent-set instances,
+  classical baselines and QAOA at p = 1, 2.
+seeds: [0, 1]
+instances:
+  - kind: synthetic
+    problem: vertex_cover
+    family: erdos_renyi
+    sizes: [6, 8]
+    seeds: [0, 1]
+    params: {p: 0.4}
+  - kind: synthetic
+    problem: max_independent_set
+    family: regular
+    sizes: [8]
+    seeds: [0]
+    params: {d: 3}
+solvers:
+  - name: cpsat
+    seeds: [0]          # deterministic: one seed is enough
+  - name: greedy
+    seeds: [0]
+  - name: simulated_annealing
+    config: {num_reads: 20, num_sweeps: 100}
+  - name: qaoa
+    label: "qaoa-p{p}"
+    config: {maxiter: 40, compute_metrics: false}
+    grid: {p: [1, 2]}
+options:
+  workers: 2
+  timeout_s: 120

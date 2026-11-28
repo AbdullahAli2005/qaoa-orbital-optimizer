@@ -1,0 +1,27 @@
+# E4 — classical optimizer x initialization strategy for QAOA.
+name: optimizer_study
+description: >
+  E4: COBYLA vs SPSA vs L-BFGS-B, crossed with linear-ramp / random / INTERP initialization,
+  for QAOA p = 3 on P1 instances; tracks quality and objective evaluations.
+seeds: [0, 1, 2, 3, 4]
+instances:
+  - kind: p1
+    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
+    snapshots_dir: backend/tests/fixtures/snapshots
+    sizes: [10, 12]
+    extraction_seeds: [0, 1, 2, 3, 4]
+solvers:
+  - name: cpsat
+    seeds: [0]
+  - name: qaoa
+    label: "{optimizer}-{init}"
+    config: {p: 3, maxiter: 400}
+    grid:
+      optimizer: [COBYLA, SPSA, L-BFGS-B]
+      init: [linear_ramp, random, interp]
+options: {workers: 4, timeout_s: 1800}
+report:
+  group_by: [optimizer, init]
+  figures:
+    - {name: success_by_optimizer, kind: bar, x: solver_label, y: success_probability, where: {solver: qaoa}}
+    - {name: evals_by_optimizer, kind: bar, x: solver_label, y: n_evals, where: {solver: qaoa}}

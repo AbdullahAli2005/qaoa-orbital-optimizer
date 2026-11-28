@@ -1,0 +1,29 @@
+# E3 (P2) — docking-schedule scaling, with lighting/ground contact from the ISS orbit.
+name: p2_scaling
+description: >
+  E3 for P2: synthetic visiting-vehicle scenarios (2-4 vehicles) on the illustrative ISS
+  port model, arrival windows constrained by real ISS lighting; 8-20 qubits.
+seeds: [0, 1, 2, 3, 4]
+instances:
+  - kind: p2
+    vehicles: [2, 3, 4]
+    scenario_seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    snapshot: snap_2026-10-18_celestrak_stations
+    snapshots_dir: backend/tests/fixtures/snapshots
+    target_qubits: [8, 12, 16, 20]
+solvers:
+  - name: cpsat
+    seeds: [0]
+  - name: greedy
+    seeds: [0]
+  - name: simulated_annealing
+    config: {num_reads: 100, num_sweeps: 1000}
+  - name: qaoa
+    label: qaoa-p3
+    config: {p: 3, maxiter: 400}
+  - name: warm_start_qaoa
+    label: warm-p3
+    config: {p: 3, maxiter: 400}
+options: {workers: 4, timeout_s: 3600}
+report:
+  group_by: [solver_label, n_qubits]

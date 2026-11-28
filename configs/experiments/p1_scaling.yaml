@@ -1,0 +1,35 @@
+# E3 — scaling with problem size on P1 (classical and quantum).
+name: p1_scaling
+description: >
+  E3: solution quality and cost vs size (6-20 qubits) on P1 instances for exact, heuristic
+  and QAOA solvers. QAOA runs on the exact statevector simulator.
+seeds: [0, 1, 2, 3, 4]
+instances:
+  - kind: p1
+    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
+    snapshots_dir: backend/tests/fixtures/snapshots
+    sizes: [6, 8, 10, 12, 14, 16, 18, 20]
+    extraction_seeds: [0, 1, 2, 3, 4]
+solvers:
+  - name: cpsat
+    seeds: [0]
+  - name: pulp_cbc
+    seeds: [0]
+  - name: greedy
+    seeds: [0]
+  - name: simulated_annealing
+    config: {num_reads: 100, num_sweeps: 1000}
+  - name: qaoa
+    label: qaoa-p3
+    config: {p: 3, maxiter: 400}
+  - name: warm_start_qaoa
+    label: warm-p3
+    config: {p: 3, maxiter: 400}
+options: {workers: 4, timeout_s: 3600}
+report:
+  group_by: [solver_label, n_qubits]
+  figures:
+    - {name: ratio_vs_n, x: n_qubits, y: approx_ratio}
+    - {name: success_vs_n, x: n_qubits, y: success_probability}
+    - {name: time_vs_n, x: n_qubits, y: wall_time_s, logy: true}
+    - {name: gates_vs_n, x: n_qubits, y: two_qubit_gates, where: {solver: [qaoa, warm_start_qaoa]}}
