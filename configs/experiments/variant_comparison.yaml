@@ -1,0 +1,40 @@
+# E2 — vanilla vs CVaR vs warm-start QAOA on P1 and P2 instances.
+name: variant_comparison
+description: >
+  E2: vanilla QAOA vs CVaR-QAOA (alpha 0.1/0.25/0.5) vs warm-start QAOA at p = 2, 3 on real
+  P1 conjunction graphs and P2 docking schedules.
+seeds: [0, 1, 2, 3, 4]
+instances:
+  - kind: p1
+    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
+    snapshots_dir: backend/tests/fixtures/snapshots
+    sizes: [10, 12]
+    extraction_seeds: [0, 1, 2, 3, 4]
+  - kind: p2
+    vehicles: [3]
+    scenario_seeds: [0, 1, 2, 3, 4]
+    snapshot: snap_2026-10-18_celestrak_stations
+    snapshots_dir: backend/tests/fixtures/snapshots
+    target_qubits: [12]
+solvers:
+  - name: cpsat
+    seeds: [0]
+  - name: qaoa
+    label: "vanilla-p{p}"
+    config: {maxiter: 400}
+    grid: {p: [2, 3]}
+  - name: cvar_qaoa
+    label: "cvar{alpha}-p{p}"
+    config: {maxiter: 400}
+    grid: {p: [2, 3], alpha: [0.1, 0.25, 0.5]}
+  - name: warm_start_qaoa
+    label: "warm-p{p}"
+    config: {maxiter: 400}
+    grid: {p: [2, 3]}
+options: {workers: 4, timeout_s: 1800}
+report:
+  group_by: [solver_label, source]
+  figures:
+    - {name: success_by_variant, kind: bar, x: solver_label, y: success_probability, where: {solver: [qaoa, cvar_qaoa, warm_start_qaoa]}}
+    - {name: ratio_by_variant, kind: box, x: solver_label, y: approx_ratio, where: {solver: [qaoa, cvar_qaoa, warm_start_qaoa]}}
+    - {name: gap_by_variant, kind: bar, x: solver_label, y: energy_gap, where: {solver: [qaoa, cvar_qaoa, warm_start_qaoa]}}

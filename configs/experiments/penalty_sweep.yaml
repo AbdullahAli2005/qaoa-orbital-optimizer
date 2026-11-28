@@ -1,0 +1,35 @@
+# E8 — penalty sensitivity, including multipliers below the feasibility bound (P <= max w).
+name: penalty_sweep
+description: >
+  E8: QUBO penalty P = multiplier x max weight, multiplier from 0.5 (below the bound, the
+  QUBO ground state may be infeasible) to 8. Shows feasibility loss below the bound and the
+  flattening of the landscape for large penalties.
+seeds: [0, 1, 2, 3, 4]
+instances:
+  - kind: p1
+    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
+    snapshots_dir: backend/tests/fixtures/snapshots
+    sizes: [8, 10]
+    extraction_seeds: [0, 1, 2, 3, 4]
+    penalty_multipliers: [0.5, 0.9, 1.1, 1.5, 2.0, 4.0, 8.0]
+  - kind: synthetic
+    problem: max_independent_set
+    family: erdos_renyi
+    sizes: [10]
+    seeds: [0, 1, 2, 3, 4]
+    params: {p: 0.3}
+    penalty_multipliers: [0.5, 0.9, 1.1, 1.5, 2.0, 4.0, 8.0]
+solvers:
+  - name: cpsat
+    seeds: [0]
+  - name: simulated_annealing
+    config: {num_reads: 100, num_sweeps: 1000}
+  - name: qaoa
+    label: qaoa-p3
+    config: {p: 3, maxiter: 400}
+options: {workers: 4, timeout_s: 1800}
+report:
+  group_by: [solver_label, source, penalty_multiplier]
+  figures:
+    - {name: success_vs_penalty, x: penalty_multiplier, y: success_probability, hue: solver_label, where: {solver: [qaoa, simulated_annealing]}}
+    - {name: feasibility_vs_penalty, x: penalty_multiplier, y: feasibility_rate, hue: solver_label, where: {solver: [qaoa, simulated_annealing]}}

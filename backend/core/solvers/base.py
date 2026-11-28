@@ -146,6 +146,10 @@ class Solver(ABC, Generic[C]):
     def _limit(self) -> int | None:
         return self.max_qubits
 
+    def qubit_limit(self) -> int | None:
+        """Largest instance this configured solver accepts (``None`` = unlimited)."""
+        return self._limit()
+
     def solve(self, problem: GraphProblem, seed: int = 0) -> SolveResult:
         ok, reason = self.availability()
         if not ok:
