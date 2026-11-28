@@ -12,7 +12,7 @@ solvers, and benchmarks the two: approximation ratio, runtime, scaling, and nois
 > This is a benchmark study, not a claim of quantum advantage, and not an operational
 > conjunction-assessment tool.
 
-**Status:** early development (setup, data ingestion, orbital engine, problem formulations and classical solvers done).
+**Status:** early development (data → orbital engine → problems → classical and quantum solvers → benchmark engine done; API and dashboard next).
 
 ## Stack
 
@@ -52,7 +52,8 @@ API docs: <http://localhost:8000/docs> · UI: <http://localhost:5173>
 | `make test` | Backend (pytest) + frontend (Vitest) tests |
 | `make lint` | ruff, black, mypy, eslint, tsc |
 | `make format` | Auto-fix backend formatting |
-| `make bench CONFIG=configs/experiments/p1_scaling.yaml` | Run a benchmark suite |
+| `make bench CONFIG=configs/experiments/p1_scaling.yaml` | Run (or resume) a benchmark experiment |
+| `make bench-smoke` | Tiny end-to-end benchmark with report |
 | `make gen-client` | Regenerate the typed TS API client from OpenAPI |
 
 ## Data
@@ -140,12 +141,46 @@ uv run python -m cli solve <instance-id> --solver simulated_annealing --set num_
 
 Gurobi is optional: `uv sync --extra gurobi` and set `GUROBI_ENABLED=true`.
 
+## Quantum solvers
+
+QAOA in three variants (`qaoa`, `cvar_qaoa`, `warm_start_qaoa`) on five backends: exact
+statevector, ideal and noisy Aer, an IBM device's noise model, and IBM hardware via Qiskit
+Runtime (or its local fake twin as a dry run). See [docs/quantum-solvers.md](docs/quantum-solvers.md).
+
+```bash
+cd backend
+uv run python -m cli solve <instance-id> --solver qaoa --set p=3 optimizer=COBYLA
+uv run python -m cli solve <instance-id> --solver warm_start_qaoa --set p=2 backend=aer_noisy
+uv run python -m cli solve <instance-id> --compare        # classical + quantum side by side
+uv run python scripts/ibm_run.py                          # E7 dry run (offline, fake_brisbane)
+```
+
+Real hardware: set `IBM_QUANTUM_TOKEN` in `.env`, then `python scripts/ibm_run.py --real --device <name>`.
+
+## Benchmarks
+
+Experiments are YAML files (`configs/experiments/`): instances × solver variants × seeds.
+The runner resumes interrupted runs, isolates each run in a worker process with a hard
+timeout, cross-checks optima against brute force, and reports confidence intervals from a
+cluster bootstrap over instances. See [docs/benchmarking.md](docs/benchmarking.md).
+
+```bash
+make bench-smoke                                              # ~1 minute end to end
+make bench CONFIG=configs/experiments/p1_depth_sweep.yaml     # E1 depth sweep
+make bench-report CONFIG=configs/experiments/p1_depth_sweep.yaml
+```
+
+Shipped experiments cover E1 (depth), E2 (variants), E3 (scaling, P1 and P2), E4
+(optimizers), E5 (real vs random graphs), E6 (noise) and E8 (penalty). Results go to
+`results/<name>-<hash>/` with a manifest of library versions and the git commit.
+
 ## Layout
 
 ```
 backend/   FastAPI app (app/) and pure-Python core library (core/)
 frontend/  React dashboard
-configs/   Experiment YAML configs, ground stations
+configs/   Experiment YAML configs, ground stations, docking ports
+results/   Benchmark outputs (gitignored)
 docs/      Method and validation notes
 data/      Dated data snapshots, SPICE kernels, generated instances (mostly gitignored)
 notebooks/ Exploration and figures

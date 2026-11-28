@@ -28,7 +28,7 @@ repos:
         files: ^backend/
       - id: mypy
         name: mypy
-        entry: uv run --directory backend mypy app core cli.py cli_orbit.py cli_problem.py cli_solve.py
+        entry: uv run --directory backend mypy app core cli.py cli_orbit.py cli_problem.py cli_solve.py cli_bench.py
         language: system
         types: [python]
         files: ^backend/

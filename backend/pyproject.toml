@@ -26,6 +26,9 @@ dependencies = [
     "numpy>=1.26",
     "scipy>=1.13",
     "pandas>=2.2",
+    # Benchmarks
+    "matplotlib>=3.8",
+    "pebble>=5.0",  # process pool with per-task hard timeouts
     # Orbital mechanics / data
     "sgp4>=2.23",
     "skyfield>=1.49",
@@ -105,7 +108,7 @@ module = [
     "qiskit.*", "qiskit_algorithms.*", "qiskit_optimization.*", "qiskit_aer.*",
     "qiskit_ibm_runtime.*", "networkx.*", "scipy.*", "sgp4.*", "skyfield.*",
     "astroquery.*", "spiceypy.*", "ortools.*", "pulp.*", "neal.*", "gurobipy.*",
-    "pandas.*", "erfa.*",
+    "pandas.*", "erfa.*", "matplotlib.*", "pebble.*",
 ]
 ignore_missing_imports = true
 

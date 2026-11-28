@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend test-network lint format typecheck bench data-sample fixtures gen-client docker-up docker-down
+.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend test-network lint format typecheck bench bench-smoke bench-report data-sample fixtures ibm-dry-run gen-client docker-up docker-down
 
 UV    ?= uv
 PNPM  ?= pnpm
@@ -34,7 +34,7 @@ test-network: ## Live checks against CelesTrak/Horizons/NAIF (needs internet)
 	cd backend && $(UV) run pytest -m network
 
 lint: ## Lint + format check + type check, both halves
-	cd backend && $(UV) run ruff check . && $(UV) run black --check . && $(UV) run mypy app core cli.py cli_orbit.py cli_problem.py cli_solve.py
+	cd backend && $(UV) run ruff check . && $(UV) run black --check . && $(UV) run mypy app core cli.py cli_orbit.py cli_problem.py cli_solve.py cli_bench.py
 	cd frontend && $(PNPM) lint && $(PNPM) typecheck
 
 format: ## Auto-format backend
@@ -43,6 +43,12 @@ format: ## Auto-format backend
 bench: ## Run a benchmark: make bench CONFIG=configs/experiments/p1_scaling.yaml
 	cd backend && $(UV) run python -m cli bench run --config ../$(CONFIG)
 
+bench-smoke: ## Tiny end-to-end benchmark (about a minute) with report
+	cd backend && $(UV) run python -m cli bench run --config ../configs/experiments/smoke.yaml --report
+
+bench-report: ## Aggregate + figures for an experiment: make bench-report CONFIG=configs/experiments/...
+	cd backend && $(UV) run python -m cli bench report ../$(CONFIG)
+
 data-sample: ## Fetch a starter data set into data/snapshots
 	cd backend && $(UV) run python -m cli data fetch celestrak --group stations
 	cd backend && $(UV) run python -m cli data fetch celestrak --group cosmos-1408-debris
@@ -50,6 +56,9 @@ data-sample: ## Fetch a starter data set into data/snapshots
 
 fixtures: ## Regenerate committed offline test snapshots (needs internet)
 	cd backend && $(UV) run python scripts/refresh_fixtures.py
+
+ibm-dry-run: ## E7 hardware workflow on a local fake IBM device (offline)
+	cd backend && $(UV) run python scripts/ibm_run.py
 
 gen-client: ## Regenerate the typed TS client from the backend OpenAPI schema
 	cd backend && $(UV) run python -c "import json; from app.main import app; print(json.dumps(app.openapi()))" > ../frontend/openapi.json
