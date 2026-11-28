@@ -12,7 +12,7 @@ solvers, and benchmarks the two: approximation ratio, runtime, scaling, and nois
 > This is a benchmark study, not a claim of quantum advantage, and not an operational
 > conjunction-assessment tool.
 
-**Status:** early development (setup, data ingestion, orbital engine and problem formulations done).
+**Status:** early development (setup, data ingestion, orbital engine, problem formulations and classical solvers done).
 
 ## Stack
 
@@ -124,6 +124,21 @@ uv run python -m cli problem show <instance-id> --qubo --ising
 ```
 
 Instances are saved to `data/instances/<id>.json`; the id is a content hash.
+
+## Classical solvers
+
+Six baselines behind one interface: brute force (ground truth), OR-Tools CP-SAT (primary
+exact), PuLP + CBC (secondary exact), Gurobi (optional), greedy, and simulated annealing on
+the same QUBO that QAOA uses. See [docs/classical-solvers.md](docs/classical-solvers.md).
+
+```bash
+cd backend
+uv run python -m cli solvers
+uv run python -m cli solve <instance-id> --compare            # every available solver + ratios
+uv run python -m cli solve <instance-id> --solver simulated_annealing --set num_reads=200
+```
+
+Gurobi is optional: `uv sync --extra gurobi` and set `GUROBI_ENABLED=true`.
 
 ## Layout
 
