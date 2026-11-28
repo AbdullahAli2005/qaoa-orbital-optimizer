@@ -22,10 +22,13 @@ def test_registry() -> None:
     assert solver_names() == [
         "brute_force",
         "cpsat",
+        "cvar_qaoa",
         "greedy",
         "gurobi",
         "pulp_cbc",
+        "qaoa",
         "simulated_annealing",
+        "warm_start_qaoa",
     ]
     with pytest.raises(KeyError, match="unknown solver"):
         get_solver("nope")

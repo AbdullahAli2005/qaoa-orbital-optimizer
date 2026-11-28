@@ -52,7 +52,21 @@ def test_compare_writes_json(
     instance: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     out_file = tmp_path / "cmp.json"
-    code, out, _ = run(capsys, "solve", str(instance), "--compare", "--out", str(out_file))
+    code, out, _ = run(
+        capsys,
+        "solve",
+        str(instance),
+        "--compare",
+        "--out",
+        str(out_file),
+        "--solvers",
+        "brute_force",
+        "cpsat",
+        "pulp_cbc",
+        "gurobi",
+        "greedy",
+        "simulated_annealing",
+    )
     data = json.loads(out_file.read_text())
     assert code == 0 and "wrote" in out
     names = {r["solver"] for r in data["results"]}
