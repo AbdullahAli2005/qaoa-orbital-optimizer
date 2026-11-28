@@ -111,7 +111,7 @@ class Qubo:
         v = bits_to_array(x) if isinstance(x, str) else np.asarray(x, dtype=np.float64)
         return float(self.offset + v @ self.linear + v @ self.quadratic @ v)
 
-    def energies(self, xs: NDArray[np.integer]) -> FloatArray:
+    def energies(self, xs: NDArray[Any]) -> FloatArray:
         """Vectorized energies for a ``(k, n)`` batch of solutions."""
         v = np.asarray(xs, dtype=np.float64)
         quad = np.einsum("ki,ij,kj->k", v, self.quadratic, v)
