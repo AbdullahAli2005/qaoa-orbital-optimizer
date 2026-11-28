@@ -1,4 +1,4 @@
-"""``python -m cli solvers`` and ``python -m cli solve ...`` (Phase 4: classical solvers)."""
+"""``python -m cli solvers`` and ``python -m cli solve ...`` (classical and quantum solvers)."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from typing import Any
 from app.config import Settings
 from core.problems import GraphProblem, load_instance
 from core.solvers import (
+    Solver,
     SolverError,
     SolveResult,
     approximation_ratio,
@@ -17,7 +18,17 @@ from core.solvers import (
     solver_catalog,
 )
 
-DEFAULT_COMPARE = ("brute_force", "cpsat", "pulp_cbc", "gurobi", "greedy", "simulated_annealing")
+DEFAULT_COMPARE = (
+    "brute_force",
+    "cpsat",
+    "pulp_cbc",
+    "gurobi",
+    "greedy",
+    "simulated_annealing",
+    "qaoa",
+    "cvar_qaoa",
+    "warm_start_qaoa",
+)
 
 
 def _parse_settings(pairs: list[str] | None) -> dict[str, Any]:
@@ -41,6 +52,22 @@ def _resolve(ref: str, settings: Settings, instances_dir: Path | None) -> GraphP
     if not path.is_file():
         raise SystemExit(f"error: no instance file or id {ref!r}")
     return load_instance(path)
+
+
+def make_solver(name: str, config: dict[str, Any], settings: Settings) -> Solver[Any]:
+    """Build a solver; real IBM hardware gets a Runtime service from ``IBM_QUANTUM_TOKEN``.
+
+    Credentials are passed to the solver object, never stored in its (recorded) config.
+    """
+    solver = get_solver(name, config)
+    cfg = solver.config.model_dump()
+    target = str(cfg.get("ibm_backend") or "")
+    if cfg.get("backend") == "ibm_runtime" and not target.lower().startswith("fake"):
+        from core.solvers.quantum.backends import runtime_service  # noqa: PLC0415
+
+        secret = settings.ibm_quantum_token
+        solver.service = runtime_service(secret.get_secret_value() if secret else None)  # type: ignore[attr-defined]
+    return solver
 
 
 def _enabled(settings: Settings) -> dict[str, bool]:
@@ -85,7 +112,7 @@ def _solve(args: argparse.Namespace, settings: Settings) -> int:
     if not args.compare:
         if not args.solver:
             raise SystemExit("error: give --solver NAME or --compare")
-        result = get_solver(args.solver, config).solve(problem, seed=args.seed)
+        result = make_solver(args.solver, config, settings).solve(problem, seed=args.seed)
         if args.json or args.out:
             _dump(result.model_dump(mode="json"), args.out)
         else:
@@ -100,7 +127,9 @@ def _solve(args: argparse.Namespace, settings: Settings) -> int:
     skipped: dict[str, str] = {}
     for name in names:
         try:
-            results.append(get_solver(name, config.get(name, {})).solve(problem, seed=args.seed))
+            results.append(
+                make_solver(name, config.get(name, {}), settings).solve(problem, seed=args.seed)
+            )
         except SolverError as exc:
             skipped[name] = str(exc)
     proven = [r.objective for r in results if r.proven_optimal]

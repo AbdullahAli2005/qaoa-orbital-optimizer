@@ -28,6 +28,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+import cli_bench
 import cli_orbit
 import cli_problem
 import cli_solve
@@ -211,9 +212,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("versions", help="print tracked library versions")
 
-    bench = sub.add_parser("bench", help="benchmark runner (K-07)")
-    bench.add_argument("action", choices=["run", "report", "export"])
-    bench.add_argument("--config", required=True)
+    cli_bench.add_parser(sub)
 
     data = sub.add_parser("data", help="data ingestion and snapshots").add_subparsers(
         dest="data_command", required=True
@@ -296,8 +295,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         _print_json(library_versions())
         return 0
     if args.command == "bench":
-        print(f"'bench {args.action}' is not implemented yet (K-07)", file=sys.stderr)
-        return 2
+        return cli_bench.run(args, settings)
 
     store = SnapshotStore(args.snapshots_dir or settings.snapshots_dir)
     try:
