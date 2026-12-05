@@ -3,10 +3,9 @@ import { createRoot } from "react-dom/client";
 
 import App from "./App.tsx";
 import "./index.css";
+import { applyTheme, useSettings } from "./store/settings";
 
-if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-  document.documentElement.classList.add("dark");
-}
+applyTheme(useSettings.getState().theme); // before first paint: no light flash in dark mode
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

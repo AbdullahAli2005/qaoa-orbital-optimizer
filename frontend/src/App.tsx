@@ -1,67 +1,72 @@
-import { RefreshCw } from "lucide-react";
-import { useEffect, useState } from "react";
+/** Routes and providers (F-02). Pages are code-split so 3D/chart code loads on demand. */
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, useState, type ReactNode } from "react";
+import { BrowserRouter, Route, Routes } from "react-router";
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { ApiError } from "@/api/client";
+import { Layout } from "@/components/Layout";
 
-type Health = { status: "checking" | "ok" | "down"; qiskit?: string | null };
+const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const DataPage = lazy(() => import("@/pages/DataPage"));
+const OrbitsPage = lazy(() => import("@/pages/OrbitsPage"));
+const InstancesPage = lazy(() => import("@/pages/InstancesPage"));
+const InstanceDetailPage = lazy(() => import("@/pages/InstanceDetailPage"));
+const RunPage = lazy(() => import("@/pages/RunPage"));
+const RunsPage = lazy(() => import("@/pages/RunsPage"));
+const RunDetailPage = lazy(() => import("@/pages/RunDetailPage"));
+const ComparePage = lazy(() => import("@/pages/ComparePage"));
+const BenchmarksPage = lazy(() => import("@/pages/BenchmarksPage"));
+const BenchmarkDetailPage = lazy(() => import("@/pages/BenchmarkDetailPage"));
+const DockingPage = lazy(() => import("@/pages/DockingPage"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
 
-const STATUS_DOT: Record<Health["status"], string> = {
-  ok: "bg-emerald-500",
-  down: "bg-destructive",
-  checking: "bg-muted-foreground",
-};
-
-async function loadHealth(): Promise<Health> {
-  try {
-    const res = await fetch("/api/v1/health");
-    if (!res.ok) throw new Error(String(res.status));
-    const body = (await res.json()) as { versions: Record<string, string | null> };
-    return { status: "ok", qiskit: body.versions.qiskit };
-  } catch {
-    return { status: "down" };
-  }
+export function makeQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 10_000,
+        refetchOnWindowFocus: false,
+        // Do not retry client errors (404, 422, …): they will not fix themselves.
+        retry: (count, error) =>
+          !(error instanceof ApiError && error.status >= 400 && error.status < 500) && count < 2,
+      },
+    },
+  });
 }
 
-// Phase 0 placeholder. The real app shell (routing, layout, theme) lands in F-02.
-export default function App() {
-  const [health, setHealth] = useState<Health>({ status: "checking" });
-
-  useEffect(() => {
-    let cancelled = false;
-    void loadHealth().then((h) => {
-      if (!cancelled) setHealth(h);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const recheck = () => {
-    setHealth({ status: "checking" });
-    void loadHealth().then(setHealth);
-  };
-
-  const label =
-    health.status === "ok"
-      ? `API online · Qiskit ${health.qiskit ?? "?"}`
-      : health.status === "down"
-        ? "API unreachable"
-        : "Checking API…";
-
+export function AppRoutes() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-4">
-      <h1 className="text-3xl font-semibold tracking-tight">QAOA Orbital Optimizer</h1>
-      <p className="text-muted-foreground">
-        Quantum vs classical benchmarks for spacecraft collision-avoidance and docking scheduling.
-      </p>
-      <div className="flex items-center gap-3 rounded-lg border p-4">
-        <span aria-hidden className={cn("size-2.5 rounded-full", STATUS_DOT[health.status])} />
-        <span className="flex-1 text-sm">{label}</span>
-        <Button variant="outline" size="sm" onClick={recheck}>
-          <RefreshCw /> Recheck
-        </Button>
-      </div>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="data" element={<DataPage />} />
+        <Route path="orbits" element={<OrbitsPage />} />
+        <Route path="instances" element={<InstancesPage />} />
+        <Route path="instances/:id" element={<InstanceDetailPage />} />
+        <Route path="run" element={<RunPage />} />
+        <Route path="runs" element={<RunsPage />} />
+        <Route path="runs/:id" element={<RunDetailPage />} />
+        <Route path="compare" element={<ComparePage />} />
+        <Route path="benchmarks" element={<BenchmarksPage />} />
+        <Route path="benchmarks/:id" element={<BenchmarkDetailPage />} />
+        <Route path="docking" element={<DockingPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export function Providers({ children, client }: { children: ReactNode; client?: QueryClient }) {
+  const [qc] = useState(() => client ?? makeQueryClient());
+  return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
+}
+
+export default function App() {
+  return (
+    <Providers>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </Providers>
   );
 }
