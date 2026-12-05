@@ -198,9 +198,9 @@ class QAOASolverBase(Solver[QAOAConfig]):
             def objective(x: np.ndarray) -> float:
                 g, b = split(x)
                 value = opt_exec.run(g, b, cfg.shots).objective(cfg.objective, cfg.alpha)
-                trace.append(
-                    TracePoint(iteration=len(trace), value=value, elapsed_s=timer.elapsed_s)
-                )
+                point = TracePoint(iteration=len(trace), value=value, elapsed_s=timer.elapsed_s)
+                trace.append(point)
+                self._emit(point)
                 return value
 
             restarts = [self._optimize(objective, cfg, seed, r) for r in range(cfg.n_restarts)]

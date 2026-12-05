@@ -15,7 +15,7 @@ which is what every solver optimizes and what approximation ratios are computed 
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, ClassVar, Generic, Literal, TypeVar
 
@@ -128,6 +128,8 @@ class Solver(ABC, Generic[C]):
     Config: ClassVar[type[SolverConfig]]
     max_qubits: ClassVar[int | None] = None
 
+    progress_callback: Callable[[TracePoint], None] | None = None
+
     def __init__(self, config: C | Mapping[str, Any] | None = None):
         if isinstance(config, SolverConfig):
             self.config = self.Config.model_validate(config.model_dump())
@@ -192,6 +194,14 @@ class Solver(ABC, Generic[C]):
             distribution=raw.distribution,
             extras=raw.extras,
         )
+
+    def _emit(self, point: TracePoint) -> None:
+        """Report a trace point live (e.g. to a WebSocket); never breaks the solve."""
+        if self.progress_callback is not None:
+            try:
+                self.progress_callback(point)
+            except Exception:  # pragma: no cover - a broken listener must not kill a run
+                self.progress_callback = None
 
     def _warmup(self) -> None:
         """Hook run before timing starts (e.g. importing a heavy backend)."""

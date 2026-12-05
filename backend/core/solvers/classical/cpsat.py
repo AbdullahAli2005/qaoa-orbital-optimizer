@@ -73,16 +73,17 @@ class CpSatSolver(Solver[CpSatConfig]):
 
         trace: list[TracePoint] = []
         start = time.perf_counter()
+        emit = self._emit
 
         class Recorder(cp_model.CpSolverSolutionCallback):
             def on_solution_callback(self) -> None:
-                trace.append(
-                    TracePoint(
-                        iteration=len(trace),
-                        value=self.objective_value / cfg.scale,
-                        elapsed_s=time.perf_counter() - start,
-                    )
+                point = TracePoint(
+                    iteration=len(trace),
+                    value=self.objective_value / cfg.scale,
+                    elapsed_s=time.perf_counter() - start,
                 )
+                trace.append(point)
+                emit(point)
 
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = cfg.time_limit_s

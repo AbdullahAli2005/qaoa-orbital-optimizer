@@ -25,6 +25,7 @@ from __future__ import annotations
 import importlib
 import math
 from collections import Counter
+from collections.abc import Callable
 from typing import Any, Literal
 
 import numpy as np
@@ -78,6 +79,7 @@ def anneal_numpy(
     seed: int,
     trace_every: int,
     timer: Timer,
+    emit: Callable[[TracePoint], None] | None = None,
 ) -> tuple[NDArray[np.int8], NDArray[np.float64], list[TracePoint]]:
     """Run ``num_reads`` chains; return each chain's best state and energy, plus a trace."""
     rng = np.random.default_rng(seed)
@@ -108,9 +110,10 @@ def anneal_numpy(
             best_e[better] = energy[better]
             best_x[better] = x[better]
         if s % trace_every == 0 or s == len(betas) - 1:
-            trace.append(
-                TracePoint(iteration=s, value=float(np.min(best_e)), elapsed_s=timer.elapsed_s)
-            )
+            point = TracePoint(iteration=s, value=float(np.min(best_e)), elapsed_s=timer.elapsed_s)
+            trace.append(point)
+            if emit is not None:
+                emit(point)
     return best_x.astype(np.int8), best_e, trace
 
 
@@ -139,7 +142,7 @@ class SimulatedAnnealingSolver(Solver[AnnealingConfig]):
                 )
                 trace_every = max(1, cfg.num_sweeps // cfg.trace_points)
                 samples, energies, trace = anneal_numpy(
-                    qubo, betas, cfg.num_reads, chain_seed, trace_every, timer
+                    qubo, betas, cfg.num_reads, chain_seed, trace_every, timer, self._emit
                 )
             else:
                 samples, energies = _anneal_dwave(qubo, cfg, b_min, b_max, chain_seed)
