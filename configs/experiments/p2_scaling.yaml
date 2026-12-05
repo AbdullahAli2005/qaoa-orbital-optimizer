@@ -1,16 +1,11 @@
-# E3 (P2) — docking-schedule scaling, with lighting/ground contact from the ISS orbit.
+# E3 (P2) — docking-schedule scaling; arrival windows from the real ISS orbit (X-04).
 name: p2_scaling
 description: >
-  E3 for P2: synthetic visiting-vehicle scenarios (2-4 vehicles) on the illustrative ISS
-  port model, arrival windows constrained by real ISS lighting; 8-20 qubits.
+  E3 for P2: synthetic visiting-vehicle scenarios on the illustrative ISS port model with
+  real ISS lighting, 8-20 qubits, 20 instances per size (QAOA up to 20 qubits).
 seeds: [0, 1, 2, 3, 4]
 instances:
-  - kind: p2
-    vehicles: [2, 3, 4]
-    scenario_seeds: [0, 1, 2, 3, 4, 5, 6, 7]
-    snapshot: snap_2026-10-18_celestrak_stations
-    snapshots_dir: backend/tests/fixtures/snapshots
-    target_qubits: [8, 12, 16, 20]
+  - {kind: library, path: data/library/v1, sources: [p2], sizes: [8, 10, 12, 14, 16, 20], max_per_group: 20}
 solvers:
   - name: cpsat
     seeds: [0]
@@ -20,10 +15,14 @@ solvers:
     config: {num_reads: 100, num_sweeps: 1000}
   - name: qaoa
     label: qaoa-p3
-    config: {p: 3, maxiter: 400}
+    config: {p: 3, maxiter: 300, max_qubits: 20}
   - name: warm_start_qaoa
     label: warm-p3
-    config: {p: 3, maxiter: 400}
-options: {workers: 4, timeout_s: 3600}
+    config: {p: 3, maxiter: 300, max_qubits: 20}
+options: {workers: 4, timeout_s: 7200}
 report:
   group_by: [solver_label, n_qubits]
+  figures:
+    - {name: ratio_vs_n, x: n_qubits, y: expected_ratio}
+    - {name: success_vs_n, x: n_qubits, y: success_probability}
+    - {name: time_vs_n, x: n_qubits, y: wall_time_s, logy: true}

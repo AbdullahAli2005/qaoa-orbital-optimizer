@@ -1,18 +1,16 @@
-# E5 — real conjunction-graph structure vs random-graph controls at equal size.
+# E5 — real conjunction-graph structure vs random-graph controls at equal size (X-06).
 name: real_vs_random
 description: >
-  E5: QAOA on P1 instances from real conjunction graphs vs Erdos-Renyi, 3-regular and
-  Barabasi-Albert vertex-cover controls of the same sizes (8, 10, 12 qubits).
+  E5: QAOA on real P1 conjunction graphs vs Erdos-Renyi, 3-regular and Barabasi-Albert
+  vertex-cover controls of the same sizes (8, 10, 12 qubits), 20 instances per group.
 seeds: [0, 1, 2, 3, 4]
 instances:
-  - kind: p1
-    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
-    snapshots_dir: backend/tests/fixtures/snapshots
+  - kind: library
+    path: data/library/v1
+    sources: [p1, "synthetic:erdos_renyi", "synthetic:regular", "synthetic:barabasi_albert"]
+    problems: [vertex_cover]
     sizes: [8, 10, 12]
-    extraction_seeds: [0, 1, 2, 3, 4, 5, 6]
-  - {kind: synthetic, problem: vertex_cover, family: erdos_renyi, sizes: [8, 10, 12], seeds: [0, 1, 2, 3, 4, 5, 6], weights: uniform, params: {p: 0.3}}
-  - {kind: synthetic, problem: vertex_cover, family: regular, sizes: [8, 10, 12], seeds: [0, 1, 2, 3, 4, 5, 6], weights: uniform, params: {d: 3}}
-  - {kind: synthetic, problem: vertex_cover, family: barabasi_albert, sizes: [8, 10, 12], seeds: [0, 1, 2, 3, 4, 5, 6], weights: uniform, params: {m: 2}}
+    max_per_group: 20
 solvers:
   - name: cpsat
     seeds: [0]
@@ -25,4 +23,5 @@ report:
   group_by: [source, solver_label, n_qubits]
   figures:
     - {name: success_vs_p_by_source, x: p, y: success_probability, hue: source, where: {solver: qaoa}}
+    - {name: ratio_vs_p_by_source, x: p, y: expected_ratio, hue: source, where: {solver: qaoa}}
     - {name: gap_vs_p_by_source, x: p, y: energy_gap, hue: source, where: {solver: qaoa}}

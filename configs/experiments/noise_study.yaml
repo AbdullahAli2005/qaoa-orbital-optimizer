@@ -1,16 +1,12 @@
-# E6 — QAOA under increasing hardware noise.
+# E6 — QAOA under increasing hardware noise (X-07).
 name: noise_study
 description: >
   E6: QAOA p = 2 optimized and sampled under depolarizing noise of increasing two-qubit
-  error rate (readout 2 %), plus the ideal statevector reference and a calibrated IBM
-  device model (FakeBrisbane, with routing) on small P1 instances.
-seeds: [0, 1, 2]
+  error rate (readout 2 %), the ideal statevector reference, and a calibrated IBM device
+  model (FakeBrisbane, with routing) on 20 small real P1 instances per size (6, 8 qubits).
+seeds: [0, 1, 2, 3, 4]
 instances:
-  - kind: p1
-    snapshot: snap_2026-10-18_celestrak_starlink-shell-sample
-    snapshots_dir: backend/tests/fixtures/snapshots
-    sizes: [6, 8]
-    extraction_seeds: [0, 1, 2, 3]
+  - {kind: library, path: data/library/v1, sources: [p1], sizes: [6, 8], max_per_group: 20}
 solvers:
   - name: cpsat
     seeds: [0]
