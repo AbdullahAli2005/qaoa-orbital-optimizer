@@ -31,7 +31,9 @@ class Settings(BaseSettings):
 
     # --- Storage ---
     database_url: str = f"sqlite:///{(REPO_ROOT / 'data' / 'app.db').as_posix()}"
+    db_auto_migrate: bool = Field(default=True, description="run Alembic migrations at startup")
     data_dir: Path = REPO_ROOT / "data"
+    results_dir: Path = REPO_ROOT / "results"
 
     # --- External services (all optional) ---
     ibm_quantum_token: SecretStr | None = None
@@ -45,6 +47,18 @@ class Settings(BaseSettings):
     # --- Execution limits ---
     max_concurrent_runs: int = Field(default=2, ge=1)
     run_timeout_s: int = Field(default=3600, ge=1)
+    job_executor: Literal["process", "thread"] = Field(
+        default="process",
+        description="process: isolated workers, hard timeouts, real cancellation; "
+        "thread: in-process (fast start, used by tests)",
+    )
+    max_trace_points: int = Field(default=5000, ge=10, description="trace rows stored per run")
+
+    # --- API protection (optional) ---
+    api_key: SecretStr | None = Field(
+        default=None, description="if set, write endpoints require the X-API-Key header"
+    )
+    max_request_bytes: int = Field(default=10_000_000, ge=1024)
 
     @property
     def snapshots_dir(self) -> Path:
