@@ -10,6 +10,7 @@ from core.benchmark.config import (
     ExperimentConfig,
     FileSpec,
     InstanceSpec,
+    LibrarySpec,
     P1Spec,
     P2Spec,
     SyntheticSpec,
@@ -203,6 +204,44 @@ def _files(spec: FileSpec, base_dir: Path) -> list[BenchInstance]:
     return out
 
 
+def _library(spec: LibrarySpec, base_dir: Path) -> list[BenchInstance]:
+    from core.benchmark.library import load_index, select  # noqa: PLC0415
+    from core.problems.io import load_instance  # noqa: PLC0415
+
+    library_dir = resolve(spec.path, base_dir)
+    assert library_dir is not None
+    rows = select(
+        load_index(library_dir),
+        sources=spec.sources,
+        problems=list(spec.problems) if spec.problems else None,
+        sizes=spec.sizes,
+        max_per_group=spec.max_per_group,
+    )
+    out = []
+    for row in rows:
+        base = load_instance(library_dir / "instances" / f"{row['instance_id']}.json")
+        params = {k[5:]: v for k, v in row.items() if k.startswith("inst.")}
+        params["library"] = spec.path
+        for mult in spec.penalty_multipliers:
+            out.append(BenchInstance(_penalized(base, mult), str(row["source"]), params))
+    return out
+
+
+def _cap_per_group(instances: list[BenchInstance], cap: int | None) -> list[BenchInstance]:
+    """Keep the first ``cap`` instances per (source, problem, size, penalty multiplier)."""
+    if cap is None:
+        return instances
+    taken: dict[tuple[str, str, int, float], int] = {}
+    out = []
+    for inst in instances:
+        d = inst.describe()
+        key = (inst.source, inst.problem.kind, inst.problem.n_qubits, d["penalty_multiplier"])
+        if taken.get(key, 0) < cap:
+            taken[key] = taken.get(key, 0) + 1
+            out.append(inst)
+    return out
+
+
 def build_instances(
     config: ExperimentConfig, *, base_dir: Path, default_snapshots: Path
 ) -> tuple[list[BenchInstance], list[str]]:
@@ -215,7 +254,7 @@ def build_instances(
             if inst.id in seen:
                 continue
             seen[inst.id] = inst
-    return list(seen.values()), warnings
+    return _cap_per_group(list(seen.values()), config.options.max_instances_per_group), warnings
 
 
 def _build(
@@ -227,4 +266,6 @@ def _build(
         return _p2(spec, base_dir, default_snapshots, warnings)
     if isinstance(spec, SyntheticSpec):
         return _synthetic(spec)
+    if isinstance(spec, LibrarySpec):
+        return _library(spec, base_dir)
     return _files(spec, base_dir)

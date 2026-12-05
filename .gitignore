@@ -9,7 +9,16 @@ data/kernels/*
 !data/kernels/.gitkeep
 data/instances/*
 !data/instances/.gitkeep
+# Instance library: the instances are rebuilt by `make library` from committed snapshots;
+# keep only the manifest (config hash, snapshot sha256s) and index (instance ids) to verify.
+data/library/*/instances/
+# Raw experiment runs stay on the machine that produced them (publish docs/findings instead).
 results/
+# Findings: PNG figures are committed; SVG twins are regenerated with `make findings`.
+docs/findings/**/figures/*.svg
+# Notebooks
+.ipynb_checkpoints/
+*.prof
 
 # Local databases
 *.db

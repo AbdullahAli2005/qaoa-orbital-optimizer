@@ -106,7 +106,29 @@ class FileSpec(_Model):
     paths: list[str] = Field(min_length=1)
 
 
-InstanceSpec = Annotated[P1Spec | P2Spec | SyntheticSpec | FileSpec, Field(discriminator="kind")]
+class LibrarySpec(_Model):
+    """Instances from a built instance library (``bench library build``), filtered.
+
+    Selection is deterministic (library build order), so every experiment that asks for the
+    same slice gets exactly the same instances.
+    """
+
+    kind: Literal["library"]
+    path: str = Field(description="library directory, e.g. data/library/v1")
+    sources: list[str] | None = Field(
+        default=None, description="e.g. p1, p2, synthetic:erdos_renyi (None = all)"
+    )
+    problems: list[ProblemKind] | None = None
+    sizes: list[int] | None = None
+    max_per_group: int | None = Field(
+        default=None, ge=1, description="at most this many per (source, problem, size)"
+    )
+    penalty_multipliers: list[float] = Field(default_factory=lambda: [2.0])
+
+
+InstanceSpec = Annotated[
+    P1Spec | P2Spec | SyntheticSpec | FileSpec | LibrarySpec, Field(discriminator="kind")
+]
 
 
 # --------------------------------------------------------------------------- solvers
@@ -200,6 +222,11 @@ class Options(_Model):
     store_traces: bool = True
     distribution_top_k: int = Field(default=32, ge=0, le=4096)
     track_optimal_bitstrings: bool = True
+    max_instances_per_group: int | None = Field(
+        default=None,
+        ge=1,
+        description="keep at most this many instances per (source, problem, size), in order",
+    )
 
 
 class FigureSpec(_Model):

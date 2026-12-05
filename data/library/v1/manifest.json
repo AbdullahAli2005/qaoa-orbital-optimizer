@@ -1,0 +1,111 @@
+{
+  "name": "v1",
+  "description": "Real P1 collision-avoidance graphs (Starlink shell sample, 72 h screening at 25 km, BFS subgraphs from 60 seeds), P2 docking schedules with real ISS lighting (2-5 synthetic vehicles), and synthetic controls (Erdos-Renyi, 3-regular, Barabasi-Albert vertex cover; Erdos-Renyi independent set) at matching sizes.\n",
+  "config_hash": "b82a8ae89b8e8815",
+  "built_at": "2026-12-05T10:06:23.960445+00:00",
+  "per_group": 24,
+  "n_instances": 1220,
+  "groups": {
+    "p1/vertex_cover/n6": 24,
+    "p1/vertex_cover/n8": 24,
+    "p1/vertex_cover/n10": 24,
+    "p1/vertex_cover/n12": 24,
+    "p1/vertex_cover/n14": 24,
+    "p1/vertex_cover/n16": 24,
+    "p1/vertex_cover/n18": 24,
+    "p1/vertex_cover/n20": 24,
+    "p1/vertex_cover/n22": 24,
+    "p1/vertex_cover/n24": 24,
+    "p2/max_independent_set/n2": 1,
+    "p2/max_independent_set/n8": 24,
+    "p2/max_independent_set/n10": 24,
+    "p2/max_independent_set/n12": 24,
+    "p2/max_independent_set/n14": 24,
+    "p2/max_independent_set/n16": 22,
+    "p2/max_independent_set/n18": 1,
+    "p2/max_independent_set/n20": 20,
+    "synthetic:barabasi_albert/vertex_cover/n6": 24,
+    "synthetic:barabasi_albert/vertex_cover/n8": 24,
+    "synthetic:barabasi_albert/vertex_cover/n10": 24,
+    "synthetic:barabasi_albert/vertex_cover/n12": 24,
+    "synthetic:barabasi_albert/vertex_cover/n14": 24,
+    "synthetic:barabasi_albert/vertex_cover/n16": 24,
+    "synthetic:barabasi_albert/vertex_cover/n18": 24,
+    "synthetic:barabasi_albert/vertex_cover/n20": 24,
+    "synthetic:barabasi_albert/vertex_cover/n22": 24,
+    "synthetic:barabasi_albert/vertex_cover/n24": 24,
+    "synthetic:erdos_renyi/max_independent_set/n8": 24,
+    "synthetic:erdos_renyi/max_independent_set/n10": 24,
+    "synthetic:erdos_renyi/max_independent_set/n12": 24,
+    "synthetic:erdos_renyi/max_independent_set/n14": 24,
+    "synthetic:erdos_renyi/max_independent_set/n16": 24,
+    "synthetic:erdos_renyi/vertex_cover/n6": 24,
+    "synthetic:erdos_renyi/vertex_cover/n8": 24,
+    "synthetic:erdos_renyi/vertex_cover/n10": 24,
+    "synthetic:erdos_renyi/vertex_cover/n12": 24,
+    "synthetic:erdos_renyi/vertex_cover/n14": 24,
+    "synthetic:erdos_renyi/vertex_cover/n16": 24,
+    "synthetic:erdos_renyi/vertex_cover/n18": 24,
+    "synthetic:erdos_renyi/vertex_cover/n20": 24,
+    "synthetic:erdos_renyi/vertex_cover/n22": 24,
+    "synthetic:erdos_renyi/vertex_cover/n24": 24,
+    "synthetic:regular/vertex_cover/n6": 24,
+    "synthetic:regular/vertex_cover/n8": 24,
+    "synthetic:regular/vertex_cover/n10": 24,
+    "synthetic:regular/vertex_cover/n12": 24,
+    "synthetic:regular/vertex_cover/n14": 24,
+    "synthetic:regular/vertex_cover/n16": 24,
+    "synthetic:regular/vertex_cover/n18": 24,
+    "synthetic:regular/vertex_cover/n20": 24,
+    "synthetic:regular/vertex_cover/n22": 24,
+    "synthetic:regular/vertex_cover/n24": 24
+  },
+  "groups_short_of_target": {
+    "p2/max_independent_set/n2": 1,
+    "p2/max_independent_set/n16": 22,
+    "p2/max_independent_set/n18": 1,
+    "p2/max_independent_set/n20": 20
+  },
+  "snapshots": {
+    "snap_2026-10-18_celestrak_starlink-shell-sample": {
+      "source": "celestrak",
+      "group": "starlink-shell-sample",
+      "date": "2026-10-18",
+      "files": [
+        {
+          "name": "gp.json",
+          "sha256": "0307f682e6755f79b4f6a0d61d430259f4a896cb53d91a2954de726680dc9587",
+          "bytes": 59067
+        }
+      ]
+    },
+    "snap_2026-10-18_celestrak_stations": {
+      "source": "celestrak",
+      "group": "stations",
+      "date": "2026-10-18",
+      "files": [
+        {
+          "name": "gp.json",
+          "sha256": "d89e29bce06186d19c96feed3114d89300cb16a54db52bdb592cc9781ee39752",
+          "bytes": 8855
+        }
+      ]
+    }
+  },
+  "library_versions": {
+    "python": "3.13.7",
+    "qiskit": "2.5.2",
+    "qiskit-algorithms": "0.4.0",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.50.0",
+    "ortools": "9.15.6755",
+    "pulp": "3.3.2",
+    "networkx": "3.7",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sgp4": "2.27",
+    "skyfield": "1.55"
+  },
+  "warnings": []
+}
