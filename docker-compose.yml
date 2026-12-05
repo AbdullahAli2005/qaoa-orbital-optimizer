@@ -27,6 +27,26 @@ services:
       retries: 5
       start_period: 30s
 
+  # Phase 9 experiment runner (opt-in): the whole repo is mounted so configs, fixtures and
+  # results resolve exactly as on the host. Examples:
+  #   docker compose run --rm experiments bench library build ../configs/library.yaml
+  #   docker compose run --rm experiments bench suite plan --profile full
+  #   docker compose run --rm experiments bench suite run --profile full --workers 16
+  #   docker compose run --rm experiments bench suite findings --profile full
+  experiments:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    profiles: ["experiments"]
+    working_dir: /repo/backend
+    entrypoint: ["python", "-m", "cli"]
+    command: ["bench", "suite", "plan", "--profile", "full"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - .:/repo
+
   frontend:
     build:
       context: ./frontend
