@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>From orbital data to a benchmark result</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .step { fill: #ffffff; stroke-width: 1.5; rx: 10; }
+      .t { font-weight: 700; font-size: 13.5px; fill: #0f172a; }
+      .s { font-size: 11px; fill: #475569; }
+      .n { font-weight: 700; font-size: 11px; fill: #ffffff; }
+      .e { stroke: #475569; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+      .note { font-size: 11px; fill: #64748b; font-style: italic; }
+    </style>
+  </defs>
+  <rect width="1000" height="330" fill="#ffffff"/>
+  <text x="500" y="30" text-anchor="middle" class="t" font-size="16">From orbital data to a benchmark result</text>
+
+  <!-- row of 6 steps -->
+  <g>
+    <rect class="step" x="20" y="60" width="145" height="110" stroke="#db2777"/>
+    <circle cx="40" cy="80" r="11" fill="#db2777"/><text class="n" x="40" y="84" text-anchor="middle">1</text>
+    <text class="t" x="92" y="108" text-anchor="middle">Ingest</text>
+    <text class="s" x="92" y="128" text-anchor="middle">CelesTrak GP / TLE</text>
+    <text class="s" x="92" y="143" text-anchor="middle">JPL Horizons</text>
+    <text class="s" x="92" y="158" text-anchor="middle">→ dated snapshot</text>
+  </g>
+  <g>
+    <rect class="step" x="185" y="60" width="145" height="110" stroke="#7c3aed"/>
+    <circle cx="205" cy="80" r="11" fill="#7c3aed"/><text class="n" x="205" y="84" text-anchor="middle">2</text>
+    <text class="t" x="257" y="108" text-anchor="middle">Propagate</text>
+    <text class="s" x="257" y="128" text-anchor="middle">SGP4, vectorized</text>
+    <text class="s" x="257" y="143" text-anchor="middle">screen close approaches</text>
+    <text class="s" x="257" y="158" text-anchor="middle">TCA, miss, Pc</text>
+  </g>
+  <g>
+    <rect class="step" x="350" y="60" width="145" height="110" stroke="#2563eb"/>
+    <circle cx="370" cy="80" r="11" fill="#2563eb"/><text class="n" x="370" y="84" text-anchor="middle">3</text>
+    <text class="t" x="422" y="108" text-anchor="middle">Build problem</text>
+    <text class="s" x="422" y="128" text-anchor="middle">P1: conflict graph →</text>
+    <text class="s" x="422" y="143" text-anchor="middle">weighted vertex cover</text>
+    <text class="s" x="422" y="158" text-anchor="middle">P2: options → MIS</text>
+  </g>
+  <g>
+    <rect class="step" x="515" y="60" width="145" height="110" stroke="#0891b2"/>
+    <circle cx="535" cy="80" r="11" fill="#0891b2"/><text class="n" x="535" y="84" text-anchor="middle">4</text>
+    <text class="t" x="587" y="108" text-anchor="middle">QUBO / Ising</text>
+    <text class="s" x="587" y="128" text-anchor="middle">penalty P = k · max w</text>
+    <text class="s" x="587" y="143" text-anchor="middle">k &gt; 1 keeps the optimum</text>
+    <text class="s" x="587" y="158" text-anchor="middle">feasible</text>
+  </g>
+  <g>
+    <rect class="step" x="680" y="60" width="145" height="110" stroke="#16a34a"/>
+    <circle cx="700" cy="80" r="11" fill="#16a34a"/><text class="n" x="700" y="84" text-anchor="middle">5</text>
+    <text class="t" x="752" y="108" text-anchor="middle">Solve</text>
+    <text class="s" x="752" y="128" text-anchor="middle">QAOA (vanilla/CVaR/warm)</text>
+    <text class="s" x="752" y="143" text-anchor="middle">CP-SAT · CBC · greedy</text>
+    <text class="s" x="752" y="158" text-anchor="middle">simulated annealing</text>
+  </g>
+  <g>
+    <rect class="step" x="845" y="60" width="135" height="110" stroke="#ca8a04"/>
+    <circle cx="865" cy="80" r="11" fill="#ca8a04"/><text class="n" x="865" y="84" text-anchor="middle">6</text>
+    <text class="t" x="912" y="108" text-anchor="middle">Evaluate</text>
+    <text class="s" x="912" y="128" text-anchor="middle">vs exact optimum</text>
+    <text class="s" x="912" y="143" text-anchor="middle">ratios, P(optimal)</text>
+    <text class="s" x="912" y="158" text-anchor="middle">bootstrap CIs</text>
+  </g>
+  <path class="e" d="M165,115 L185,115"/>
+  <path class="e" d="M330,115 L350,115"/>
+  <path class="e" d="M495,115 L515,115"/>
+  <path class="e" d="M660,115 L680,115"/>
+  <path class="e" d="M825,115 L845,115"/>
+
+  <!-- reproducibility band -->
+  <rect x="20" y="200" width="960" height="110" fill="#f8fafc" stroke="#cbd5e1" rx="12"/>
+  <text class="t" x="40" y="226">Reproducibility, end to end</text>
+  <text class="s" x="40" y="250">• Snapshots are immutable and hashed (sha256); the instance library is rebuilt from committed snapshots and verified by its manifest + index of content ids.</text>
+  <text class="s" x="40" y="270">• Every run is keyed by (instance id, solver, config, seed) — results are append-only, so interrupted experiments resume exactly where they stopped.</text>
+  <text class="s" x="40" y="290">• Each result directory stores its config hash, library versions, platform and git commit; findings are generated from the stored runs, never edited by hand.</text>
+</svg>

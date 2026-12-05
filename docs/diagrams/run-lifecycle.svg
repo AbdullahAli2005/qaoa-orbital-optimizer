@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5">
+  <title>Lifecycle of one solver run through the API</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .lane { font-weight: 700; font-size: 13px; fill: #0f172a; }
+      .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+      .head { fill: #f1f5f9; stroke: #94a3b8; rx: 8; }
+      .m { stroke: #475569; stroke-width: 1.3; fill: none; marker-end: url(#a); }
+      .ws { stroke: #2563eb; stroke-width: 1.3; fill: none; marker-end: url(#a); stroke-dasharray: 5 3; }
+      .lbl { font-size: 11.5px; fill: #334155; }
+      .wsl { font-size: 11.5px; fill: #1d4ed8; }
+    </style>
+  </defs>
+  <rect width="900" height="400" fill="#ffffff"/>
+  <text x="450" y="24" text-anchor="middle" class="lane" font-size="15">Lifecycle of one solver run</text>
+
+  <rect class="head" x="30" y="40" width="140" height="34"/><text class="lane" x="100" y="62" text-anchor="middle">Browser</text>
+  <rect class="head" x="250" y="40" width="140" height="34"/><text class="lane" x="320" y="62" text-anchor="middle">FastAPI</text>
+  <rect class="head" x="470" y="40" width="140" height="34"/><text class="lane" x="540" y="62" text-anchor="middle">Job runner</text>
+  <rect class="head" x="690" y="40" width="180" height="34"/><text class="lane" x="780" y="62" text-anchor="middle">Worker process</text>
+  <line class="life" x1="100" y1="74" x2="100" y2="390"/>
+  <line class="life" x1="320" y1="74" x2="320" y2="390"/>
+  <line class="life" x1="540" y1="74" x2="540" y2="390"/>
+  <line class="life" x1="780" y1="74" x2="780" y2="390"/>
+
+  <path class="m" d="M100,100 L318,100"/><text class="lbl" x="110" y="94">POST /runs {instance, solver, config, seed}</text>
+  <path class="m" d="M320,120 L538,120"/><text class="lbl" x="330" y="114">validate · store "queued" · submit</text>
+  <path class="m" d="M318,140 L102,140"/><text class="lbl" x="150" y="134">202 Accepted {run id}</text>
+  <path class="ws" d="M100,165 L318,165"/><text class="wsl" x="110" y="159">WS /ws/runs/{id} (replay of state so far)</text>
+  <path class="m" d="M540,190 L778,190"/><text class="lbl" x="550" y="184">schedule (hard timeout)</text>
+  <path class="m" d="M778,215 L542,215"/><text class="lbl" x="600" y="209">progress: iteration, energy</text>
+  <path class="ws" d="M318,235 L102,235"/><text class="wsl" x="120" y="229">{"type": "progress", …} (live chart)</text>
+  <path class="m" d="M778,265 L542,265"/><text class="lbl" x="590" y="259">result (bitstring, distribution, trace)</text>
+  <path class="m" d="M540,285 L322,285"/><text class="lbl" x="350" y="279">store metrics vs optimum · trace</text>
+  <path class="ws" d="M318,305 L102,305"/><text class="wsl" x="120" y="299">{"type": "done", status, result}</text>
+  <path class="m" d="M100,335 L318,335"/><text class="lbl" x="110" y="329">GET /runs/{id}, /trace, /distribution</text>
+
+  <rect x="620" y="300" width="250" height="80" fill="#fef2f2" stroke="#fca5a5" rx="8"/>
+  <text class="lbl" x="632" y="322" font-weight="700">Cancel / timeout</text>
+  <text class="lbl" x="632" y="342">POST /runs/{id}/cancel kills the worker;</text>
+  <text class="lbl" x="632" y="358">timeouts stop it the same way. Status:</text>
+  <text class="lbl" x="632" y="374">cancelled · timeout · failed (with error)</text>
+</svg>
