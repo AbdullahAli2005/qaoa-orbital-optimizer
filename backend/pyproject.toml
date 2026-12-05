@@ -1,6 +1,6 @@
 [project]
 name = "qaoa-orbital-optimizer"
-version = "0.1.0"
+version = "1.0.0"
 description = "QAOA vs classical benchmarks for spacecraft collision-avoidance and docking scheduling"
 license = { text = "MIT" }
 authors = [{ name = "Abdullah Ali" }]
@@ -55,6 +55,9 @@ dev = [
     "mypy>=1.10",
     "pre-commit>=3.7",
     "types-pyyaml",
+    "nbformat>=5.11.1",
+    "nbclient>=0.11.0",
+    "ipykernel>=7.4.0",
 ]
 
 [build-system]
@@ -110,6 +113,11 @@ module = [
     "astroquery.*", "spiceypy.*", "ortools.*", "pulp.*", "neal.*", "gurobipy.*",
     "pandas.*", "erfa.*", "matplotlib.*", "pebble.*",
 ]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["nbformat.*", "nbclient.*"]  # installed but untyped: treat as Any
+follow_imports = "skip"
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
