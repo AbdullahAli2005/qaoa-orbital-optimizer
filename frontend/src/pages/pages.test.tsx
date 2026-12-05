@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useSettings } from "@/store/settings";
-import { fixtures, mockFetch, renderApp, type FetchMock } from "@/test/utils";
+import { fixtures, health, mockFetch, renderApp, type FetchMock } from "@/test/utils";
 
 class FakeWebSocket {
   static instances: FakeWebSocket[] = [];
@@ -44,6 +44,12 @@ describe("app shell", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
     renderApp("/");
     expect(await screen.findByText("API unreachable")).toBeInTheDocument();
+  });
+
+  it("shows a banner on a read-only demo deployment", async () => {
+    api.route("GET", /\/api\/v1\/health$/, () => ({ ...health, read_only: true }));
+    renderApp("/");
+    expect(await screen.findByText(/Read-only demo/)).toBeInTheDocument();
   });
 
   it("renders a not-found page", async () => {

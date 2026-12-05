@@ -155,6 +155,7 @@ export function Layout() {
   const theme = useSettings((s) => s.theme);
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const readOnly = useHealth().data?.read_only ?? false;
 
   useEffect(() => {
     applyTheme(theme);
@@ -207,6 +208,11 @@ export function Layout() {
           </div>
         ) : null}
 
+        {readOnly ? (
+          <div role="status" className="border-b bg-amber-500/10 px-4 py-2 text-center text-xs text-amber-800 dark:text-amber-300">
+            Read-only demo: browsing precomputed results. Creating instances and launching runs is disabled.
+          </div>
+        ) : null}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:px-8">
           <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<Spinner className="p-6" />}>

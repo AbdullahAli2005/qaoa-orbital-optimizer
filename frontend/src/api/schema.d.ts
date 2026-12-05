@@ -698,6 +698,11 @@ export interface components {
             /** Job Executor */
             job_executor: string;
             /**
+             * Read Only
+             * @default false
+             */
+            read_only?: boolean;
+            /**
              * Status
              * @enum {string}
              */
