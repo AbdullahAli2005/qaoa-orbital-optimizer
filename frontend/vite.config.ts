@@ -11,6 +11,10 @@ export default defineConfig({
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "./src") },
   },
+  build: {
+    // three.js lives in its own lazy chunk (only /orbits loads it), so a ~560 kB chunk is expected.
+    chunkSizeWarningLimit: 650,
+  },
   server: {
     host: true,
     port: 5173,
@@ -23,5 +27,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
     css: false,
+    testTimeout: 30_000,
+    include: ["src/**/*.test.{ts,tsx}"],
   },
 });

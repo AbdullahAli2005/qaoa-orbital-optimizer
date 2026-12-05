@@ -17,7 +17,8 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/components/ui/**/*.tsx"],
+    // UI primitives and feature modules export helpers next to components on purpose.
+    files: ["src/components/**/*.tsx", "src/features/**/*.tsx", "src/pages/**/*.tsx", "src/App.tsx", "src/test/**/*.tsx"],
     rules: { "react-refresh/only-export-components": "off" },
   },
 );
