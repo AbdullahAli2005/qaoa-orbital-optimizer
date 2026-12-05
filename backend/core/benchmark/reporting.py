@@ -227,3 +227,40 @@ def write_summary_json(path: Path, summary: pd.DataFrame) -> Path:
         json.dumps(json.loads(summary.to_json(orient="records")), indent=1) + "\n", encoding="utf-8"
     )
     return path
+
+
+def report_store(
+    store: Any,
+    config: ExperimentConfig,
+    *,
+    figures: bool = True,
+    group_by: list[str] | None = None,
+) -> dict[str, Any] | None:
+    """Summary CSV/JSON, figures and report.md for a results directory (None if no runs)."""
+    from core.benchmark.aggregate import records_frame, summarize  # noqa: PLC0415
+
+    records = store.records()
+    if not records:
+        return None
+    df = records_frame(records)
+    summary = summarize(
+        df,
+        group_by or config.report.group_by,
+        config.report.metrics,
+        n_boot=config.report.bootstrap_samples,
+    )
+    export(summary, store.dir / "summary.csv", "csv")
+    write_summary_json(store.dir / "summary.json", summary)
+    paths: list[Path] = []
+    if figures:
+        for spec in config.report.figures or default_figures(df):
+            paths += render_figure(df, spec, store.figures_dir)
+    report = write_report(
+        store.dir / "report.md", config, store.manifest() or {}, df, summary, paths
+    )
+    return {
+        "summary": store.dir / "summary.csv",
+        "n_groups": len(summary),
+        "figures": [p for p in paths if p.suffix == ".png"],
+        "report": report,
+    }

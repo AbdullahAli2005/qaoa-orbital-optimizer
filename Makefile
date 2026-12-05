@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend test-network lint format typecheck bench bench-smoke bench-report data-sample fixtures ibm-dry-run migrate openapi gen-client e2e docker-up docker-down
+.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend test-network lint format typecheck bench bench-smoke bench-report data-sample fixtures ibm-dry-run migrate openapi gen-client e2e docker-up docker-down library plan experiments findings experiments-hardware
 
 UV    ?= uv
 PNPM  ?= pnpm
@@ -34,7 +34,7 @@ test-network: ## Live checks against CelesTrak/Horizons/NAIF (needs internet)
 	cd backend && $(UV) run pytest -m network
 
 lint: ## Lint + format check + type check, both halves
-	cd backend && $(UV) run ruff check . && $(UV) run black --check . && $(UV) run mypy app core cli.py cli_orbit.py cli_problem.py cli_solve.py cli_bench.py
+	cd backend && $(UV) run ruff check . && $(UV) run black --check . && $(UV) run mypy app core cli.py cli_orbit.py cli_problem.py cli_solve.py cli_bench.py cli_suite.py
 	cd frontend && $(PNPM) lint && $(PNPM) typecheck
 
 format: ## Auto-format backend
@@ -48,6 +48,26 @@ bench-smoke: ## Tiny end-to-end benchmark (about a minute) with report
 
 bench-report: ## Aggregate + figures for an experiment: make bench-report CONFIG=configs/experiments/...
 	cd backend && $(UV) run python -m cli bench report ../$(CONFIG)
+
+PROFILE ?= quick
+WORKERS ?= 4
+DEVICE  ?= ibm_brisbane
+
+library: ## Build the instance library from committed snapshots (data/library/v1)
+	cd backend && $(UV) run python -m cli bench library build ../configs/library.yaml
+
+plan: ## Runs and CPU-hour estimate for the suite: make plan PROFILE=full
+	cd backend && $(UV) run python -m cli bench suite plan --profile $(PROFILE)
+
+experiments: ## Run E1-E8 (resumable): make experiments PROFILE=full WORKERS=16
+	cd backend && $(UV) run python -m cli bench suite run --profile $(PROFILE) --workers $(WORKERS)
+
+findings: ## Findings report + executed notebook from stored results: make findings PROFILE=full
+	cd backend && $(UV) run python -m cli bench suite findings --profile $(PROFILE)
+	cd backend && $(UV) run python -m cli bench suite notebook --profile $(PROFILE)
+
+experiments-hardware: ## E7 on a real IBM device (needs IBM_QUANTUM_TOKEN): make experiments-hardware DEVICE=ibm_brisbane
+	cd backend && $(UV) run python -m cli bench suite hardware --profile $(PROFILE) --device $(DEVICE)
 
 data-sample: ## Fetch a starter data set into data/snapshots
 	cd backend && $(UV) run python -m cli data fetch celestrak --group stations

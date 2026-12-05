@@ -99,38 +99,15 @@ def _report_store(
     figures: bool,
     group_by: list[str] | None = None,
 ) -> int:
-    from core.benchmark.aggregate import records_frame, summarize  # noqa: PLC0415
-    from core.benchmark.reporting import (  # noqa: PLC0415
-        default_figures,
-        export,
-        render_figure,
-        write_report,
-        write_summary_json,
-    )
+    from core.benchmark.reporting import report_store  # noqa: PLC0415
 
-    records = store.records()
-    if not records:
+    out = report_store(store, config, figures=figures, group_by=group_by)
+    if out is None:
         print("no runs recorded yet")
         return 1
-    df = records_frame(records)
-    summary = summarize(
-        df,
-        group_by or config.report.group_by,
-        config.report.metrics,
-        n_boot=config.report.bootstrap_samples,
-    )
-    export(summary, store.dir / "summary.csv", "csv")
-    write_summary_json(store.dir / "summary.json", summary)
-    paths: list[Path] = []
-    if figures:
-        for spec in config.report.figures or default_figures(df):
-            paths += render_figure(df, spec, store.figures_dir)
-    report = write_report(
-        store.dir / "report.md", config, store.manifest() or {}, df, summary, paths
-    )
-    print(f"summary: {store.dir / 'summary.csv'} ({len(summary)} groups)")
-    print(f"figures: {len([p for p in paths if p.suffix == '.png'])} in {store.figures_dir}")
-    print(f"report:  {report}")
+    print(f"summary: {out['summary']} ({out['n_groups']} groups)")
+    print(f"figures: {len(out['figures'])} in {store.figures_dir}")
+    print(f"report:  {out['report']}")
     return 0
 
 
@@ -228,11 +205,19 @@ def add_parser(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None
     ls = cmds.add_parser("list", help="list benchmark result directories")
     results(ls)
 
+    import cli_suite  # noqa: PLC0415
+
+    cli_suite.add_parsers(cmds)
+
 
 def run(args: argparse.Namespace, settings: Settings) -> int:
     handlers = {"report": _report, "export": _export, "status": _status, "list": _list}
     if args.bench_command == "run":
         return _run(args, settings)
+    if args.bench_command in ("library", "suite"):
+        import cli_suite  # noqa: PLC0415
+
+        return cli_suite.run(args, settings)
     try:
         return handlers[args.bench_command](args)
     except FileNotFoundError as exc:
