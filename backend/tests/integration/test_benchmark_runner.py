@@ -213,10 +213,25 @@ def test_cli_run_report_export_status_list(
 
 
 def test_real_p1_instances_build(tmp_path: Path) -> None:
-    from core.benchmark.config import load_config
     from core.benchmark.instances import build_instances
 
-    config, _ = load_config(REPO_ROOT / "configs" / "experiments" / "p1_depth_sweep.yaml")
+    # The shipped experiments read the instance library; build the same P1 slice inline.
+    config = ExperimentConfig.model_validate(
+        {
+            **TINY,
+            "name": "p1-inline",
+            "instances": [
+                {
+                    "kind": "p1",
+                    "snapshot": "snap_2026-10-18_celestrak_starlink-shell-sample",
+                    "snapshots_dir": "backend/tests/fixtures/snapshots",
+                    "screening": {"hours": 72, "threshold_km": 10, "step_s": 30},
+                    "sizes": [8, 10, 12],
+                    "extraction_seeds": [0, 1, 2, 3, 4, 5, 6],
+                }
+            ],
+        }
+    )
     instances, warnings = build_instances(
         config, base_dir=REPO_ROOT, default_snapshots=REPO_ROOT / "data" / "snapshots"
     )
@@ -227,18 +242,48 @@ def test_real_p1_instances_build(tmp_path: Path) -> None:
 
 
 def test_p2_file_and_penalty_instances(tmp_path: Path) -> None:
-    from core.benchmark.config import load_config
     from core.benchmark.instances import build_instances
     from core.problems import save_instance, synthetic_problem
 
     snapshots = REPO_ROOT / "data" / "snapshots"
-    variant, _ = load_config(REPO_ROOT / "configs" / "experiments" / "variant_comparison.yaml")
+    fixtures = "backend/tests/fixtures/snapshots"
+    variant = ExperimentConfig.model_validate(
+        {
+            **TINY,
+            "name": "p2-inline",
+            "instances": [
+                {
+                    "kind": "p2",
+                    "vehicles": [3],
+                    "scenario_seeds": [0, 1, 2],
+                    "snapshot": "snap_2026-10-18_celestrak_stations",
+                    "snapshots_dir": fixtures,
+                    "target_qubits": [12],
+                }
+            ],
+        }
+    )
     instances, _ = build_instances(variant, base_dir=REPO_ROOT, default_snapshots=snapshots)
     p2 = [i for i in instances if i.source == "p2"]
     assert p2 and all(i.problem.kind == "max_independent_set" for i in p2)
     assert all(i.params["lighting"] == "orbit" and i.problem.n_qubits <= 12 for i in p2)
 
-    sweep, _ = load_config(REPO_ROOT / "configs" / "experiments" / "penalty_sweep.yaml")
+    sweep = ExperimentConfig.model_validate(
+        {
+            **TINY,
+            "name": "penalty-inline",
+            "instances": [
+                {
+                    "kind": "p1",
+                    "snapshot": "snap_2026-10-18_celestrak_starlink-shell-sample",
+                    "snapshots_dir": fixtures,
+                    "sizes": [8],
+                    "extraction_seeds": [0, 1],
+                    "penalty_multipliers": [0.5, 0.9, 1.1, 1.5, 2.0, 4.0, 8.0],
+                }
+            ],
+        }
+    )
     instances, _ = build_instances(sweep, base_dir=REPO_ROOT, default_snapshots=snapshots)
     multipliers = {i.describe()["penalty_multiplier"] for i in instances}
     assert multipliers == {0.5, 0.9, 1.1, 1.5, 2.0, 4.0, 8.0}
