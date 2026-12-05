@@ -18,6 +18,7 @@ import time
 import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -103,7 +104,31 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     for module in (health, data, orbits, instances, runs, benchmarks):
         app.include_router(module.router, prefix=settings.api_prefix)
     app.include_router(ws.router)
+    if settings.static_dir is not None:
+        mount_spa(app, settings.static_dir, settings.api_prefix)
     return app
+
+
+def mount_spa(app: FastAPI, directory: Path, api_prefix: str) -> None:
+    """Serve a built single-page app; unknown non-API paths fall back to index.html."""
+    from fastapi.staticfiles import StaticFiles  # noqa: PLC0415
+    from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: PLC0415
+    from starlette.types import Scope  # noqa: PLC0415
+
+    if not (directory / "index.html").is_file():
+        raise RuntimeError(f"STATIC_DIR {directory} has no index.html (run `pnpm build`)")
+    reserved = (api_prefix.strip("/") + "/", "ws/", "docs", "redoc", "openapi.json")
+
+    class SPAStaticFiles(StaticFiles):
+        async def get_response(self, path: str, scope: Scope) -> Response:
+            try:
+                return await super().get_response(path, scope)
+            except StarletteHTTPException as exc:
+                if exc.status_code != 404 or path.replace("\\", "/").startswith(reserved):
+                    raise
+                return await super().get_response("index.html", scope)
+
+    app.mount("/", SPAStaticFiles(directory=directory, html=True), name="spa")
 
 
 app = create_app()

@@ -14,6 +14,7 @@ class Health(ApiModel):
     job_executor: str
     active_runs: int
     active_benchmarks: int
+    read_only: bool = False
     versions: dict[str, str | None]
 
 

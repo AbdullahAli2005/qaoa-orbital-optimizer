@@ -60,6 +60,14 @@ class Settings(BaseSettings):
     )
     max_request_bytes: int = Field(default=10_000_000, ge=1024)
 
+    # --- Demo deployment (R-04) ---
+    read_only: bool = Field(
+        default=False, description="demo mode: every write endpoint answers 403"
+    )
+    static_dir: Path | None = Field(
+        default=None, description="serve a built frontend (frontend/dist) from the API"
+    )
+
     @property
     def snapshots_dir(self) -> Path:
         return self.data_dir / "snapshots"

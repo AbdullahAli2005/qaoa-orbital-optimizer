@@ -14,13 +14,14 @@ import logging
 import threading
 import uuid
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, Literal
 
 import yaml
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import REPO_ROOT, Settings
-from app.db.models import Benchmark, Instance, Run
+from app.db.models import Benchmark, Instance, Optimum, Run
 from app.db.repositories import BenchmarkRepo, SolverConfigRepo
 from app.db.session import session_scope
 from app.errors import ConflictError, NotFoundError, UnprocessableError
@@ -202,6 +203,59 @@ class BenchmarkService:
             )
             s.merge(row)
 
+    def import_store(self, directory: Path) -> Benchmark:
+        """Register an existing results directory (e.g. from the CLI suite) and ingest its runs.
+
+        Idempotent: the benchmark id derives from the config hash, runs are merged by id.
+        Used to seed the read-only demo with precomputed results.
+        """
+        from core.benchmark.optima import OptimumRegistry  # noqa: PLC0415
+
+        store = BenchmarkStore(directory)
+        text = (directory / "config.yaml").read_text(encoding="utf-8")
+        config = ExperimentConfig.model_validate(yaml.safe_load(text))
+        records = store.records()
+        manifest = store.manifest() or {}
+        bench_id = f"bench_{config.config_hash()[:12]}"
+        with session_scope(self.sf) as s:
+            row = s.get(Benchmark, bench_id) or Benchmark(id=bench_id)
+            row.name, row.config_yaml, row.config_hash = config.name, text, config.config_hash()
+            row.status, row.results_dir = "completed", str(directory)
+            row.n_tasks = int(manifest.get("n_tasks") or len(records))
+            row.n_completed = sum(r.status == "ok" for r in records)
+            row.n_failed = sum(r.status != "ok" for r in records)
+            started = min((r.started_at for r in records), default=None)
+            finished = max((r.finished_at for r in records), default=None)
+            row.created_at = started or datetime.now(UTC)
+            row.started_at, row.finished_at = started, finished
+            s.merge(row)
+        seen: set[str] = set()
+        for record in records:
+            self._ingest(bench_id, store, record, seen)
+        if store.optima_path.is_file():
+            registry = OptimumRegistry(store.optima_path)
+            with session_scope(self.sf) as s:
+                for instance_id in seen:
+                    if instance_id not in registry or s.get(Instance, instance_id) is None:
+                        continue
+                    e = registry.get(instance_id)
+                    s.merge(
+                        Optimum(
+                            instance_id=instance_id,
+                            solver=e.solver,
+                            objective=e.objective,
+                            bitstring=e.bitstring,
+                            proven_optimal=e.proven_optimal,
+                            optimal_bitstrings=e.optimal_bitstrings,
+                            n_optimal=e.n_optimal,
+                            ground_energy=e.ground_energy,
+                            mean_energy=e.mean_energy,
+                            penalty_valid=e.penalty_valid,
+                            computed_at=e.computed_at,
+                        )
+                    )
+        return self.get(bench_id)
+
     def _update(self, bench_id: str, **fields: Any) -> None:
         with session_scope(self.sf) as s:
             row = s.get(Benchmark, bench_id)
@@ -226,8 +280,6 @@ class BenchmarkService:
         row = self.get(bench_id)
         if not row.results_dir:
             raise NotFoundError(f"benchmark {bench_id} has no results yet")
-        from pathlib import Path  # noqa: PLC0415
-
         return BenchmarkStore(Path(row.results_dir))
 
     def manifest(self, bench_id: str) -> dict[str, Any] | None:

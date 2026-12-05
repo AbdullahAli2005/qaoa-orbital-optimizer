@@ -42,6 +42,7 @@ def health(ctx: Ctx) -> Health:
         job_executor=ctx.settings.job_executor,
         active_runs=len(ctx.runner.active_runs()),
         active_benchmarks=len(ctx.runner.active_benchmarks()),
+        read_only=ctx.settings.read_only,
         versions={k: versions.get(k) for k in VERSION_KEYS},
     )
 
