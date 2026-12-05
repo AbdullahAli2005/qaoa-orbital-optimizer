@@ -21,8 +21,10 @@ wins.
 from __future__ import annotations
 
 import json
+import os
 import platform
 import subprocess
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -132,9 +134,17 @@ class BenchmarkStore:
         return data
 
     def _write_manifest(self, data: dict[str, Any]) -> None:
-        self.manifest_path.write_text(
-            json.dumps(data, indent=2, default=str) + "\n", encoding="utf-8"
-        )
+        # Atomic replace: the API reads the manifest while a benchmark is updating it.
+        tmp = self.manifest_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data, indent=2, default=str) + "\n", encoding="utf-8")
+        for attempt in range(20):
+            try:
+                os.replace(tmp, self.manifest_path)
+                return
+            except PermissionError:  # Windows: a reader holds the file open
+                if attempt == 19:
+                    raise
+                time.sleep(0.01)
 
     def update_manifest(self, **fields: Any) -> None:
         data = self.manifest() or {}

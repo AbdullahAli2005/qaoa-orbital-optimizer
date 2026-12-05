@@ -9,6 +9,8 @@
 - **Isolation and hard timeouts.** Runs execute in a ``pebble`` process pool. A run that
   exceeds ``timeout_s`` has its worker process killed and replaced, so a hung solver can't
   stall the benchmark. ``workers = 0`` runs in-process (debugging; no hard timeout).
+- **Cancellation.** An optional ``threading.Event``: inline runs stop between tasks; pool runs
+  stop the pool (killing in-flight workers). Finished runs stay saved, so it can resume.
 - **Scoring.** Metrics are computed in the parent against the optimum registry, then the
   record is appended and flushed immediately.
 """
@@ -17,6 +19,7 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import logging
+import threading
 import time
 import traceback
 from collections.abc import Callable
@@ -56,6 +59,11 @@ class BenchmarkResult:
     skipped: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     interrupted: bool = False
+    cancelled: bool = False
+
+
+class BenchmarkCancelledError(Exception):
+    """Raised inside the runner when the caller's cancel event is set."""
 
 
 def plan(config: ExperimentConfig, instances: list[BenchInstance]) -> tuple[list[Task], list[str]]:
@@ -131,6 +139,7 @@ def run_benchmark(
     retry_failed: bool = False,
     limit: int | None = None,
     only_labels: list[str] | None = None,
+    cancel: threading.Event | None = None,
     progress: ProgressFn | None = None,
 ) -> BenchmarkResult:
     store = BenchmarkStore.for_config(config, results_root)
@@ -226,9 +235,11 @@ def run_benchmark(
     workers = config.options.workers if workers is None else workers
     try:
         if workers == 0:
-            _run_inline(pending, by_id, config, optima, record)
+            _run_inline(pending, by_id, config, optima, record, cancel)
         else:
-            _run_pool(pending, by_id, config, optima, record, workers)
+            _run_pool(pending, by_id, config, optima, record, workers, cancel)
+    except BenchmarkCancelledError:
+        outcome.cancelled = True
     except KeyboardInterrupt:
         outcome.interrupted = True
         logger.warning(
@@ -237,7 +248,11 @@ def run_benchmark(
     finally:
         records = store.records()
         store.update_manifest(
-            status="interrupted" if outcome.interrupted else "complete",
+            status=(
+                "cancelled"
+                if outcome.cancelled
+                else "interrupted" if outcome.interrupted else "complete"
+            ),
             n_records=len(records),
             n_ok=sum(r.status == "ok" for r in records),
             n_failed=sum(r.status != "ok" for r in records),
@@ -266,8 +281,11 @@ def _run_inline(
     config: ExperimentConfig,
     optima: OptimumRegistry,
     record: Any,
+    cancel: threading.Event | None = None,
 ) -> None:
     for task in pending:
+        if cancel is not None and cancel.is_set():
+            raise BenchmarkCancelledError
         cfg = _solver_config(task, config, optima)
         started, t0 = datetime.now(UTC), time.perf_counter()
         try:
@@ -287,6 +305,7 @@ def _run_pool(
     optima: OptimumRegistry,
     record: Any,
     workers: int,
+    cancel: threading.Event | None = None,
 ) -> None:
     from pebble import ProcessExpired, ProcessPool  # noqa: PLC0415
 
@@ -306,35 +325,40 @@ def _run_pool(
                     timeout=config.options.timeout_s,
                 )
                 futures[fut] = (task, cfg, datetime.now(UTC), time.perf_counter())
-            for finished in cf.as_completed(futures):
-                task, cfg, started, t0 = futures[finished]
-                try:
-                    result = finished.result()
-                except cf.TimeoutError:
-                    record(
-                        task,
-                        cfg,
-                        started,
-                        t0,
-                        "timeout",
-                        None,
-                        f"exceeded {config.options.timeout_s:g} s",
-                    )
-                except ProcessExpired as exc:
-                    record(
-                        task,
-                        cfg,
-                        started,
-                        t0,
-                        "error",
-                        None,
-                        f"worker died (exit code {exc.exitcode})",
-                    )
-                except Exception as exc:
-                    record(task, cfg, started, t0, "error", None, _format(exc))
-                else:
-                    record(task, cfg, started, t0, "ok", result, None)
-        except KeyboardInterrupt:
+            remaining = set(futures)
+            while remaining:
+                if cancel is not None and cancel.is_set():
+                    raise BenchmarkCancelledError
+                done, remaining = cf.wait(remaining, timeout=0.5, return_when=cf.FIRST_COMPLETED)
+                for finished in done:
+                    task, cfg, started, t0 = futures[finished]
+                    try:
+                        result = finished.result()
+                    except cf.TimeoutError:
+                        record(
+                            task,
+                            cfg,
+                            started,
+                            t0,
+                            "timeout",
+                            None,
+                            f"exceeded {config.options.timeout_s:g} s",
+                        )
+                    except ProcessExpired as exc:
+                        record(
+                            task,
+                            cfg,
+                            started,
+                            t0,
+                            "error",
+                            None,
+                            f"worker died (exit code {exc.exitcode})",
+                        )
+                    except Exception as exc:
+                        record(task, cfg, started, t0, "error", None, _format(exc))
+                    else:
+                        record(task, cfg, started, t0, "ok", result, None)
+        except (KeyboardInterrupt, BenchmarkCancelledError):
             pool.stop()  # type: ignore[no-untyped-call]
             raise
 

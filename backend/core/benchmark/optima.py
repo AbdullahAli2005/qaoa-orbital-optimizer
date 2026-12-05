@@ -36,6 +36,7 @@ class OptimumEntry(BaseModel):
     objective: float
     solver: str
     proven_optimal: bool
+    bitstring: str | None = None  # one optimal solution
     cross_checked: bool = False
     cross_check_agrees: bool | None = None
     optimal_bitstrings: list[str] | None = None
@@ -114,7 +115,7 @@ def compute_optimum(
     config: dict[str, Any] = {"time_limit_s": time_limit_s} if solver != "brute_force" else {}
     exact = get_solver(solver, config).solve(problem, seed=0)
     objective, proven = exact.objective, exact.proven_optimal
-    fields: dict[str, Any] = {}
+    fields: dict[str, Any] = {"bitstring": exact.bitstring}
 
     if problem.n_qubits <= cross_check_max_qubits:
         truth = get_solver("brute_force", {"max_qubits": 26, "keep_optimal": 4096}).solve(problem)
