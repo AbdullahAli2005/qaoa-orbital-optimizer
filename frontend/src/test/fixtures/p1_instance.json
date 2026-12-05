@@ -1,0 +1,290 @@
+{
+ "id": "inst_f67d4db17428",
+ "kind": "vertex_cover",
+ "name": "p1-snap_2026-10-18_celestrak_starlink-shell-sample-k8",
+ "source": "real",
+ "snapshot_id": "snap_2026-10-18_celestrak_starlink-shell-sample",
+ "n_qubits": 8,
+ "n_edges": 8,
+ "penalty": 2.386394,
+ "seed": null,
+ "created_at": "2026-11-29T13:24:00.390805",
+ "params": {
+  "source": "real",
+  "kind": "vertex_cover",
+  "snapshot_id": "snap_2026-10-18_celestrak_starlink-shell-sample",
+  "window_hours": 6.0,
+  "screening_km": 50.0,
+  "step_s": 30.0,
+  "target_qubits": 8,
+  "extraction": "bfs",
+  "seed": null,
+  "fuel_jitter": 0.2,
+  "cost_seed": 0
+ },
+ "summary": {
+  "id": "inst_f67d4db17428",
+  "kind": "vertex_cover",
+  "name": "p1-snap_2026-10-18_celestrak_starlink-shell-sample-k8",
+  "n_qubits": 8,
+  "n_edges": 8,
+  "density": 0.2857142857142857,
+  "max_degree": 3,
+  "components": 1,
+  "weight_min": 0.838659,
+  "weight_max": 1.193197,
+  "penalty": 2.386394,
+  "constant": 0.0
+ },
+ "graph": {
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+   {
+    "name": "STARLINK-2432",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.0077022901315789,
+    "fuel_factor": 0.8815926019110735,
+    "cost": 0.888383,
+    "object_type": "payload",
+    "norad_id": 47840,
+    "label": "STARLINK-2432",
+    "weight": 0.888383,
+    "id": 4
+   },
+   {
+    "name": "STARLINK-2356",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.0077490960526316,
+    "fuel_factor": 0.8322105184854256,
+    "cost": 0.838659,
+    "object_type": "payload",
+    "norad_id": 47896,
+    "label": "STARLINK-2356",
+    "weight": 0.838659,
+    "id": 5
+   },
+   {
+    "name": "STARLINK-1558",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.0097496111842106,
+    "fuel_factor": 1.0757289903691083,
+    "cost": 1.086217,
+    "object_type": "payload",
+    "norad_id": 46035,
+    "label": "STARLINK-1558",
+    "weight": 1.086217,
+    "id": 0
+   },
+   {
+    "name": "STARLINK-2099",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.0081365355263159,
+    "fuel_factor": 0.9247970140713213,
+    "cost": 0.932322,
+    "object_type": "payload",
+    "norad_id": 47379,
+    "label": "STARLINK-2099",
+    "weight": 0.932322,
+    "id": 3
+   },
+   {
+    "name": "STARLINK-2034",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.0083895256578947,
+    "fuel_factor": 0.8549357704228784,
+    "cost": 0.862108,
+    "object_type": "payload",
+    "norad_id": 47352,
+    "label": "STARLINK-2034",
+    "weight": 0.862108,
+    "id": 2
+   },
+   {
+    "name": "STARLINK-1582",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.009090625,
+    "fuel_factor": 1.1824480138838103,
+    "cost": 1.193197,
+    "object_type": "payload",
+    "norad_id": 46043,
+    "label": "STARLINK-1582",
+    "weight": 1.193197,
+    "id": 1
+   },
+   {
+    "name": "STARLINK-2465",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.0077063032894737,
+    "fuel_factor": 0.8785704381410798,
+    "cost": 0.885341,
+    "object_type": "payload",
+    "norad_id": 48124,
+    "label": "STARLINK-2465",
+    "weight": 0.885341,
+    "id": 6
+   },
+   {
+    "name": "STARLINK-2467",
+    "mass_class": "constellation",
+    "maneuverable": true,
+    "class_weight": 1.0,
+    "altitude_factor": 1.0077157256578948,
+    "fuel_factor": 1.1429654964494476,
+    "cost": 1.151784,
+    "object_type": "payload",
+    "norad_id": 48126,
+    "label": "STARLINK-2467",
+    "weight": 1.151784,
+    "id": 7
+   }
+  ],
+  "edges": [
+   {
+    "n_events": 2,
+    "min_miss_km": 11.069022364215524,
+    "max_pc": 1.383999044919013e-13,
+    "max_risk_score": 0.0,
+    "first_tca": "2026-10-18T17:12:30.368887+00:00",
+    "source": 4,
+    "target": 0
+   },
+   {
+    "n_events": 5,
+    "min_miss_km": 6.7981535790669625,
+    "max_pc": 1.0358208065507332e-08,
+    "max_risk_score": 0.2878978043500541,
+    "first_tca": "2026-10-18T14:12:12.438243+00:00",
+    "source": 5,
+    "target": 1
+   },
+   {
+    "n_events": 2,
+    "min_miss_km": 14.268462745718463,
+    "max_pc": 1.6204393593474793e-17,
+    "max_risk_score": 0.0,
+    "first_tca": "2026-10-18T14:43:02.517280+00:00",
+    "source": 0,
+    "target": 7
+   },
+   {
+    "n_events": 4,
+    "min_miss_km": 11.647260339336341,
+    "max_pc": 7.057023876216046e-17,
+    "max_risk_score": 0.0,
+    "first_tca": "2026-10-18T14:34:37.580121+00:00",
+    "source": 0,
+    "target": 2
+   },
+   {
+    "n_events": 3,
+    "min_miss_km": 22.84225547405025,
+    "max_pc": 2.7806247906930347e-33,
+    "max_risk_score": 0.0,
+    "first_tca": "2026-10-18T14:29:47.810929+00:00",
+    "source": 3,
+    "target": 7
+   },
+   {
+    "n_events": 1,
+    "min_miss_km": 45.18164998903157,
+    "max_pc": 0.0,
+    "max_risk_score": 0.0,
+    "first_tca": "2026-10-18T14:30:17.086072+00:00",
+    "source": 3,
+    "target": 6
+   },
+   {
+    "n_events": 1,
+    "min_miss_km": 44.28105259731483,
+    "max_pc": 0.0,
+    "max_risk_score": 0.0,
+    "first_tca": "2026-10-18T19:16:15.211729+00:00",
+    "source": 2,
+    "target": 1
+   },
+   {
+    "n_events": 3,
+    "min_miss_km": 6.803553444086377,
+    "max_pc": 2.0017356993107543e-07,
+    "max_risk_score": 0.4716295335039602,
+    "first_tca": "2026-10-18T17:03:56.349044+00:00",
+    "source": 1,
+    "target": 7
+   }
+  ]
+ },
+ "metadata": {
+  "source": "real",
+  "problem": "P1 collision-avoidance maneuver selection",
+  "snapshot_id": "snap_2026-10-18_celestrak_starlink-shell-sample",
+  "screening": {
+   "start": "2026-10-18T14:00:01+00:00",
+   "duration_hours": 6.0,
+   "threshold_km": 50.0,
+   "step_s": 30.0,
+   "n_events_used": 155
+  },
+  "cost_model": {
+   "name": "mass_altitude_v1",
+   "class_weights": {
+    "station": 20.0,
+    "visiting_vehicle": 8.0,
+    "payload": 3.0,
+    "constellation": 1.0
+   },
+   "reference_mean_motion": 15.2,
+   "fuel_jitter": 0.2,
+   "seed": 0,
+   "non_maneuverable_ids": []
+  },
+  "forced_maneuvers": [],
+  "non_maneuverable": [],
+  "unresolvable_pairs": [],
+  "forced_idle": [],
+  "variables": [
+   46035,
+   46043,
+   47352,
+   47379,
+   47840,
+   47896,
+   48124,
+   48126
+  ],
+  "extraction": {
+   "strategy": "bfs",
+   "seed": null,
+   "target_qubits": 8,
+   "nodes_before": 55,
+   "edges_before": 41,
+   "edges_dropped": 33
+  }
+ },
+ "optimum": {
+  "solver": "cpsat",
+  "objective": 3.211736,
+  "bitstring": "11010000",
+  "proven_optimal": true,
+  "n_optimal": 1,
+  "ground_energy": 3.211736000000002,
+  "mean_energy": 8.6917935,
+  "penalty_valid": true,
+  "computed_at": "2026-11-29T13:24:04.385264"
+ }
+}

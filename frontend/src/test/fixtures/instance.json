@@ -1,0 +1,133 @@
+{
+ "id": "inst_815b6073c32d",
+ "kind": "vertex_cover",
+ "name": "vertex_cover-erdos_renyi-n6-s1",
+ "source": "synthetic",
+ "snapshot_id": null,
+ "n_qubits": 6,
+ "n_edges": 9,
+ "penalty": 14.0,
+ "seed": 1,
+ "created_at": "2026-11-29T13:22:45.637522",
+ "params": {
+  "source": "synthetic",
+  "kind": "vertex_cover",
+  "family": "erdos_renyi",
+  "n": 6,
+  "seed": 1,
+  "weights": "uniform_int",
+  "params": {
+   "p": 0.5
+  }
+ },
+ "summary": {
+  "id": "inst_815b6073c32d",
+  "kind": "vertex_cover",
+  "name": "vertex_cover-erdos_renyi-n6-s1",
+  "n_qubits": 6,
+  "n_edges": 9,
+  "density": 0.6,
+  "max_degree": 5,
+  "components": 1,
+  "weight_min": 4.0,
+  "weight_max": 7.0,
+  "penalty": 14.0,
+  "constant": 0.0
+ },
+ "graph": {
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+   {
+    "label": "v0",
+    "weight": 6.0,
+    "id": 0
+   },
+   {
+    "label": "v1",
+    "weight": 4.0,
+    "id": 1
+   },
+   {
+    "label": "v2",
+    "weight": 4.0,
+    "id": 2
+   },
+   {
+    "label": "v3",
+    "weight": 7.0,
+    "id": 3
+   },
+   {
+    "label": "v4",
+    "weight": 7.0,
+    "id": 4
+   },
+   {
+    "label": "v5",
+    "weight": 6.0,
+    "id": 5
+   }
+  ],
+  "edges": [
+   {
+    "source": 0,
+    "target": 1
+   },
+   {
+    "source": 0,
+    "target": 4
+   },
+   {
+    "source": 0,
+    "target": 5
+   },
+   {
+    "source": 1,
+    "target": 2
+   },
+   {
+    "source": 1,
+    "target": 5
+   },
+   {
+    "source": 2,
+    "target": 3
+   },
+   {
+    "source": 2,
+    "target": 5
+   },
+   {
+    "source": 3,
+    "target": 5
+   },
+   {
+    "source": 4,
+    "target": 5
+   }
+  ]
+ },
+ "metadata": {
+  "source": "synthetic",
+  "family": "erdos_renyi",
+  "n": 6,
+  "seed": 1,
+  "weights": "uniform_int",
+  "graph_params": {
+   "p": 0.5
+  }
+ },
+ "optimum": {
+  "solver": "cpsat",
+  "objective": 16.0,
+  "bitstring": "101001",
+  "proven_optimal": true,
+  "n_optimal": 1,
+  "ground_energy": 16.0,
+  "mean_energy": 48.5,
+  "penalty_valid": true,
+  "computed_at": "2026-11-29T13:22:49.356612"
+ }
+}

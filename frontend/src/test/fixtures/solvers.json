@@ -1,0 +1,1147 @@
+[
+ {
+  "name": "brute_force",
+  "family": "exact",
+  "description": "Exhaustive enumeration of all 2^n assignments (ground truth, n <= 22).",
+  "available": true,
+  "reason": null,
+  "max_qubits": 26,
+  "config_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "max_qubits": {
+     "default": 22,
+     "maximum": 26,
+     "minimum": 1,
+     "title": "Max Qubits",
+     "type": "integer"
+    },
+    "chunk_qubits": {
+     "default": 18,
+     "maximum": 22,
+     "minimum": 4,
+     "title": "Chunk Qubits",
+     "type": "integer"
+    },
+    "keep_optimal": {
+     "default": 64,
+     "description": "how many optimal bitstrings to keep",
+     "maximum": 4096,
+     "minimum": 1,
+     "title": "Keep Optimal",
+     "type": "integer"
+    },
+    "tolerance": {
+     "default": 1e-09,
+     "minimum": 0,
+     "title": "Tolerance",
+     "type": "number"
+    }
+   },
+   "title": "BruteForceConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "cpsat",
+  "family": "exact",
+  "description": "OR-Tools CP-SAT (exact; primary baseline at all sizes).",
+  "available": true,
+  "reason": null,
+  "max_qubits": null,
+  "config_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "time_limit_s": {
+     "default": 60.0,
+     "exclusiveMinimum": 0,
+     "title": "Time Limit S",
+     "type": "number"
+    },
+    "num_workers": {
+     "default": 1,
+     "description": "1 = deterministic; more workers are faster but not",
+     "maximum": 64,
+     "minimum": 1,
+     "title": "Num Workers",
+     "type": "integer"
+    },
+    "linearization_level": {
+     "default": 2,
+     "description": "0-2; 2 adds the full LP relaxation",
+     "maximum": 2,
+     "minimum": 0,
+     "title": "Linearization Level",
+     "type": "integer"
+    },
+    "scale": {
+     "default": 1000000.0,
+     "description": "weight \u2192 integer scaling factor",
+     "minimum": 1,
+     "title": "Scale",
+     "type": "number"
+    },
+    "log_search": {
+     "default": false,
+     "title": "Log Search",
+     "type": "boolean"
+    }
+   },
+   "title": "CpSatConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "cvar_qaoa",
+  "family": "quantum",
+  "description": "CVaR-QAOA: optimizes the mean of the best alpha-fraction of outcomes.",
+  "available": true,
+  "reason": null,
+  "max_qubits": null,
+  "config_schema": {
+   "$defs": {
+    "NoiseConfig": {
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "default": "depolarizing",
+       "enum": [
+        "depolarizing",
+        "backend"
+       ],
+       "title": "Kind",
+       "type": "string"
+      },
+      "p1": {
+       "default": 0.001,
+       "description": "1-qubit depolarizing prob.",
+       "maximum": 0.75,
+       "minimum": 0,
+       "title": "P1",
+       "type": "number"
+      },
+      "p2": {
+       "default": 0.01,
+       "description": "2-qubit depolarizing prob.",
+       "maximum": 0.9375,
+       "minimum": 0,
+       "title": "P2",
+       "type": "number"
+      },
+      "readout": {
+       "default": 0.02,
+       "description": "symmetric readout flip prob.",
+       "maximum": 0.5,
+       "minimum": 0,
+       "title": "Readout",
+       "type": "number"
+      },
+      "backend": {
+       "default": "FakeBrisbane",
+       "description": "fake device for kind='backend'",
+       "title": "Backend",
+       "type": "string"
+      }
+     },
+     "title": "NoiseConfig",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "p": {
+     "default": 1,
+     "description": "number of QAOA layers",
+     "maximum": 12,
+     "minimum": 1,
+     "title": "P",
+     "type": "integer"
+    },
+    "optimizer": {
+     "default": "COBYLA",
+     "enum": [
+      "COBYLA",
+      "L-BFGS-B",
+      "SPSA"
+     ],
+     "title": "Optimizer",
+     "type": "string"
+    },
+    "maxiter": {
+     "default": 200,
+     "description": "per optimization run",
+     "maximum": 100000,
+     "minimum": 1,
+     "title": "Maxiter",
+     "type": "integer"
+    },
+    "tol": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": 1e-06,
+     "title": "Tol"
+    },
+    "init": {
+     "default": "linear_ramp",
+     "enum": [
+      "linear_ramp",
+      "random",
+      "interp",
+      "fixed"
+     ],
+     "title": "Init",
+     "type": "string"
+    },
+    "initial_point": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "[gamma_1..gamma_p, beta_1..beta_p]",
+     "title": "Initial Point"
+    },
+    "ramp_dt": {
+     "default": 0.75,
+     "exclusiveMinimum": 0,
+     "title": "Ramp Dt",
+     "type": "number"
+    },
+    "n_restarts": {
+     "default": 1,
+     "maximum": 100,
+     "minimum": 1,
+     "title": "N Restarts",
+     "type": "integer"
+    },
+    "objective": {
+     "default": "cvar",
+     "enum": [
+      "expectation",
+      "cvar"
+     ],
+     "title": "Objective",
+     "type": "string"
+    },
+    "alpha": {
+     "default": 0.25,
+     "description": "CVaR tail fraction",
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "title": "Alpha",
+     "type": "number"
+    },
+    "warm_start": {
+     "default": false,
+     "title": "Warm Start",
+     "type": "boolean"
+    },
+    "epsilon": {
+     "default": 0.25,
+     "description": "warm-start regularization",
+     "exclusiveMaximum": 0.5,
+     "exclusiveMinimum": 0,
+     "title": "Epsilon",
+     "type": "number"
+    },
+    "backend": {
+     "default": "statevector",
+     "enum": [
+      "statevector",
+      "aer",
+      "aer_noisy",
+      "fake_backend",
+      "ibm_runtime"
+     ],
+     "title": "Backend",
+     "type": "string"
+    },
+    "optimize_on": {
+     "anyOf": [
+      {
+       "enum": [
+        "backend",
+        "statevector"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "default: statevector for ibm_runtime, else the backend",
+     "title": "Optimize On"
+    },
+    "shots": {
+     "default": 1024,
+     "description": "per objective call",
+     "maximum": 1000000,
+     "minimum": 1,
+     "title": "Shots",
+     "type": "integer"
+    },
+    "final_shots": {
+     "default": 4096,
+     "maximum": 1000000,
+     "minimum": 1,
+     "title": "Final Shots",
+     "type": "integer"
+    },
+    "noise": {
+     "$ref": "#/$defs/NoiseConfig"
+    },
+    "fake_backend": {
+     "default": "FakeBrisbane",
+     "title": "Fake Backend",
+     "type": "string"
+    },
+    "ibm_backend": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "device name, 'least_busy', or fake_* for a dry run",
+     "title": "Ibm Backend"
+    },
+    "optimization_level": {
+     "default": 1,
+     "maximum": 3,
+     "minimum": 0,
+     "title": "Optimization Level",
+     "type": "integer"
+    },
+    "normalize": {
+     "default": true,
+     "title": "Normalize",
+     "type": "boolean"
+    },
+    "compute_metrics": {
+     "default": true,
+     "title": "Compute Metrics",
+     "type": "boolean"
+    },
+    "max_qubits": {
+     "default": 22,
+     "maximum": 26,
+     "minimum": 1,
+     "title": "Max Qubits",
+     "type": "integer"
+    },
+    "top_k": {
+     "default": 64,
+     "maximum": 4096,
+     "minimum": 1,
+     "title": "Top K",
+     "type": "integer"
+    },
+    "track_bitstrings": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 4096,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "report the exact total probability of these bitstrings (benchmarks pass the constrained-optimal solutions here)",
+     "title": "Track Bitstrings"
+    }
+   },
+   "title": "CVaRConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "greedy",
+  "family": "heuristic",
+  "description": "Greedy weight/degree ratio heuristic (Chvatal for VC, GWMIN for MIS).",
+  "available": true,
+  "reason": null,
+  "max_qubits": null,
+  "config_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "strategy": {
+     "default": "ratio",
+     "enum": [
+      "ratio",
+      "degree"
+     ],
+     "title": "Strategy",
+     "type": "string"
+    },
+    "randomized_ties": {
+     "default": false,
+     "title": "Randomized Ties",
+     "type": "boolean"
+    },
+    "polish": {
+     "default": true,
+     "description": "prune (VC) / fill (MIS) after the greedy pass",
+     "title": "Polish",
+     "type": "boolean"
+    }
+   },
+   "title": "GreedyConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "gurobi",
+  "family": "exact",
+  "description": "Gurobi MIP (optional; needs gurobipy + license, GUROBI_ENABLED=true).",
+  "available": false,
+  "reason": "gurobipy is not installed (uv sync --extra gurobi)",
+  "max_qubits": null,
+  "config_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "time_limit_s": {
+     "default": 60.0,
+     "exclusiveMinimum": 0,
+     "title": "Time Limit S",
+     "type": "number"
+    },
+    "threads": {
+     "default": 1,
+     "maximum": 64,
+     "minimum": 1,
+     "title": "Threads",
+     "type": "integer"
+    },
+    "mip_gap": {
+     "default": 0.0,
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Mip Gap",
+     "type": "number"
+    }
+   },
+   "title": "GurobiConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "pulp_cbc",
+  "family": "exact",
+  "description": "PuLP with the bundled COIN-OR CBC branch-and-cut MILP solver (exact).",
+  "available": true,
+  "reason": null,
+  "max_qubits": null,
+  "config_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "time_limit_s": {
+     "default": 60.0,
+     "exclusiveMinimum": 0,
+     "title": "Time Limit S",
+     "type": "number"
+    },
+    "threads": {
+     "anyOf": [
+      {
+       "maximum": 64,
+       "minimum": 2,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "parallel threads (unset = CBC's single-threaded default)",
+     "title": "Threads"
+    },
+    "gap_rel": {
+     "default": 0.0,
+     "description": "relative MIP gap (0 = exact)",
+     "maximum": 1,
+     "minimum": 0,
+     "title": "Gap Rel",
+     "type": "number"
+    },
+    "msg": {
+     "default": false,
+     "title": "Msg",
+     "type": "boolean"
+    }
+   },
+   "title": "PulpCbcConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "qaoa",
+  "family": "quantum",
+  "description": "Vanilla QAOA (expectation objective) on statevector, Aer, noisy or IBM backends.",
+  "available": true,
+  "reason": null,
+  "max_qubits": null,
+  "config_schema": {
+   "$defs": {
+    "NoiseConfig": {
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "default": "depolarizing",
+       "enum": [
+        "depolarizing",
+        "backend"
+       ],
+       "title": "Kind",
+       "type": "string"
+      },
+      "p1": {
+       "default": 0.001,
+       "description": "1-qubit depolarizing prob.",
+       "maximum": 0.75,
+       "minimum": 0,
+       "title": "P1",
+       "type": "number"
+      },
+      "p2": {
+       "default": 0.01,
+       "description": "2-qubit depolarizing prob.",
+       "maximum": 0.9375,
+       "minimum": 0,
+       "title": "P2",
+       "type": "number"
+      },
+      "readout": {
+       "default": 0.02,
+       "description": "symmetric readout flip prob.",
+       "maximum": 0.5,
+       "minimum": 0,
+       "title": "Readout",
+       "type": "number"
+      },
+      "backend": {
+       "default": "FakeBrisbane",
+       "description": "fake device for kind='backend'",
+       "title": "Backend",
+       "type": "string"
+      }
+     },
+     "title": "NoiseConfig",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "p": {
+     "default": 1,
+     "description": "number of QAOA layers",
+     "maximum": 12,
+     "minimum": 1,
+     "title": "P",
+     "type": "integer"
+    },
+    "optimizer": {
+     "default": "COBYLA",
+     "enum": [
+      "COBYLA",
+      "L-BFGS-B",
+      "SPSA"
+     ],
+     "title": "Optimizer",
+     "type": "string"
+    },
+    "maxiter": {
+     "default": 200,
+     "description": "per optimization run",
+     "maximum": 100000,
+     "minimum": 1,
+     "title": "Maxiter",
+     "type": "integer"
+    },
+    "tol": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": 1e-06,
+     "title": "Tol"
+    },
+    "init": {
+     "default": "linear_ramp",
+     "enum": [
+      "linear_ramp",
+      "random",
+      "interp",
+      "fixed"
+     ],
+     "title": "Init",
+     "type": "string"
+    },
+    "initial_point": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "[gamma_1..gamma_p, beta_1..beta_p]",
+     "title": "Initial Point"
+    },
+    "ramp_dt": {
+     "default": 0.75,
+     "exclusiveMinimum": 0,
+     "title": "Ramp Dt",
+     "type": "number"
+    },
+    "n_restarts": {
+     "default": 1,
+     "maximum": 100,
+     "minimum": 1,
+     "title": "N Restarts",
+     "type": "integer"
+    },
+    "objective": {
+     "default": "expectation",
+     "enum": [
+      "expectation",
+      "cvar"
+     ],
+     "title": "Objective",
+     "type": "string"
+    },
+    "alpha": {
+     "default": 1.0,
+     "description": "CVaR tail fraction",
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "title": "Alpha",
+     "type": "number"
+    },
+    "warm_start": {
+     "default": false,
+     "title": "Warm Start",
+     "type": "boolean"
+    },
+    "epsilon": {
+     "default": 0.25,
+     "description": "warm-start regularization",
+     "exclusiveMaximum": 0.5,
+     "exclusiveMinimum": 0,
+     "title": "Epsilon",
+     "type": "number"
+    },
+    "backend": {
+     "default": "statevector",
+     "enum": [
+      "statevector",
+      "aer",
+      "aer_noisy",
+      "fake_backend",
+      "ibm_runtime"
+     ],
+     "title": "Backend",
+     "type": "string"
+    },
+    "optimize_on": {
+     "anyOf": [
+      {
+       "enum": [
+        "backend",
+        "statevector"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "default: statevector for ibm_runtime, else the backend",
+     "title": "Optimize On"
+    },
+    "shots": {
+     "default": 1024,
+     "description": "per objective call",
+     "maximum": 1000000,
+     "minimum": 1,
+     "title": "Shots",
+     "type": "integer"
+    },
+    "final_shots": {
+     "default": 4096,
+     "maximum": 1000000,
+     "minimum": 1,
+     "title": "Final Shots",
+     "type": "integer"
+    },
+    "noise": {
+     "$ref": "#/$defs/NoiseConfig"
+    },
+    "fake_backend": {
+     "default": "FakeBrisbane",
+     "title": "Fake Backend",
+     "type": "string"
+    },
+    "ibm_backend": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "device name, 'least_busy', or fake_* for a dry run",
+     "title": "Ibm Backend"
+    },
+    "optimization_level": {
+     "default": 1,
+     "maximum": 3,
+     "minimum": 0,
+     "title": "Optimization Level",
+     "type": "integer"
+    },
+    "normalize": {
+     "default": true,
+     "title": "Normalize",
+     "type": "boolean"
+    },
+    "compute_metrics": {
+     "default": true,
+     "title": "Compute Metrics",
+     "type": "boolean"
+    },
+    "max_qubits": {
+     "default": 22,
+     "maximum": 26,
+     "minimum": 1,
+     "title": "Max Qubits",
+     "type": "integer"
+    },
+    "top_k": {
+     "default": 64,
+     "maximum": 4096,
+     "minimum": 1,
+     "title": "Top K",
+     "type": "integer"
+    },
+    "track_bitstrings": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 4096,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "report the exact total probability of these bitstrings (benchmarks pass the constrained-optimal solutions here)",
+     "title": "Track Bitstrings"
+    }
+   },
+   "title": "QAOAConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "simulated_annealing",
+  "family": "heuristic",
+  "description": "Simulated annealing on the penalty QUBO (numpy or D-Wave backend).",
+  "available": true,
+  "reason": null,
+  "max_qubits": null,
+  "config_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "backend": {
+     "default": "numpy",
+     "enum": [
+      "numpy",
+      "dwave"
+     ],
+     "title": "Backend",
+     "type": "string"
+    },
+    "num_reads": {
+     "default": 100,
+     "maximum": 100000,
+     "minimum": 1,
+     "title": "Num Reads",
+     "type": "integer"
+    },
+    "num_sweeps": {
+     "default": 1000,
+     "maximum": 1000000,
+     "minimum": 1,
+     "title": "Num Sweeps",
+     "type": "integer"
+    },
+    "beta_min": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Beta Min"
+    },
+    "beta_max": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Beta Max"
+    },
+    "schedule": {
+     "default": "geometric",
+     "enum": [
+      "geometric",
+      "linear"
+     ],
+     "title": "Schedule",
+     "type": "string"
+    },
+    "trace_points": {
+     "default": 50,
+     "maximum": 10000,
+     "minimum": 1,
+     "title": "Trace Points",
+     "type": "integer"
+    }
+   },
+   "title": "AnnealingConfig",
+   "type": "object"
+  }
+ },
+ {
+  "name": "warm_start_qaoa",
+  "family": "quantum",
+  "description": "Warm-start QAOA: LP-relaxation initial state and matching mixer.",
+  "available": true,
+  "reason": null,
+  "max_qubits": null,
+  "config_schema": {
+   "$defs": {
+    "NoiseConfig": {
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "default": "depolarizing",
+       "enum": [
+        "depolarizing",
+        "backend"
+       ],
+       "title": "Kind",
+       "type": "string"
+      },
+      "p1": {
+       "default": 0.001,
+       "description": "1-qubit depolarizing prob.",
+       "maximum": 0.75,
+       "minimum": 0,
+       "title": "P1",
+       "type": "number"
+      },
+      "p2": {
+       "default": 0.01,
+       "description": "2-qubit depolarizing prob.",
+       "maximum": 0.9375,
+       "minimum": 0,
+       "title": "P2",
+       "type": "number"
+      },
+      "readout": {
+       "default": 0.02,
+       "description": "symmetric readout flip prob.",
+       "maximum": 0.5,
+       "minimum": 0,
+       "title": "Readout",
+       "type": "number"
+      },
+      "backend": {
+       "default": "FakeBrisbane",
+       "description": "fake device for kind='backend'",
+       "title": "Backend",
+       "type": "string"
+      }
+     },
+     "title": "NoiseConfig",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "p": {
+     "default": 1,
+     "description": "number of QAOA layers",
+     "maximum": 12,
+     "minimum": 1,
+     "title": "P",
+     "type": "integer"
+    },
+    "optimizer": {
+     "default": "COBYLA",
+     "enum": [
+      "COBYLA",
+      "L-BFGS-B",
+      "SPSA"
+     ],
+     "title": "Optimizer",
+     "type": "string"
+    },
+    "maxiter": {
+     "default": 200,
+     "description": "per optimization run",
+     "maximum": 100000,
+     "minimum": 1,
+     "title": "Maxiter",
+     "type": "integer"
+    },
+    "tol": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": 1e-06,
+     "title": "Tol"
+    },
+    "init": {
+     "default": "linear_ramp",
+     "enum": [
+      "linear_ramp",
+      "random",
+      "interp",
+      "fixed"
+     ],
+     "title": "Init",
+     "type": "string"
+    },
+    "initial_point": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "[gamma_1..gamma_p, beta_1..beta_p]",
+     "title": "Initial Point"
+    },
+    "ramp_dt": {
+     "default": 0.75,
+     "exclusiveMinimum": 0,
+     "title": "Ramp Dt",
+     "type": "number"
+    },
+    "n_restarts": {
+     "default": 1,
+     "maximum": 100,
+     "minimum": 1,
+     "title": "N Restarts",
+     "type": "integer"
+    },
+    "objective": {
+     "default": "expectation",
+     "enum": [
+      "expectation",
+      "cvar"
+     ],
+     "title": "Objective",
+     "type": "string"
+    },
+    "alpha": {
+     "default": 1.0,
+     "description": "CVaR tail fraction",
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "title": "Alpha",
+     "type": "number"
+    },
+    "warm_start": {
+     "default": true,
+     "title": "Warm Start",
+     "type": "boolean"
+    },
+    "epsilon": {
+     "default": 0.25,
+     "exclusiveMaximum": 0.5,
+     "exclusiveMinimum": 0,
+     "title": "Epsilon",
+     "type": "number"
+    },
+    "backend": {
+     "default": "statevector",
+     "enum": [
+      "statevector",
+      "aer",
+      "aer_noisy",
+      "fake_backend",
+      "ibm_runtime"
+     ],
+     "title": "Backend",
+     "type": "string"
+    },
+    "optimize_on": {
+     "anyOf": [
+      {
+       "enum": [
+        "backend",
+        "statevector"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "default: statevector for ibm_runtime, else the backend",
+     "title": "Optimize On"
+    },
+    "shots": {
+     "default": 1024,
+     "description": "per objective call",
+     "maximum": 1000000,
+     "minimum": 1,
+     "title": "Shots",
+     "type": "integer"
+    },
+    "final_shots": {
+     "default": 4096,
+     "maximum": 1000000,
+     "minimum": 1,
+     "title": "Final Shots",
+     "type": "integer"
+    },
+    "noise": {
+     "$ref": "#/$defs/NoiseConfig"
+    },
+    "fake_backend": {
+     "default": "FakeBrisbane",
+     "title": "Fake Backend",
+     "type": "string"
+    },
+    "ibm_backend": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "device name, 'least_busy', or fake_* for a dry run",
+     "title": "Ibm Backend"
+    },
+    "optimization_level": {
+     "default": 1,
+     "maximum": 3,
+     "minimum": 0,
+     "title": "Optimization Level",
+     "type": "integer"
+    },
+    "normalize": {
+     "default": true,
+     "title": "Normalize",
+     "type": "boolean"
+    },
+    "compute_metrics": {
+     "default": true,
+     "title": "Compute Metrics",
+     "type": "boolean"
+    },
+    "max_qubits": {
+     "default": 22,
+     "maximum": 26,
+     "minimum": 1,
+     "title": "Max Qubits",
+     "type": "integer"
+    },
+    "top_k": {
+     "default": 64,
+     "maximum": 4096,
+     "minimum": 1,
+     "title": "Top K",
+     "type": "integer"
+    },
+    "track_bitstrings": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 4096,
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "report the exact total probability of these bitstrings (benchmarks pass the constrained-optimal solutions here)",
+     "title": "Track Bitstrings"
+    }
+   },
+   "title": "WarmStartConfig",
+   "type": "object"
+  }
+ }
+]

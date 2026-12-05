@@ -1,0 +1,139 @@
+{
+ "id": "run_903b34ea24264c12",
+ "instance_id": "inst_815b6073c32d",
+ "benchmark_id": null,
+ "solver": "qaoa",
+ "config": {
+  "p": 1,
+  "optimizer": "COBYLA",
+  "maxiter": 15,
+  "tol": 1e-06,
+  "init": "linear_ramp",
+  "initial_point": null,
+  "ramp_dt": 0.75,
+  "n_restarts": 1,
+  "objective": "expectation",
+  "alpha": 1.0,
+  "warm_start": false,
+  "epsilon": 0.25,
+  "backend": "statevector",
+  "optimize_on": null,
+  "shots": 1024,
+  "final_shots": 4096,
+  "noise": {
+   "kind": "depolarizing",
+   "p1": 0.001,
+   "p2": 0.01,
+   "readout": 0.02,
+   "backend": "FakeBrisbane"
+  },
+  "fake_backend": "FakeBrisbane",
+  "ibm_backend": null,
+  "optimization_level": 1,
+  "normalize": true,
+  "compute_metrics": true,
+  "max_qubits": 22,
+  "top_k": 64
+ },
+ "seed": 0,
+ "status": "succeeded",
+ "created_at": "2026-11-29T13:22:49.925721",
+ "started_at": "2026-11-29T13:22:49.951291",
+ "finished_at": "2026-11-29T13:23:12.930618",
+ "wall_time_s": 14.64337099995464,
+ "bitstring": "101001",
+ "objective": 16.0,
+ "feasible": true,
+ "approx_ratio": 1.0,
+ "success_prob": 0.04754726200072367,
+ "depth": 30,
+ "two_qubit_gates": 18,
+ "n_evals": 15,
+ "error": null,
+ "result_status": "feasible",
+ "metrics": {
+  "objective": 16.0,
+  "optimum": 16.0,
+  "feasible": true,
+  "approx_ratio": 1.0,
+  "is_optimal": 1.0,
+  "success_probability": 0.04754726200072367,
+  "feasibility_rate": 0.7462277796876897,
+  "energy_gap": 0.39515390747477164,
+  "expected_energy": 28.842501992930078,
+  "wall_time_s": 14.64337099995464,
+  "n_evals": 15,
+  "total_shots": 0,
+  "two_qubit_gates": 18,
+  "depth": 30,
+  "logical_two_qubit_gates": 18,
+  "status": "feasible",
+  "proven_optimal": false
+ },
+ "extras": {
+  "energy_scale": 14.5,
+  "tracked_probability": 0.04754726200072367,
+  "solution_source": "best_feasible_sample",
+  "most_probable": {
+   "bitstring": "111110",
+   "probability": 0.06996012835858349,
+   "feasible": true,
+   "objective": 28.0
+  },
+  "expected_energy": 28.842501992930078,
+  "cvar_energy": 28.842501992930053,
+  "feasible_probability": 0.7462277796876897,
+  "success_probability": 0.04754726200072367,
+  "sampled_feasible_fraction": 0.745849609375,
+  "n_unique_samples": 61,
+  "final_exact": true,
+  "optimal_gammas": [
+   0.6475352538350362
+  ],
+  "optimal_betas": [
+   -0.49171911045760847
+  ],
+  "optimize_on": "statevector",
+  "n_evals": 15,
+  "total_shots": 0,
+  "restarts": [
+   {
+    "fun": 28.842501992930078,
+    "nfev": 15,
+    "stages": [
+     {
+      "p": 1,
+      "fun": 28.842501992930078,
+      "nfev": 15
+     }
+    ]
+   }
+  ],
+  "best_restart": 0,
+  "objective_value": 28.842501992930078,
+  "backend": {
+   "kind": "statevector",
+   "engine": "numpy"
+  },
+  "ground_energy": 16.0,
+  "circuit": {
+   "logical": {
+    "depth": 30,
+    "size": 81,
+    "two_qubit_gates": 18,
+    "two_qubit_depth": 14,
+    "num_qubits": 6,
+    "num_parameters": 2,
+    "ops": {
+     "rz": 45,
+     "sx": 18,
+     "cx": 18
+    }
+   },
+   "target": null
+  },
+  "trace_kind": "energy",
+  "bound": null,
+  "proven_optimal": false
+ }
+}

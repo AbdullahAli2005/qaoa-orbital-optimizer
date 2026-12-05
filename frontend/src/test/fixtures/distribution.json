@@ -1,0 +1,62 @@
+{
+ "run_id": "run_903b34ea24264c12",
+ "entries": [
+  {
+   "bitstring": "111110",
+   "probability": 0.06996012835858349,
+   "objective": 28.0,
+   "feasible": true,
+   "optimal": false
+  },
+  {
+   "bitstring": "111111",
+   "probability": 0.06917572846648484,
+   "objective": 34.0,
+   "feasible": true,
+   "optimal": false
+  },
+  {
+   "bitstring": "111101",
+   "probability": 0.060973284794345946,
+   "objective": 27.0,
+   "feasible": true,
+   "optimal": false
+  },
+  {
+   "bitstring": "111001",
+   "probability": 0.06004560908333774,
+   "objective": 20.0,
+   "feasible": true,
+   "optimal": false
+  },
+  {
+   "bitstring": "111011",
+   "probability": 0.05925297353839516,
+   "objective": 27.0,
+   "feasible": true,
+   "optimal": false
+  },
+  {
+   "bitstring": "011011",
+   "probability": 0.05643160025455214,
+   "objective": 21.0,
+   "feasible": true,
+   "optimal": false
+  },
+  {
+   "bitstring": "011111",
+   "probability": 0.05409813595693847,
+   "objective": 28.0,
+   "feasible": true,
+   "optimal": false
+  },
+  {
+   "bitstring": "110101",
+   "probability": 0.05095138961189174,
+   "objective": 23.0,
+   "feasible": true,
+   "optimal": false
+  }
+ ],
+ "total_probability": 0.4808888500645295
+}

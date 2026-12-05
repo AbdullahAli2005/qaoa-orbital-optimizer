@@ -1,0 +1,53 @@
+{
+ "id": "bench_b5514c0a046d",
+ "name": "fx",
+ "config_hash": "1b90d4698c4af6b3",
+ "status": "completed",
+ "n_tasks": 6,
+ "n_completed": 6,
+ "n_failed": 0,
+ "progress": 1.0,
+ "error": null,
+ "results_dir": "results/fx-1b90d469",
+ "created_at": "2026-11-29T13:23:18.268767",
+ "started_at": "2026-11-29T13:23:18.278982",
+ "finished_at": "2026-11-29T13:23:22.350845",
+ "config_yaml": "name: fx\nseeds:\n- 0\ninstances:\n- kind: synthetic\n  problem: vertex_cover\n  family: erdos_renyi\n  sizes:\n  - 5\n  - 6\n  seeds:\n  - 0\n  params:\n    p: 0.5\nsolvers:\n- name: greedy\n  seeds:\n  - 0\n- name: qaoa\n  label: qaoa-p{p}\n  config:\n    maxiter: 10\n    compute_metrics: false\n  grid:\n    p:\n    - 1\n    - 2\noptions:\n  workers: 0\n",
+ "manifest": {
+  "created_at": "2026-11-29T13:23:18.302350+00:00",
+  "runs": {},
+  "name": "fx",
+  "description": "",
+  "config_hash": "1b90d4698c4af6b3",
+  "updated_at": "2026-11-29T13:23:22.324896+00:00",
+  "library_versions": {
+   "python": "3.13.7",
+   "qiskit": "2.5.2",
+   "qiskit-algorithms": "0.4.0",
+   "qiskit-optimization": "0.7.0",
+   "qiskit-aer": "0.17.2",
+   "qiskit-ibm-runtime": "0.50.0",
+   "ortools": "9.15.6755",
+   "pulp": "3.3.2",
+   "networkx": "3.7",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "sgp4": "2.27",
+   "skyfield": "1.55"
+  },
+  "platform": {
+   "python": "3.13.7",
+   "system": "Windows-10-10.0.19045-SP0",
+   "machine": "AMD64"
+  },
+  "git_commit": "2f94a2277e9b4c780bb6b279cec34208f33faf56",
+  "n_instances": 2,
+  "n_tasks": 6,
+  "n_skipped_solver_limits": 0,
+  "warnings": [],
+  "status": "complete",
+  "n_records": 6,
+  "n_ok": 6,
+  "n_failed": 0
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "norad_id": 25544,
+ "name": "ISS (ZARYA)",
+ "start": "2026-10-18T11:12:47Z",
+ "stop": "2026-10-18T17:12:47Z",
+ "sunlit_fraction": 0.6450714575462962,
+ "lighting": [
+  {
+   "kind": "umbra",
+   "start": "2026-10-18T11:12:47Z",
+   "end": "2026-10-18T11:27:40.373461Z",
+   "starts_before_range": true,
+   "ends_after_range": false,
+   "duration_s": 893.373461
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T11:27:40.373461Z",
+   "end": "2026-10-18T11:27:49.837411Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.46395
+  },
+  {
+   "kind": "sunlit",
+   "start": "2026-10-18T11:27:49.837411Z",
+   "end": "2026-10-18T12:25:55.912866Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 3486.075455
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T12:25:55.912866Z",
+   "end": "2026-10-18T12:26:05.356853Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.443987
+  },
+  {
+   "kind": "umbra",
+   "start": "2026-10-18T12:26:05.356853Z",
+   "end": "2026-10-18T13:00:40.029437Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 2074.672584
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T13:00:40.029437Z",
+   "end": "2026-10-18T13:00:49.465979Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.436542
+  },
+  {
+   "kind": "sunlit",
+   "start": "2026-10-18T13:00:49.465979Z",
+   "end": "2026-10-18T13:58:53.731297Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 3484.265318
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T13:58:53.731297Z",
+   "end": "2026-10-18T13:59:03.148304Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.417007
+  },
+  {
+   "kind": "umbra",
+   "start": "2026-10-18T13:59:03.148304Z",
+   "end": "2026-10-18T14:33:39.652414Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 2076.50411
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T14:33:39.652414Z",
+   "end": "2026-10-18T14:33:49.061956Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.409542
+  },
+  {
+   "kind": "sunlit",
+   "start": "2026-10-18T14:33:49.061956Z",
+   "end": "2026-10-18T15:31:51.542806Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 3482.48085
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T15:31:51.542806Z",
+   "end": "2026-10-18T15:32:00.933236Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.39043
+  },
+  {
+   "kind": "umbra",
+   "start": "2026-10-18T15:32:00.933236Z",
+   "end": "2026-10-18T16:06:39.242811Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 2078.309575
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T16:06:39.242811Z",
+   "end": "2026-10-18T16:06:48.625760Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.382949
+  },
+  {
+   "kind": "sunlit",
+   "start": "2026-10-18T16:06:48.625760Z",
+   "end": "2026-10-18T17:04:49.347620Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 3480.72186
+  },
+  {
+   "kind": "penumbra",
+   "start": "2026-10-18T17:04:49.347620Z",
+   "end": "2026-10-18T17:04:58.711874Z",
+   "starts_before_range": false,
+   "ends_after_range": false,
+   "duration_s": 9.364254
+  },
+  {
+   "kind": "umbra",
+   "start": "2026-10-18T17:04:58.711874Z",
+   "end": "2026-10-18T17:12:47Z",
+   "starts_before_range": false,
+   "ends_after_range": true,
+   "duration_s": 468.288126
+  }
+ ],
+ "passes": {
+  "houston": [],
+  "white-sands": [
+   {
+    "kind": "pass",
+    "start": "2026-10-18T11:22:52.178609Z",
+    "end": "2026-10-18T11:28:46.205290Z",
+    "starts_before_range": false,
+    "ends_after_range": false,
+    "station": "white-sands",
+    "max_elevation_deg": 27.25825575759701,
+    "max_elevation_time": "2026-10-18T11:25:48.612112Z",
+    "aos_azimuth_deg": 261.3076818758764,
+    "los_azimuth_deg": 23.062845919379402,
+    "duration_s": 354.026681
+   }
+  ],
+  "moscow": [],
+  "oberpfaffenhofen": [],
+  "tsukuba": [],
+  "islamabad": []
+ }
+}

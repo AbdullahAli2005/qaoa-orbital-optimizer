@@ -1,0 +1,1474 @@
+{
+ "id": "inst_2baae3b3c915",
+ "kind": "max_independent_set",
+ "name": "p2-2v-28q",
+ "source": "docking",
+ "snapshot_id": null,
+ "n_qubits": 28,
+ "n_edges": 186,
+ "penalty": 11.0,
+ "seed": 0,
+ "created_at": "2026-11-29T13:23:18.030632",
+ "params": {
+  "source": "docking",
+  "kind": "max_independent_set",
+  "vehicles": 2,
+  "seed": 0,
+  "snapshot_id": null,
+  "target_qubits": null,
+  "require_ground_contact": false
+ },
+ "summary": {
+  "id": "inst_2baae3b3c915",
+  "kind": "max_independent_set",
+  "name": "p2-2v-28q",
+  "n_qubits": 28,
+  "n_edges": 186,
+  "density": 0.49206349206349204,
+  "max_degree": 15,
+  "components": 2,
+  "weight_min": 3.0,
+  "weight_max": 5.5,
+  "penalty": 11.0,
+  "constant": 0.0
+ },
+ "graph": {
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "fwd",
+    "corridor": "v-bar",
+    "start_slot": 1,
+    "end_slot": 6,
+    "priority": 5,
+    "weight": 5.5,
+    "label": "CA1@fwd:t1",
+    "id": 0
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "fwd",
+    "corridor": "v-bar",
+    "start_slot": 2,
+    "end_slot": 7,
+    "priority": 5,
+    "weight": 5.25,
+    "label": "CA1@fwd:t2",
+    "id": 1
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "fwd",
+    "corridor": "v-bar",
+    "start_slot": 3,
+    "end_slot": 8,
+    "priority": 5,
+    "weight": 5.0,
+    "label": "CA1@fwd:t3",
+    "id": 2
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "zenith",
+    "corridor": "r-bar",
+    "start_slot": 1,
+    "end_slot": 6,
+    "priority": 5,
+    "weight": 5.5,
+    "label": "CA1@zenith:t1",
+    "id": 3
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "zenith",
+    "corridor": "r-bar",
+    "start_slot": 2,
+    "end_slot": 7,
+    "priority": 5,
+    "weight": 5.25,
+    "label": "CA1@zenith:t2",
+    "id": 4
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "zenith",
+    "corridor": "r-bar",
+    "start_slot": 3,
+    "end_slot": 8,
+    "priority": 5,
+    "weight": 5.0,
+    "label": "CA1@zenith:t3",
+    "id": 5
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "nadir",
+    "corridor": "r-bar",
+    "start_slot": 1,
+    "end_slot": 6,
+    "priority": 5,
+    "weight": 5.5,
+    "label": "CA1@nadir:t1",
+    "id": 6
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "nadir",
+    "corridor": "r-bar",
+    "start_slot": 2,
+    "end_slot": 7,
+    "priority": 5,
+    "weight": 5.25,
+    "label": "CA1@nadir:t2",
+    "id": 7
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "nadir",
+    "corridor": "r-bar",
+    "start_slot": 3,
+    "end_slot": 8,
+    "priority": 5,
+    "weight": 5.0,
+    "label": "CA1@nadir:t3",
+    "id": 8
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "aft",
+    "corridor": "v-bar-aft",
+    "start_slot": 1,
+    "end_slot": 6,
+    "priority": 5,
+    "weight": 5.5,
+    "label": "CA1@aft:t1",
+    "id": 9
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "aft",
+    "corridor": "v-bar-aft",
+    "start_slot": 2,
+    "end_slot": 7,
+    "priority": 5,
+    "weight": 5.25,
+    "label": "CA1@aft:t2",
+    "id": 10
+   },
+   {
+    "vehicle": "CA1",
+    "kind": "cargo",
+    "port": "aft",
+    "corridor": "v-bar-aft",
+    "start_slot": 3,
+    "end_slot": 8,
+    "priority": 5,
+    "weight": 5.0,
+    "label": "CA1@aft:t3",
+    "id": 11
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "fwd",
+    "corridor": "v-bar",
+    "start_slot": 18,
+    "end_slot": 27,
+    "priority": 3,
+    "weight": 3.3,
+    "label": "CA2@fwd:t18",
+    "id": 12
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "fwd",
+    "corridor": "v-bar",
+    "start_slot": 19,
+    "end_slot": 28,
+    "priority": 3,
+    "weight": 3.2,
+    "label": "CA2@fwd:t19",
+    "id": 13
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "fwd",
+    "corridor": "v-bar",
+    "start_slot": 20,
+    "end_slot": 29,
+    "priority": 3,
+    "weight": 3.1,
+    "label": "CA2@fwd:t20",
+    "id": 14
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "fwd",
+    "corridor": "v-bar",
+    "start_slot": 21,
+    "end_slot": 30,
+    "priority": 3,
+    "weight": 3.0,
+    "label": "CA2@fwd:t21",
+    "id": 15
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "zenith",
+    "corridor": "r-bar",
+    "start_slot": 18,
+    "end_slot": 27,
+    "priority": 3,
+    "weight": 3.3,
+    "label": "CA2@zenith:t18",
+    "id": 16
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "zenith",
+    "corridor": "r-bar",
+    "start_slot": 19,
+    "end_slot": 28,
+    "priority": 3,
+    "weight": 3.2,
+    "label": "CA2@zenith:t19",
+    "id": 17
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "zenith",
+    "corridor": "r-bar",
+    "start_slot": 20,
+    "end_slot": 29,
+    "priority": 3,
+    "weight": 3.1,
+    "label": "CA2@zenith:t20",
+    "id": 18
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "zenith",
+    "corridor": "r-bar",
+    "start_slot": 21,
+    "end_slot": 30,
+    "priority": 3,
+    "weight": 3.0,
+    "label": "CA2@zenith:t21",
+    "id": 19
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "nadir",
+    "corridor": "r-bar",
+    "start_slot": 18,
+    "end_slot": 27,
+    "priority": 3,
+    "weight": 3.3,
+    "label": "CA2@nadir:t18",
+    "id": 20
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "nadir",
+    "corridor": "r-bar",
+    "start_slot": 19,
+    "end_slot": 28,
+    "priority": 3,
+    "weight": 3.2,
+    "label": "CA2@nadir:t19",
+    "id": 21
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "nadir",
+    "corridor": "r-bar",
+    "start_slot": 20,
+    "end_slot": 29,
+    "priority": 3,
+    "weight": 3.1,
+    "label": "CA2@nadir:t20",
+    "id": 22
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "nadir",
+    "corridor": "r-bar",
+    "start_slot": 21,
+    "end_slot": 30,
+    "priority": 3,
+    "weight": 3.0,
+    "label": "CA2@nadir:t21",
+    "id": 23
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "aft",
+    "corridor": "v-bar-aft",
+    "start_slot": 18,
+    "end_slot": 27,
+    "priority": 3,
+    "weight": 3.3,
+    "label": "CA2@aft:t18",
+    "id": 24
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "aft",
+    "corridor": "v-bar-aft",
+    "start_slot": 19,
+    "end_slot": 28,
+    "priority": 3,
+    "weight": 3.2,
+    "label": "CA2@aft:t19",
+    "id": 25
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "aft",
+    "corridor": "v-bar-aft",
+    "start_slot": 20,
+    "end_slot": 29,
+    "priority": 3,
+    "weight": 3.1,
+    "label": "CA2@aft:t20",
+    "id": 26
+   },
+   {
+    "vehicle": "CA2",
+    "kind": "cargo",
+    "port": "aft",
+    "corridor": "v-bar-aft",
+    "start_slot": 21,
+    "end_slot": 30,
+    "priority": 3,
+    "weight": 3.0,
+    "label": "CA2@aft:t21",
+    "id": 27
+   }
+  ],
+  "edges": [
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 1
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 2
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 3
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 4
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 5
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 6
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 7
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 0,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 2
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 3
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 4
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 5
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 6
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 7
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 1,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 3
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 4
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 5
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 6
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 7
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 2,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 4
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 5
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 6
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 7
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 3,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 4,
+    "target": 5
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 4,
+    "target": 6
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 4,
+    "target": 7
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 4,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 4,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 4,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 4,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 5,
+    "target": 6
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 5,
+    "target": 7
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 5,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 5,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 5,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 5,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 6,
+    "target": 7
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 6,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 6,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 6,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 6,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 7,
+    "target": 8
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 7,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 7,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 7,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 8,
+    "target": 9
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 8,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 8,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 9,
+    "target": 10
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 9,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 10,
+    "target": 11
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 13
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 14
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 15
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 16
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 17
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 18
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 19
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 12,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 14
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 15
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 16
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 17
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 18
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 19
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 13,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 15
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 16
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 17
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 18
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 19
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 14,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 16
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 17
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 18
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 19
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 15,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 17
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 18
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 19
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 16,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 18
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 19
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 17,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 19
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 18,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 20
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 19,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 20,
+    "target": 21
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 20,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 20,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 20,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 20,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 20,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 20,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 21,
+    "target": 22
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 21,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 21,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 21,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 21,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 21,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 22,
+    "target": 23
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 22,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 22,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 22,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 22,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 23,
+    "target": 24
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 23,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 23,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 23,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 24,
+    "target": 25
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 24,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 24,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 25,
+    "target": 26
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 25,
+    "target": 27
+   },
+   {
+    "reason": "same_vehicle",
+    "source": 26,
+    "target": 27
+   }
+  ]
+ },
+ "metadata": {
+  "source": "synthetic",
+  "problem": "P2 docking port / time-slot scheduling",
+  "illustrative_port_model": true,
+  "station": {
+   "name": "ISS",
+   "norad_id": 25544
+  },
+  "horizon": {
+   "start": "2026-01-01T00:00:00+00:00",
+   "n_slots": 32,
+   "slot_minutes": 90.0
+  },
+  "availability": {
+   "start": "2026-01-01T00:00:00Z",
+   "slot_minutes": 90.0,
+   "sunlit_fraction": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ground_contact_fraction": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "source": "none"
+  },
+  "vehicles": [
+   {
+    "id": "CA1",
+    "kind": "cargo",
+    "priority": 5,
+    "dwell_slots": 5,
+    "earliest_slot": 1,
+    "latest_slot": 3,
+    "synthetic": true
+   },
+   {
+    "id": "CA2",
+    "kind": "cargo",
+    "priority": 3,
+    "dwell_slots": 9,
+    "earliest_slot": 18,
+    "latest_slot": 21,
+    "synthetic": true
+   }
+  ],
+  "ports": [
+   {
+    "name": "fwd",
+    "corridor": "v-bar",
+    "accepts": [
+     "crew",
+     "cargo"
+    ]
+   },
+   {
+    "name": "zenith",
+    "corridor": "r-bar",
+    "accepts": [
+     "crew",
+     "cargo"
+    ]
+   },
+   {
+    "name": "nadir",
+    "corridor": "r-bar",
+    "accepts": [
+     "cargo"
+    ]
+   },
+   {
+    "name": "aft",
+    "corridor": "v-bar-aft",
+    "accepts": [
+     "cargo"
+    ]
+   }
+  ],
+  "rules": {
+   "port_turnaround_slots": 1,
+   "corridor_separation_slots": 2,
+   "arrival_window_minutes": 15.0,
+   "min_sunlit_fraction": 0.5,
+   "require_ground_contact": false
+  },
+  "n_candidates": 28,
+  "rejected_candidates": {},
+  "conflicts_by_reason": {
+   "same_vehicle": 186
+  },
+  "extraction": null,
+  "vehicle_seed": 0
+ },
+ "optimum": {
+  "solver": "cpsat",
+  "objective": 8.8,
+  "bitstring": "1000000000001000000000000000",
+  "proven_optimal": true,
+  "n_optimal": null,
+  "ground_energy": null,
+  "mean_energy": null,
+  "penalty_valid": null,
+  "computed_at": "2026-11-29T13:23:18.118858"
+ }
+}
