@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend test-network lint format typecheck bench bench-smoke bench-report data-sample fixtures ibm-dry-run gen-client docker-up docker-down
+.PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend test-network lint format typecheck bench bench-smoke bench-report data-sample fixtures ibm-dry-run migrate openapi gen-client e2e docker-up docker-down
 
 UV    ?= uv
 PNPM  ?= pnpm
@@ -60,9 +60,17 @@ fixtures: ## Regenerate committed offline test snapshots (needs internet)
 ibm-dry-run: ## E7 hardware workflow on a local fake IBM device (offline)
 	cd backend && $(UV) run python scripts/ibm_run.py
 
-gen-client: ## Regenerate the typed TS client from the backend OpenAPI schema
-	cd backend && $(UV) run python -c "import json; from app.main import app; print(json.dumps(app.openapi()))" > ../frontend/openapi.json
-	cd frontend && $(PNPM) dlx openapi-typescript openapi.json -o src/api/schema.d.ts
+migrate: ## Apply database migrations (also automatic at API startup)
+	cd backend && $(UV) run alembic upgrade head
+
+openapi: ## Refresh the committed OpenAPI snapshot after API changes
+	cd backend && UPDATE_SNAPSHOTS=1 $(UV) run pytest -q tests/api/test_process_and_schema.py -k openapi
+
+gen-client: openapi ## Refresh the OpenAPI snapshot, then regenerate frontend/src/api/schema.d.ts
+	cd frontend && $(PNPM) gen:api
+
+e2e: ## Playwright smoke test (needs the API on :8000 and `pnpm exec playwright install chromium`)
+	cd frontend && $(PNPM) e2e
 
 docker-up: ## Start the dev stack in Docker
 	docker compose up --build
