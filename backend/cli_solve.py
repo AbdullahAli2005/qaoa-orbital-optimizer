@@ -8,13 +8,14 @@ from pathlib import Path
 from typing import Any
 
 from app.config import Settings
+from app.services.solver_factory import enabled_optional
+from app.services.solver_factory import make_solver as _factory_make_solver
 from core.problems import GraphProblem, load_instance
 from core.solvers import (
     Solver,
     SolverError,
     SolveResult,
     approximation_ratio,
-    get_solver,
     solver_catalog,
 )
 
@@ -55,23 +56,12 @@ def _resolve(ref: str, settings: Settings, instances_dir: Path | None) -> GraphP
 
 
 def make_solver(name: str, config: dict[str, Any], settings: Settings) -> Solver[Any]:
-    """Build a solver; real IBM hardware gets a Runtime service from ``IBM_QUANTUM_TOKEN``.
-
-    Credentials are passed to the solver object, never stored in its (recorded) config.
-    """
-    solver = get_solver(name, config)
-    cfg = solver.config.model_dump()
-    target = str(cfg.get("ibm_backend") or "")
-    if cfg.get("backend") == "ibm_runtime" and not target.lower().startswith("fake"):
-        from core.solvers.quantum.backends import runtime_service  # noqa: PLC0415
-
-        secret = settings.ibm_quantum_token
-        solver.service = runtime_service(secret.get_secret_value() if secret else None)  # type: ignore[attr-defined]
-    return solver
+    """Build a solver (IBM Runtime credentials attached; see ``app.services.solver_factory``)."""
+    return _factory_make_solver(name, config, settings)
 
 
 def _enabled(settings: Settings) -> dict[str, bool]:
-    return {"gurobi": settings.gurobi_enabled}
+    return enabled_optional(settings)
 
 
 def _dump(obj: Any, out: Path | None) -> None:
