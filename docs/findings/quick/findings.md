@@ -1,6 +1,6 @@
 # Findings — experiment suite (quick profile)
 
-_Generated 2026-12-05 13:04 UTC by `python -m cli bench suite findings --profile quick`._
+_Generated 2026-12-05 13:11 UTC by `python -m cli bench suite findings --profile quick`._
 
 **Preliminary.** The `quick` profile subsamples the full design (at most 8 instances per size, 3 seeds, up to 14 qubits, at most 200 optimizer iterations). Treat numbers as indicative; run `make experiments PROFILE=full` for the reportable results.
 
@@ -632,12 +632,12 @@ Setup: {"runs": 18, "instances": 3, "devices": ["fake_brisbane", "fake_torino"],
 
 | source | n | device | mode | ideal | noisy sim | device | device ratio | TV(sim, device) | TV(ideal, device) | 2q gates |
 |---|---|---|---|---|---|---|---|---|---|---|
-| p1 | 6 | fake_brisbane | dry run | 8.0% | 6.7% | 6.7% | 1.000 | 0.000 | 0.144 |  |
-| p1 | 6 | fake_torino | dry run | 8.0% | 6.6% | 6.6% | 1.000 | 0.000 | 0.137 |  |
-| p1 | 6 | fake_brisbane | dry run | 12.3% | 9.5% | 9.5% | 1.000 | 0.000 | 0.119 |  |
-| p1 | 6 | fake_torino | dry run | 12.3% | 9.8% | 9.8% | 1.000 | 0.000 | 0.128 |  |
-| p2 | 8 | fake_brisbane | dry run | 15.8% | 6.6% | 6.6% | 1.000 | 0.000 | 0.420 |  |
-| p2 | 8 | fake_torino | dry run | 15.8% | 8.6% | 8.6% | 1.000 | 0.000 | 0.324 |  |
+| p1 | 6 | fake_brisbane | dry run | 8.0% | 6.7% | 6.7% | 1.000 | 0.000 | 0.144 | 50 |
+| p1 | 6 | fake_torino | dry run | 8.0% | 6.6% | 6.6% | 1.000 | 0.000 | 0.137 | 53 |
+| p1 | 6 | fake_brisbane | dry run | 12.3% | 9.5% | 9.5% | 1.000 | 0.000 | 0.119 | 33 |
+| p1 | 6 | fake_torino | dry run | 12.3% | 9.8% | 9.8% | 1.000 | 0.000 | 0.128 | 33 |
+| p2 | 8 | fake_brisbane | dry run | 15.8% | 6.6% | 6.6% | 1.000 | 0.000 | 0.420 | 247 |
+| p2 | 8 | fake_torino | dry run | 15.8% | 8.6% | 8.6% | 1.000 | 0.000 | 0.324 | 250 |
 
 </details>
 

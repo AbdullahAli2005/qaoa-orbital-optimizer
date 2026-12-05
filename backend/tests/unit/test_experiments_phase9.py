@@ -271,7 +271,7 @@ def test_hardware_findings_from_reports(tmp_path: Path) -> None:
     run = {
         "success_probability": 0.4,
         "approximation_ratio": 0.9,
-        "circuit": {"transpiled": {"two_qubit_gates": 30}},
+        "circuit": {"target": {"two_qubit_gates": 30}},
     }
     report = {
         "instance": {"id": "inst_x", "n_qubits": 6},

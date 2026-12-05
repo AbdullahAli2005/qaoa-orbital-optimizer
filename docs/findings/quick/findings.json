@@ -1,6 +1,6 @@
 {
  "profile": "quick",
- "generated_at": "2026-12-05T13:04:57.618223+00:00",
+ "generated_at": "2026-12-05T13:11:38.376316+00:00",
  "library": {
   "name": "v1",
   "config_hash": "b82a8ae89b8e8815",
@@ -823,7 +823,7 @@
       "device_ratio": 1.0,
       "tv_sim_dev": 0.0,
       "tv_ideal_dev": 0.1435252969471494,
-      "two_q": null
+      "two_q": 50
      },
      {
       "instance": "inst_3cebefc8e746",
@@ -837,7 +837,7 @@
       "device_ratio": 1.0,
       "tv_sim_dev": 0.0,
       "tv_ideal_dev": 0.13660236545083793,
-      "two_q": null
+      "two_q": 53
      },
      {
       "instance": "inst_d9dc14530222",
@@ -851,7 +851,7 @@
       "device_ratio": 1.0,
       "tv_sim_dev": 0.0,
       "tv_ideal_dev": 0.1191059564924784,
-      "two_q": null
+      "two_q": 33
      },
      {
       "instance": "inst_d9dc14530222",
@@ -865,7 +865,7 @@
       "device_ratio": 1.0,
       "tv_sim_dev": 0.0,
       "tv_ideal_dev": 0.12809767127589147,
-      "two_q": null
+      "two_q": 33
      },
      {
       "instance": "inst_e0d02c31f840",
@@ -879,7 +879,7 @@
       "device_ratio": 1.0,
       "tv_sim_dev": 0.00012499999999999968,
       "tv_ideal_dev": 0.42045739921416797,
-      "two_q": null
+      "two_q": 247
      },
      {
       "instance": "inst_e0d02c31f840",
@@ -893,7 +893,7 @@
       "device_ratio": 1.0,
       "tv_sim_dev": 0.0,
       "tv_ideal_dev": 0.3241288791216492,
-      "two_q": null
+      "two_q": 250
      }
     ],
     "mean_tv_sim_device": 2.083333333333328e-05,

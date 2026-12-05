@@ -1094,7 +1094,7 @@ def analyze_hardware(f: ExperimentFindings, rec: dict[str, Any], figs: Path) -> 
                 "device_ratio": runs["device"]["approximation_ratio"],
                 "tv_sim_dev": r["tv_distance_noisy_sim_vs_device"],
                 "tv_ideal_dev": r["tv_distance_ideal_vs_device"],
-                "two_q": ((runs["device"].get("circuit") or {}).get("transpiled") or {}).get(
+                "two_q": ((runs["device"].get("circuit") or {}).get("target") or {}).get(
                     "two_qubit_gates"
                 ),
             }
