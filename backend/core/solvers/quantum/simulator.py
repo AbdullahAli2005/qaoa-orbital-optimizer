@@ -42,6 +42,24 @@ def _apply_1q(psi: ComplexArray, n: int, qubit: int, u: NDArray[np.complex128]) 
     return out.reshape(-1)
 
 
+def _apply_1q_inplace(
+    psi: ComplexArray, n: int, qubit: int, u: NDArray[np.complex128], tmp: ComplexArray
+) -> None:
+    """In-place variant of :func:`_apply_1q` using a half-size scratch buffer.
+
+    Avoids the four full-size temporaries of the out-of-place version (about 2x faster:
+    the simulation is memory-bound).
+    """
+    view = psi.reshape(1 << (n - 1 - qubit), 2, 1 << qubit)
+    a0, a1 = view[:, 0, :], view[:, 1, :]
+    t = tmp.reshape(a0.shape)
+    np.multiply(a0, u[1, 0], out=t)  # t = u10 a0
+    a0 *= u[0, 0]
+    a0 += u[0, 1] * a1  # a0 = u00 a0 + u01 a1
+    a1 *= u[1, 1]
+    a1 += t  # a1 = u10 a0 + u11 a1
+
+
 def _ry(theta: float) -> NDArray[np.complex128]:
     c, s = np.cos(theta / 2), np.sin(theta / 2)
     return np.array([[c, -s], [s, c]], dtype=np.complex128)
@@ -94,13 +112,18 @@ class QAOASimulator:
         self.warm = warm_thetas is not None
         self._ry_pos = [_ry(t) for t in self.thetas]
         self._ry_neg = [_ry(-t) for t in self.thetas]
+        self._psi0: ComplexArray | None = None
+        self._tmp = np.empty(1 << (n - 1), dtype=np.complex128)
 
     def initial_state(self) -> ComplexArray:
-        psi = np.zeros(1 << self.n, dtype=np.complex128)
-        psi[0] = 1.0
-        for q in range(self.n):
-            psi = _apply_1q(psi, self.n, q, self._ry_pos[q])
-        return psi
+        """The (parameter-independent) initial product state; computed once, then copied."""
+        if self._psi0 is None:
+            psi = np.zeros(1 << self.n, dtype=np.complex128)
+            psi[0] = 1.0
+            for q in range(self.n):
+                _apply_1q_inplace(psi, self.n, q, self._ry_pos[q], self._tmp)
+            self._psi0 = psi
+        return self._psi0.copy()
 
     def state(
         self, gammas: Sequence[float] | FloatArray, betas: Sequence[float] | FloatArray
@@ -109,16 +132,16 @@ class QAOASimulator:
             raise ValueError("need p >= 1 gammas and the same number of betas")
         psi = self.initial_state()
         for gamma, beta in zip(gammas, betas, strict=True):
-            psi = psi * np.exp(-1j * gamma * self._phase_energies)
+            psi *= np.exp(-1j * gamma * self._phase_energies)
             if self.warm:
                 rz = _rz(2 * beta)
                 for q in range(self.n):
                     u = self._ry_pos[q] @ rz @ self._ry_neg[q]
-                    psi = _apply_1q(psi, self.n, q, u)
+                    _apply_1q_inplace(psi, self.n, q, u, self._tmp)
             else:
                 rx = _rx(2 * beta)
                 for q in range(self.n):
-                    psi = _apply_1q(psi, self.n, q, rx)
+                    _apply_1q_inplace(psi, self.n, q, rx, self._tmp)
         return psi
 
     def probabilities(
