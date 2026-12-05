@@ -103,7 +103,13 @@ too-small penalties, by design, in E8.
 
 All metrics are defined identically for every solver family:
 
-- **`approx_ratio`**: §8.1 (C*/C or C/C*; 0 if infeasible).
+- **`approx_ratio`**: §8.1 (C*/C or C/C*; 0 if infeasible) of the *reported* solution. For QAOA
+  that is the best feasible of `final_shots` samples, which saturates at 1 whenever the shots
+  cover the low-energy states (every simulable size), so it does not discriminate QAOA settings.
+- **`expected_ratio`**: the ratio of *one* sample averaged over the output distribution
+  (QAOA: exact over the state; annealing: over reads; deterministic solvers: = `approx_ratio`).
+  This is the quantum-state quality measure used in the Phase 9 findings.
+- **`most_probable_ratio`**: ratio of the single most likely QAOA outcome.
 - **`is_optimal`**.
 - **`success_probability`**: the probability that a *sample* is a constrained-optimal
   solution.

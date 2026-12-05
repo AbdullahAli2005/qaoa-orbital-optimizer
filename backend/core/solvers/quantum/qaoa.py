@@ -129,6 +129,38 @@ def _feasible_mass(problem: GraphProblem, dist: Distribution) -> float:
     return total
 
 
+def ratios(objective: Any, feasible: Any, optimum: float, sense: str) -> np.ndarray:
+    """Vectorized ARCHITECTURE §8.1 approximation ratio (infeasible → 0)."""
+    obj = np.asarray(objective, dtype=np.float64)
+    if sense == "minimize":
+        with np.errstate(divide="ignore", invalid="ignore"):
+            r = np.where(obj > 0, optimum / obj, 1.0 if optimum <= 0 else 0.0)
+    else:
+        r = obj / optimum if optimum > 0 else np.ones_like(obj)
+    return np.where(np.asarray(feasible, dtype=bool), np.clip(r, 0.0, 1.0), 0.0)
+
+
+def _expected_ratio(problem: GraphProblem, dist: Distribution, optimum: float) -> float:
+    """E_x~dist[r(x)]: the approximation ratio of one random sample, averaged exactly.
+
+    Unlike the best-of-``final_shots`` ratio (which saturates at 1 whenever the shots cover
+    the low-energy states, i.e. at every simulable size), this measures the state itself.
+    """
+    if not dist.exact:
+        assert dist.states is not None
+        r = ratios(
+            problem.objective(dist.states), problem.is_feasible(dist.states), optimum, problem.sense
+        )
+        return float(dist.probs @ r)
+    total, size = 0.0, 1 << 18
+    for start in range(0, dist.probs.size, size):
+        stop = min(start + size, dist.probs.size)
+        states = basis_states(dist.n, start, stop)
+        r = ratios(problem.objective(states), problem.is_feasible(states), optimum, problem.sense)
+        total += float(dist.probs[start:stop] @ r)
+    return total
+
+
 class QAOASolverBase(Solver[QAOAConfig]):
     family = "quantum"
     Config = QAOAConfig
@@ -340,7 +372,12 @@ class QAOASolverBase(Solver[QAOAConfig]):
             else None
         )
         tracked = None
+        expected_ratio = None
         if cfg.track_bitstrings:
+            reference = next((b for b in cfg.track_bitstrings if len(b) == problem.n_qubits), None)
+            if reference is not None:
+                optimum = float(problem.evaluate(reference).objective)
+                expected_ratio = _expected_ratio(problem, final, optimum)
             wanted = {b for b in cfg.track_bitstrings if len(b) == problem.n_qubits}
             if final.exact:
                 idx = np.array([bits_to_index(bits_to_array(b)) for b in wanted], dtype=np.int64)
@@ -351,6 +388,7 @@ class QAOASolverBase(Solver[QAOAConfig]):
                 tracked = float(final.probs[hits].sum()) if hits else 0.0
         return chosen, {
             "tracked_probability": tracked,
+            "expected_ratio": expected_ratio,
             "solution_source": source,
             "most_probable": {
                 "bitstring": array_to_bits(most_probable),

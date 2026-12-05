@@ -1,7 +1,13 @@
 """Per-run metrics (K-03), defined identically for every solver family.
 
 =======================  ==================================================================
-``approx_ratio``         ``C*/C`` (minimize) or ``C/C*`` (maximize); 0 if infeasible (§8.1)
+``approx_ratio``         ``C*/C`` (minimize) or ``C/C*`` (maximize); 0 if infeasible (§8.1).
+                         For QAOA this scores the best feasible of ``final_shots`` samples,
+                         which saturates at 1 on small instances — see ``expected_ratio``
+``expected_ratio``       ratio of *one* sample, averaged over the output distribution
+                         (QAOA: exact over the state; samplers: over reads; deterministic
+                         solvers: = ``approx_ratio``). The quantum-state quality measure.
+``most_probable_ratio``  ratio of the single most likely outcome (QAOA), else ``approx_ratio``
 ``is_optimal``           the reported solution attains ``C*``
 ``success_probability``  probability that one *sample* is a constrained-optimal solution:
                          QAOA — exact mass on the optimal bitstrings (tracked); samplers
@@ -42,6 +48,19 @@ def _distribution_mass(
     return optimal, feasible
 
 
+def _distribution_ratio(
+    problem: GraphProblem, dist: dict[str, float], optimum: OptimumEntry
+) -> float:
+    total = mass = 0.0
+    for bits, prob in dist.items():
+        ev = problem.evaluate(bits)
+        total += prob * approximation_ratio(
+            ev.objective, optimum.objective, problem.sense, feasible=ev.feasible
+        )
+        mass += prob
+    return total / mass if mass else 0.0
+
+
 def run_metrics(
     result: SolveResult, problem: GraphProblem, optimum: OptimumEntry
 ) -> dict[str, Any]:
@@ -51,14 +70,26 @@ def run_metrics(
     )
     is_optimal = optimum.is_optimal(result.objective, result.feasible)
 
+    expected_ratio: float | None = ratio
+    most_probable_ratio: float | None = ratio
     if result.family == "quantum":
         tracked = e.get("tracked_probability")
         success = tracked if tracked is not None else e.get("success_probability")
         feasibility = e.get("feasible_probability")
         expected = e.get("expected_energy")
+        expected_ratio = e.get("expected_ratio")
+        mp = e.get("most_probable") or {}
+        most_probable_ratio = (
+            approximation_ratio(
+                mp["objective"], optimum.objective, result.sense, feasible=bool(mp.get("feasible"))
+            )
+            if "objective" in mp
+            else None
+        )
     elif result.distribution:
         success, feasibility = _distribution_mass(problem, result.distribution, optimum)
         expected = e.get("mean_energy")
+        expected_ratio = _distribution_ratio(problem, result.distribution, optimum)
     else:
         success = 1.0 if is_optimal else 0.0
         feasibility = 1.0 if result.feasible else 0.0
@@ -80,6 +111,8 @@ def run_metrics(
         "optimum": optimum.objective,
         "feasible": result.feasible,
         "approx_ratio": ratio,
+        "expected_ratio": expected_ratio,
+        "most_probable_ratio": most_probable_ratio,
         "is_optimal": float(is_optimal),
         "success_probability": success,
         "feasibility_rate": feasibility,

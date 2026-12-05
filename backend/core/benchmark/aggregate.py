@@ -19,6 +19,8 @@ from core.benchmark.storage import RunRecord
 
 DEFAULT_METRICS = (
     "approx_ratio",
+    "expected_ratio",
+    "most_probable_ratio",
     "is_optimal",
     "success_probability",
     "feasibility_rate",
