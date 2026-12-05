@@ -1,0 +1,1062 @@
+{
+ "profile": "quick",
+ "generated_at": "2026-12-05T13:04:57.618223+00:00",
+ "library": {
+  "name": "v1",
+  "config_hash": "b82a8ae89b8e8815",
+  "n_instances": 1220
+ },
+ "experiments": {
+  "E1": {
+   "title": "Depth sweep",
+   "status": "ok",
+   "summary": "Deeper QAOA helps: expected approximation ratio p=1->5 +0.257 [+0.233, +0.281], success probability +7.00 pp [+4.87, +9.51] (best p: 5 for ratio, 5 for success).",
+   "setup": {
+    "runs": 384,
+    "ok": 384,
+    "failed": 0,
+    "instances": 24,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "25d31a11194fc31a",
+    "elapsed_s": 13.8,
+    "results_dir": "p1_depth_sweep-quick-25d31a11",
+    "sizes": [
+     8,
+     10,
+     12
+    ]
+   },
+   "numbers": {
+    "expected_ratio": {
+     "by_p": [
+      {
+       "p": 1,
+       "mean": 0.42910264082999755,
+       "ci_low": 0.4082807995672776,
+       "ci_high": 0.44913750132927016,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 2,
+       "mean": 0.5691697772975527,
+       "ci_low": 0.5400395187193834,
+       "ci_high": 0.597310749640541,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 3,
+       "mean": 0.6175348453232097,
+       "ci_low": 0.586275162614234,
+       "ci_high": 0.6465884356749272,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 4,
+       "mean": 0.6509889231544969,
+       "ci_low": 0.6178555205496518,
+       "ci_high": 0.6840472521283206,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 5,
+       "mean": 0.6856587389841096,
+       "ci_low": 0.6549979990261334,
+       "ci_high": 0.7162265804529889,
+       "n_instances": 24,
+       "n_runs": 72
+      }
+     ],
+     "p5_minus_p1": {
+      "mean": 0.256556098154112,
+      "ci_low": 0.23341883133887883,
+      "ci_high": 0.2809763758732856,
+      "n_instances": 24,
+      "frac_a_better": 1.0,
+      "significant": true
+     },
+     "best_p": 5
+    },
+    "success_probability": {
+     "by_p": [
+      {
+       "p": 1,
+       "mean": 0.007659541537576998,
+       "ci_low": 0.005178546100540271,
+       "ci_high": 0.010441880798950448,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 2,
+       "mean": 0.012608657417794706,
+       "ci_low": 0.008250295786790818,
+       "ci_high": 0.017611525021174603,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 3,
+       "mean": 0.024349681131554366,
+       "ci_low": 0.014389822131491642,
+       "ci_high": 0.036428463487504975,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 4,
+       "mean": 0.0494527983269874,
+       "ci_low": 0.03227761741784841,
+       "ci_high": 0.0701219209292694,
+       "n_instances": 24,
+       "n_runs": 72
+      },
+      {
+       "p": 5,
+       "mean": 0.07765703172573084,
+       "ci_low": 0.0543297123421893,
+       "ci_high": 0.10533173553731262,
+       "n_instances": 24,
+       "n_runs": 72
+      }
+     ],
+     "p5_minus_p1": {
+      "mean": 0.06999749018815382,
+      "ci_low": 0.04874879142911721,
+      "ci_high": 0.09513462875216404,
+      "n_instances": 24,
+      "frac_a_better": 1.0,
+      "significant": true
+     },
+     "best_p": 5
+    },
+    "two_qubit_gates_per_layer": 39.750000000000014,
+    "best_of_shots_ratio_by_p": [
+     {
+      "p": 1,
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "p": 2,
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "p": 3,
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "p": 4,
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "p": 5,
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_instances": 24,
+      "n_runs": 72
+     }
+    ]
+   },
+   "figures": [
+    "e1_expected_ratio_vs_p.png",
+    "e1_success_probability_vs_p.png",
+    "e1_gates_vs_p.png"
+   ],
+   "caveats": [
+    "Each depth is optimized from its own initialization with a fixed iteration budget; deeper circuits have more parameters for the same budget."
+   ]
+  },
+  "E2": {
+   "title": "Variant comparison",
+   "status": "ok",
+   "summary": "Best variant by success probability: warm-p3 (10.0% [6.7%, 13.3%]). Significantly above vanilla at equal depth: cvar0.25-p2, cvar0.5-p2, warm-p2, cvar0.25-p3, cvar0.5-p3, warm-p3; below: none.",
+   "setup": {
+    "runs": 744,
+    "ok": 744,
+    "failed": 0,
+    "instances": 24,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "b1e7b9c89d13c024",
+    "elapsed_s": 7.3,
+    "results_dir": "variant_comparison-quick-b1e7b9c8",
+    "sizes": [
+     10,
+     12
+    ]
+   },
+   "numbers": {
+    "best_success_probability": {
+     "label": "warm-p3",
+     "mean": 0.09953460646022579,
+     "ci": [
+      0.06728331944773089,
+      0.13336320883162586
+     ]
+    },
+    "best_expected_ratio": {
+     "label": "warm-p3",
+     "mean": 0.6538276441576395,
+     "ci": [
+      0.6194869907999851,
+      0.6877461883566511
+     ]
+    },
+    "vs_vanilla": {
+     "cvar0.1-p2": {
+      "success": {
+       "mean": -0.006751492381621534,
+       "ci_low": -0.019066280478368614,
+       "ci_high": 0.003453523119412833,
+       "n_instances": 24,
+       "frac_a_better": 0.75,
+       "significant": false
+      },
+      "ratio": {
+       "mean": -0.10631994429963425,
+       "ci_low": -0.13286158886862445,
+       "ci_high": -0.07989547999082788,
+       "n_instances": 24,
+       "frac_a_better": 0.041666666666666664,
+       "significant": true
+      }
+     },
+     "cvar0.25-p2": {
+      "success": {
+       "mean": 0.004256028902138571,
+       "ci_low": 0.0029758799952571556,
+       "ci_high": 0.005876043662559524,
+       "n_instances": 24,
+       "frac_a_better": 1.0,
+       "significant": true
+      },
+      "ratio": {
+       "mean": -0.02514914236129036,
+       "ci_low": -0.04120164123987264,
+       "ci_high": -0.010239043820378822,
+       "n_instances": 24,
+       "frac_a_better": 0.3333333333333333,
+       "significant": true
+      }
+     },
+     "cvar0.5-p2": {
+      "success": {
+       "mean": 0.0031169229892354625,
+       "ci_low": 0.001920901750669421,
+       "ci_high": 0.004670699064559195,
+       "n_instances": 24,
+       "frac_a_better": 0.9583333333333334,
+       "significant": true
+      },
+      "ratio": {
+       "mean": -0.00324448016457664,
+       "ci_low": -0.017839903801736612,
+       "ci_high": 0.008082624536535797,
+       "n_instances": 24,
+       "frac_a_better": 0.6666666666666666,
+       "significant": false
+      }
+     },
+     "warm-p2": {
+      "success": {
+       "mean": 0.031659440433180724,
+       "ci_low": 0.011913934287313492,
+       "ci_high": 0.05443209893159494,
+       "n_instances": 24,
+       "frac_a_better": 0.7916666666666666,
+       "significant": true
+      },
+      "ratio": {
+       "mean": 0.054858351131340806,
+       "ci_low": 0.024951257156645777,
+       "ci_high": 0.0886177502676756,
+       "n_instances": 24,
+       "frac_a_better": 0.8333333333333334,
+       "significant": true
+      }
+     },
+     "cvar0.1-p3": {
+      "success": {
+       "mean": 0.008872706902941696,
+       "ci_low": -0.007795104590456117,
+       "ci_high": 0.02449939385526365,
+       "n_instances": 24,
+       "frac_a_better": 0.75,
+       "significant": false
+      },
+      "ratio": {
+       "mean": -0.15037760705270972,
+       "ci_low": -0.17481618641944688,
+       "ci_high": -0.12049581264894334,
+       "n_instances": 24,
+       "frac_a_better": 0.041666666666666664,
+       "significant": true
+      }
+     },
+     "cvar0.25-p3": {
+      "success": {
+       "mean": 0.022080634070281897,
+       "ci_low": 0.014916339907492865,
+       "ci_high": 0.030481716661939256,
+       "n_instances": 24,
+       "frac_a_better": 1.0,
+       "significant": true
+      },
+      "ratio": {
+       "mean": -0.07513097655306833,
+       "ci_low": -0.1080179100896063,
+       "ci_high": -0.04309158495831635,
+       "n_instances": 24,
+       "frac_a_better": 0.3333333333333333,
+       "significant": true
+      }
+     },
+     "cvar0.5-p3": {
+      "success": {
+       "mean": 0.020076326340997454,
+       "ci_low": 0.015334781332514676,
+       "ci_high": 0.024955797461707042,
+       "n_instances": 24,
+       "frac_a_better": 1.0,
+       "significant": true
+      },
+      "ratio": {
+       "mean": -0.03057332448196536,
+       "ci_low": -0.058990228880407065,
+       "ci_high": -0.001045681622504178,
+       "n_instances": 24,
+       "frac_a_better": 0.375,
+       "significant": true
+      }
+     },
+     "warm-p3": {
+      "success": {
+       "mean": 0.04542364148861944,
+       "ci_low": 0.017164523687641375,
+       "ci_high": 0.07812799939367406,
+       "n_instances": 24,
+       "frac_a_better": 0.7083333333333334,
+       "significant": true
+      },
+      "ratio": {
+       "mean": 0.0671335703004452,
+       "ci_low": 0.03140926201484097,
+       "ci_high": 0.10652983574196791,
+       "n_instances": 24,
+       "frac_a_better": 0.625,
+       "significant": true
+      }
+     }
+    }
+   },
+   "figures": [
+    "e2_success_probability_by_variant.png",
+    "e2_expected_ratio_by_variant.png"
+   ],
+   "caveats": [
+    "CVaR-QAOA optimizes the best alpha-fraction of outcomes, not the expectation; compare it on success probability rather than expected energy."
+   ]
+  },
+  "E3": {
+   "title": "Scaling (P1)",
+   "status": "ok",
+   "summary": "Up to 14 qubits the exact solvers stay optimal and fast; QAOA's expected ratio is 0.531 (qaoa-p3, n=14), 0.626 (warm-p3, n=14) while its simulation cost grows exponentially.",
+   "setup": {
+    "runs": 480,
+    "ok": 480,
+    "failed": 0,
+    "instances": 40,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "a431f01935bd6918",
+    "elapsed_s": 10.1,
+    "results_dir": "p1_scaling-quick-a431f019",
+    "sizes": [
+     6,
+     8,
+     10,
+     12,
+     14
+    ]
+   },
+   "numbers": {
+    "time_growth": [
+     {
+      "solver": "cpsat",
+      "factor_per_qubit": 0.9723304014331438,
+      "sizes": "6-14",
+      "time_at_max": "7 ms"
+     },
+     {
+      "solver": "greedy",
+      "factor_per_qubit": 1.004275651145009,
+      "sizes": "6-14",
+      "time_at_max": "2 ms"
+     },
+     {
+      "solver": "pulp_cbc",
+      "factor_per_qubit": 0.8413370075316209,
+      "sizes": "6-14",
+      "time_at_max": "120 ms"
+     },
+     {
+      "solver": "qaoa-p3",
+      "factor_per_qubit": 1.2206243971985806,
+      "sizes": "6-14",
+      "time_at_max": "6.9 s"
+     },
+     {
+      "solver": "simulated_annealing",
+      "factor_per_qubit": 1.1096267907230366,
+      "sizes": "6-14",
+      "time_at_max": "1.3 s"
+     },
+     {
+      "solver": "warm-p3",
+      "factor_per_qubit": 1.186662000631496,
+      "sizes": "6-14",
+      "time_at_max": "5.5 s"
+     }
+    ],
+    "ratio_at_largest": {
+     "cpsat": {
+      "n": 14,
+      "ratio": 1.0
+     },
+     "greedy": {
+      "n": 14,
+      "ratio": 0.9966391738143291
+     },
+     "pulp_cbc": {
+      "n": 14,
+      "ratio": 1.0
+     },
+     "qaoa-p3": {
+      "n": 14,
+      "ratio": 0.5307476702426386
+     },
+     "simulated_annealing": {
+      "n": 14,
+      "ratio": 0.9999959330608914
+     },
+     "warm-p3": {
+      "n": 14,
+      "ratio": 0.6264019599239963
+     }
+    }
+   },
+   "figures": [
+    "e3_expected_ratio_vs_n.png",
+    "e3_success_probability_vs_n.png",
+    "e3_wall_time_s_vs_n.png"
+   ],
+   "caveats": [
+    "QAOA wall time is classical simulation time, not quantum-hardware time; it measures the cost of this study, not of a quantum computer."
+   ]
+  },
+  "E3b": {
+   "title": "Scaling (P2)",
+   "status": "ok",
+   "summary": "Up to 14 qubits the exact solvers stay optimal and fast; QAOA's expected ratio is 0.550 (qaoa-p3, n=14), 0.560 (warm-p3, n=14) while its simulation cost grows exponentially.",
+   "setup": {
+    "runs": 352,
+    "ok": 352,
+    "failed": 0,
+    "instances": 32,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "0def9ad3fcc16924",
+    "elapsed_s": 94.5,
+    "results_dir": "p2_scaling-quick-0def9ad3",
+    "sizes": [
+     8,
+     10,
+     12,
+     14
+    ]
+   },
+   "numbers": {
+    "time_growth": [
+     {
+      "solver": "cpsat",
+      "factor_per_qubit": 1.1716294907003604,
+      "sizes": "8-14",
+      "time_at_max": "10 ms"
+     },
+     {
+      "solver": "greedy",
+      "factor_per_qubit": 1.1913947177798374,
+      "sizes": "8-14",
+      "time_at_max": "2 ms"
+     },
+     {
+      "solver": "qaoa-p3",
+      "factor_per_qubit": 1.229444296695622,
+      "sizes": "8-14",
+      "time_at_max": "8.5 s"
+     },
+     {
+      "solver": "simulated_annealing",
+      "factor_per_qubit": 1.1097089548285368,
+      "sizes": "8-14",
+      "time_at_max": "1.5 s"
+     },
+     {
+      "solver": "warm-p3",
+      "factor_per_qubit": 1.246157572834637,
+      "sizes": "8-14",
+      "time_at_max": "6.7 s"
+     }
+    ],
+    "ratio_at_largest": {
+     "cpsat": {
+      "n": 14,
+      "ratio": 1.0
+     },
+     "greedy": {
+      "n": 14,
+      "ratio": 1.0
+     },
+     "qaoa-p3": {
+      "n": 14,
+      "ratio": 0.5504893991405266
+     },
+     "simulated_annealing": {
+      "n": 14,
+      "ratio": 1.0
+     },
+     "warm-p3": {
+      "n": 14,
+      "ratio": 0.5599534934693209
+     }
+    }
+   },
+   "figures": [
+    "e3b_expected_ratio_vs_n.png",
+    "e3b_success_probability_vs_n.png",
+    "e3b_wall_time_s_vs_n.png"
+   ],
+   "caveats": [
+    "QAOA wall time is classical simulation time, not quantum-hardware time; it measures the cost of this study, not of a quantum computer."
+   ]
+  },
+  "E4": {
+   "title": "Optimizer and initialization",
+   "status": "ok",
+   "summary": "Best combination: L-BFGS-B-linear_ramp (success 1.6% [1.0%, 2.3%]); significantly better than COBYLA-linear_ramp: COBYLA-interp, L-BFGS-B-interp, L-BFGS-B-linear_ramp, L-BFGS-B-random.",
+   "setup": {
+    "runs": 448,
+    "ok": 448,
+    "failed": 0,
+    "instances": 16,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "aed8ea3da7dc1b8d",
+    "elapsed_s": 594.7,
+    "results_dir": "optimizer_study-quick-aed8ea3d",
+    "sizes": [
+     10,
+     12
+    ]
+   },
+   "numbers": {
+    "best_success_probability": {
+     "label": "L-BFGS-B-linear_ramp",
+     "mean": 0.01563682423911706,
+     "ci": [
+      0.009747150228046512,
+      0.0225301399271075
+     ]
+    },
+    "best_expected_ratio": {
+     "label": "L-BFGS-B-linear_ramp",
+     "mean": 0.6129553964730334,
+     "ci": [
+      0.5748230582297195,
+      0.6526522657351318
+     ]
+    }
+   },
+   "figures": [
+    "e4_success_probability.png",
+    "e4_expected_ratio.png",
+    "e4_n_evals.png"
+   ],
+   "caveats": [
+    "SPSA is designed for noisy objectives; on the exact simulator gradient-free COBYLA and gradient-based L-BFGS-B are expected to do well."
+   ]
+  },
+  "E5": {
+   "title": "Real vs random structure",
+   "status": "ok",
+   "summary": "Real vs random graphs at equal size - success probability: not clearly different from any control; expected approximation ratio: real is higher than barabasi-albert and lower than regular (others not clearly different). Real conflict graphs are more clustered (clustering 0.58 vs 0.20-0.51 for the controls).",
+   "setup": {
+    "runs": 960,
+    "ok": 960,
+    "failed": 0,
+    "instances": 96,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "5ba89bb77be83b33",
+    "elapsed_s": 412.8,
+    "results_dir": "real_vs_random-quick-5ba89bb7",
+    "sizes": [
+     8,
+     10,
+     12
+    ]
+   },
+   "numbers": {
+    "real_minus_control": {
+     "synthetic:barabasi_albert": {
+      "success_probability": {
+       "mean": 0.004081597337615385,
+       "ci_low": -0.002418729254396182,
+       "ci_high": 0.011553540126541133,
+       "n_instances": 24,
+       "frac_a_better": NaN,
+       "significant": false
+      },
+      "expected_ratio": {
+       "mean": 0.06338242503746766,
+       "ci_low": 0.025456639133695225,
+       "ci_high": 0.10467429456295763,
+       "n_instances": 24,
+       "frac_a_better": NaN,
+       "significant": true
+      }
+     },
+     "synthetic:erdos_renyi": {
+      "success_probability": {
+       "mean": -0.010021899482887935,
+       "ci_low": -0.029963525693879518,
+       "ci_high": 0.0045372506190701385,
+       "n_instances": 24,
+       "frac_a_better": NaN,
+       "significant": false
+      },
+      "expected_ratio": {
+       "mean": 0.019029011405779284,
+       "ci_low": -0.01309988324519922,
+       "ci_high": 0.052621673932201865,
+       "n_instances": 24,
+       "frac_a_better": NaN,
+       "significant": false
+      }
+     },
+     "synthetic:regular": {
+      "success_probability": {
+       "mean": 0.001606486704859798,
+       "ci_low": -0.005551495498798586,
+       "ci_high": 0.00963784217265694,
+       "n_instances": 24,
+       "frac_a_better": NaN,
+       "significant": false
+      },
+      "expected_ratio": {
+       "mean": -0.04518409440986304,
+       "ci_low": -0.07633961891664111,
+       "ci_high": -0.01499941746758557,
+       "n_instances": 24,
+       "frac_a_better": NaN,
+       "significant": true
+      }
+     }
+    },
+    "structure": [
+     {
+      "source": "p1",
+      "density": 0.4459475,
+      "mean_degree": 3.9305583333333334,
+      "degree_cv": 0.4461291666666667,
+      "clustering": 0.5838,
+      "components": 1.0,
+      "weight_cv": 0.12014166666666666
+     },
+     {
+      "source": "synthetic:barabasi_albert",
+      "density": 0.36238566666666666,
+      "mean_degree": 3.177766666666667,
+      "degree_cv": 0.5225791666666667,
+      "clustering": 0.5149791666666667,
+      "components": 1.0,
+      "weight_cv": 0.4789041666666667
+     },
+     {
+      "source": "synthetic:erdos_renyi",
+      "density": 0.2911735833333333,
+      "mean_degree": 2.6000041666666664,
+      "degree_cv": 0.44578749999999995,
+      "clustering": 0.235175,
+      "components": 1.4583333333333333,
+      "weight_cv": 0.4789041666666667
+     },
+     {
+      "source": "synthetic:regular",
+      "density": 0.34487699999999993,
+      "mean_degree": 3.0,
+      "degree_cv": 0.0,
+      "clustering": 0.19617916666666668,
+      "components": 1.0,
+      "weight_cv": 0.4789041666666667
+     }
+    ]
+   },
+   "figures": [
+    "e5_success_probability_by_source.png",
+    "e5_expected_ratio_by_source.png"
+   ],
+   "caveats": [
+    "Real instances differ from the controls in more than topology: P1 costs are near-uniform (low weight variation) while the controls use uniform random weights; see the structure table."
+   ]
+  },
+  "E6": {
+   "title": "Noise",
+   "status": "ok",
+   "summary": "Noise: n=6: ideal success 8.0%; halved at two-qubit error 0.05; FakeBrisbane model 6.3%. n=8: ideal success 2.7%; halved at two-qubit error 0.02; FakeBrisbane model 1.7%.",
+   "setup": {
+    "runs": 352,
+    "ok": 352,
+    "failed": 0,
+    "instances": 16,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "a582f77defbb1fb1",
+    "elapsed_s": 2440.8,
+    "results_dir": "noise_study-quick-a582f77d",
+    "sizes": [
+     6,
+     8
+    ]
+   },
+   "numbers": {
+    "by_size": {
+     "6": {
+      "ideal_success": 0.07953414199529636,
+      "half_success_p2": 0.05,
+      "device_success": 0.06289583333333333
+     },
+     "8": {
+      "ideal_success": 0.026506157474885737,
+      "half_success_p2": 0.02,
+      "device_success": 0.017281249999999998
+     }
+    }
+   },
+   "figures": [
+    "e6_success_probability_vs_noise.png",
+    "e6_feasibility_rate_vs_noise.png",
+    "e6_expected_ratio_vs_noise.png"
+   ],
+   "caveats": [
+    "Noisy runs optimize with SPSA on sampled energies (2000 shots) and a smaller iteration budget than the ideal reference, so part of the gap is optimizer noise, not only state degradation."
+   ]
+  },
+  "E7": {
+   "title": "Hardware sanity check",
+   "status": "ok",
+   "summary": "Dry run on local fake devices: the device keeps 69.8% of the ideal success probability on average; total-variation distance noisy-sim vs device 0.000, ideal vs device 0.212.",
+   "setup": {
+    "runs": 18,
+    "instances": 3,
+    "devices": [
+     "fake_brisbane",
+     "fake_torino"
+    ],
+    "mode": [
+     "dry run"
+    ]
+   },
+   "numbers": {
+    "rows": [
+     {
+      "instance": "inst_3cebefc8e746",
+      "source": "p1",
+      "n": 6,
+      "device": "fake_brisbane",
+      "mode": "dry run",
+      "ideal": 0.0804961209529874,
+      "noisy_sim": 0.06725,
+      "device_success": 0.06725,
+      "device_ratio": 1.0,
+      "tv_sim_dev": 0.0,
+      "tv_ideal_dev": 0.1435252969471494,
+      "two_q": null
+     },
+     {
+      "instance": "inst_3cebefc8e746",
+      "source": "p1",
+      "n": 6,
+      "device": "fake_torino",
+      "mode": "dry run",
+      "ideal": 0.0804961209529874,
+      "noisy_sim": 0.066,
+      "device_success": 0.066,
+      "device_ratio": 1.0,
+      "tv_sim_dev": 0.0,
+      "tv_ideal_dev": 0.13660236545083793,
+      "two_q": null
+     },
+     {
+      "instance": "inst_d9dc14530222",
+      "source": "p1",
+      "n": 6,
+      "device": "fake_brisbane",
+      "mode": "dry run",
+      "ideal": 0.12278256398994614,
+      "noisy_sim": 0.09525,
+      "device_success": 0.09525,
+      "device_ratio": 1.0,
+      "tv_sim_dev": 0.0,
+      "tv_ideal_dev": 0.1191059564924784,
+      "two_q": null
+     },
+     {
+      "instance": "inst_d9dc14530222",
+      "source": "p1",
+      "n": 6,
+      "device": "fake_torino",
+      "mode": "dry run",
+      "ideal": 0.12278256398994614,
+      "noisy_sim": 0.0975,
+      "device_success": 0.0975,
+      "device_ratio": 1.0,
+      "tv_sim_dev": 0.0,
+      "tv_ideal_dev": 0.12809767127589147,
+      "two_q": null
+     },
+     {
+      "instance": "inst_e0d02c31f840",
+      "source": "p2",
+      "n": 8,
+      "device": "fake_brisbane",
+      "mode": "dry run",
+      "ideal": 0.15767736035064472,
+      "noisy_sim": 0.0655,
+      "device_success": 0.0655,
+      "device_ratio": 1.0,
+      "tv_sim_dev": 0.00012499999999999968,
+      "tv_ideal_dev": 0.42045739921416797,
+      "two_q": null
+     },
+     {
+      "instance": "inst_e0d02c31f840",
+      "source": "p2",
+      "n": 8,
+      "device": "fake_torino",
+      "mode": "dry run",
+      "ideal": 0.15767736035064472,
+      "noisy_sim": 0.086,
+      "device_success": 0.086,
+      "device_ratio": 1.0,
+      "tv_sim_dev": 0.0,
+      "tv_ideal_dev": 0.3241288791216492,
+      "two_q": null
+     }
+    ],
+    "mean_tv_sim_device": 2.083333333333328e-05,
+    "mean_tv_ideal_device": 0.21198626141702906,
+    "success_retention": 0.697671726145949
+   },
+   "figures": [
+    "e7_success_by_backend.png"
+   ],
+   "caveats": [
+    "Dry run: the 'device' is the local fake twin with the same noise model as the noisy simulation, so TV(sim, device) only measures shot noise. Run `python scripts/ibm_run.py --real --device ibm_brisbane` (or `make experiments-hardware`) with IBM_QUANTUM_TOKEN set for the real comparison."
+   ]
+  },
+  "E8": {
+   "title": "Penalty sensitivity",
+   "status": "ok",
+   "summary": "QAOA success probability peaks at multiplier 0.9 (12.7% [10.1%, 15.9%]). QAOA's feasible probability mass rises with the multiplier, from 18.5% at x0.5 to 96.7% at x8.",
+   "setup": {
+    "runs": 1176,
+    "ok": 1176,
+    "failed": 0,
+    "instances": 168,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "config_hash": "245308516567e641",
+    "elapsed_s": 324.0,
+    "results_dir": "penalty_sweep-quick-24530851",
+    "sizes": [
+     8,
+     10
+    ]
+   },
+   "numbers": {
+    "qaoa_best_multiplier": 0.9,
+    "qaoa_success_by_multiplier": [
+     {
+      "mult": 0.5,
+      "mean": 0.11244025513418145,
+      "ci_low": 0.07524243382926461,
+      "ci_high": 0.15334698512289263,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 0.9,
+      "mean": 0.12680093854834376,
+      "ci_low": 0.10054248262303868,
+      "ci_high": 0.15867617278126453,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 1.1,
+      "mean": 0.10118271113915082,
+      "ci_low": 0.07671481031028302,
+      "ci_high": 0.1291599923691728,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 1.5,
+      "mean": 0.05868770818094216,
+      "ci_low": 0.041637892876189055,
+      "ci_high": 0.07947373689915359,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 2.0,
+      "mean": 0.031592575649126514,
+      "ci_low": 0.02164894595996907,
+      "ci_high": 0.044208234164786996,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 4.0,
+      "mean": 0.010481354773675094,
+      "ci_low": 0.007418539550334805,
+      "ci_high": 0.014133946341943112,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 8.0,
+      "mean": 0.005871254806433783,
+      "ci_low": 0.0044005404978313305,
+      "ci_high": 0.007500640169659134,
+      "n_instances": 24,
+      "n_runs": 72
+     }
+    ],
+    "qaoa_feasible_mass_by_multiplier": [
+     {
+      "mult": 0.5,
+      "mean": 0.18486257064576592,
+      "ci_low": 0.13801761099196783,
+      "ci_high": 0.23220267468055772,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 0.9,
+      "mean": 0.589837872785119,
+      "ci_low": 0.5349733355406406,
+      "ci_high": 0.6372797199693938,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 1.1,
+      "mean": 0.7213374818519455,
+      "ci_low": 0.6831423649731421,
+      "ci_high": 0.7594624532887165,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 1.5,
+      "mean": 0.8302274332272752,
+      "ci_low": 0.80973389226988,
+      "ci_high": 0.8508793061621892,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 2.0,
+      "mean": 0.8955572947232362,
+      "ci_low": 0.8789907652539264,
+      "ci_high": 0.912036893215539,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 4.0,
+      "mean": 0.9509087616872094,
+      "ci_low": 0.9415394213104521,
+      "ci_high": 0.9590022110718575,
+      "n_instances": 24,
+      "n_runs": 72
+     },
+     {
+      "mult": 8.0,
+      "mean": 0.9673200254867417,
+      "ci_low": 0.9608579908562859,
+      "ci_high": 0.9736977677997615,
+      "n_instances": 24,
+      "n_runs": 72
+     }
+    ]
+   },
+   "figures": [
+    "e8_feasible_vs_penalty.png",
+    "e8_success_probability_vs_penalty.png",
+    "e8_feasibility_rate_vs_penalty.png",
+    "e8_expected_ratio_vs_penalty.png"
+   ],
+   "caveats": [
+    "The QUBO optimum equals the constrained optimum only for multipliers > 1 (penalty above the largest weight); below it the QUBO can prefer infeasible assignments."
+   ]
+  }
+ }
+}
