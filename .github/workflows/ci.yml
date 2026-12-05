@@ -54,6 +54,8 @@ jobs:
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      - name: API types match the backend OpenAPI snapshot
+        run: pnpm gen:api && git diff --exit-code src/api/schema.d.ts
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build

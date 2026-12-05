@@ -174,6 +174,19 @@ Shipped experiments cover E1 (depth), E2 (variants), E3 (scaling, P1 and P2), E4
 (optimizers), E5 (real vs random graphs), E6 (noise) and E8 (penalty). Results go to
 `results/<name>-<hash>/` with a manifest of library versions and the git commit.
 
+## API
+
+`make dev-backend` serves the FastAPI app on :8000 (Swagger UI at `/docs`). REST lives
+under `/api/v1` (data, orbits, instances, runs, benchmarks), live progress under
+`/ws/runs/{id}` and `/ws/benchmarks/{id}`. Runs execute asynchronously in a process pool
+with hard timeouts and real cancellation; errors are RFC 7807 problem+json. Set `API_KEY`
+to protect write endpoints. See [docs/api.md](docs/api.md).
+
+```bash
+curl -s -X POST localhost:8000/api/v1/instances -H 'content-type: application/json'   -d '{"spec": {"source": "synthetic", "n": 8}}'
+curl -s -X POST localhost:8000/api/v1/runs -H 'content-type: application/json'   -d '{"instance_id": "<id>", "solver": "qaoa", "config": {"p": 2}}'
+```
+
 ## Layout
 
 ```
