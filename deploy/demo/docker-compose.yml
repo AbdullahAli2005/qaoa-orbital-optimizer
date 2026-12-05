@@ -1,0 +1,26 @@
+# Read-only demo serving precomputed results (R-04).
+#
+#   make library && make experiments PROFILE=full     # or quick: produces ./results
+#   docker compose -f deploy/demo/docker-compose.yml up --build
+#   open http://localhost:8080
+#
+# The database is built once from results/suite-$DEMO_PROFILE on first start and kept in
+# the demo-data volume. To reseed after new results: docker compose ... down -v && up.
+services:
+  demo:
+    build:
+      context: ../..
+      dockerfile: deploy/demo/Dockerfile
+    image: qaoa-orbital-demo
+    ports:
+      - "${DEMO_PORT:-8080}:8080"
+    environment:
+      DEMO_PROFILE: ${DEMO_PROFILE:-full}
+      LOG_LEVEL: INFO
+    volumes:
+      - ../../results:/repo/results:ro
+      - demo-data:/repo/data/demo
+    restart: unless-stopped
+
+volumes:
+  demo-data:
