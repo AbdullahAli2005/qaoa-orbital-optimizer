@@ -5,6 +5,10 @@
  *
  * Run it on a machine with a browser (e.g. a GitHub Codespace), NOT the dev machine:
  *
+ *   # once, from the repo root: make the committed Starlink sample visible to the app
+ *   mkdir -p data/snapshots/celestrak/2026-10-18
+ *   cp -r backend/tests/fixtures/snapshots/celestrak/2026-10-18/starlink-shell-sample data/snapshots/celestrak/2026-10-18/
+ *
  *   cd frontend
  *   npx playwright install --with-deps chromium     # once
  *   node scripts/record-demo.mjs                   # app must already run (make dev)
@@ -165,9 +169,13 @@ const SCENES = [
       await page.locator("canvas").first().waitFor({ timeout: 60_000 });
       await pause(page, 2000);
       await caption(page, "Screen the snapshot for close approaches (conjunctions)");
+      await typeInto(page, "#orb-h", 24);
+      await typeInto(page, "#orb-km", 25);
       await click(page, page.getByRole("button", { name: /Screen conjunctions/ }));
       const firstRow = page.locator("table tbody tr").first();
-      await firstRow.waitFor({ timeout: 120_000 });
+      const empty = page.getByText("No close approaches");
+      await firstRow.or(empty).first().waitFor({ timeout: 120_000 });
+      if (!(await firstRow.isVisible())) throw new Error("screening found no conjunctions in this snapshot (copy the Starlink sample into data/snapshots, see the header of this script)");
       await pause(page, 1200);
       await caption(page, "Pick the highest-risk event: time jumps to closest approach");
       await click(page, firstRow, { wait: 2500 });
@@ -192,16 +200,33 @@ const SCENES = [
       const realTab = page.getByRole("tab", { name: /P1 · real conjunctions/ });
       await click(page, realTab);
       const submit = page.getByRole("button", { name: /Create instance/ });
-      if (await submit.isDisabled()) {
-        log("  no element snapshot for P1; using a synthetic graph");
+      const synthetic = async () => {
         await click(page, page.getByRole("tab", { name: /Synthetic/ }));
         await typeInto(page, "#n", 12);
+        await click(page, submit, { wait: 200 });
+        await page.waitForURL(/\/instances\/[^/]+$/, { timeout: 60_000 });
+      };
+      if (await submit.isDisabled()) {
+        log("  no element snapshot for P1; using a synthetic graph");
+        await synthetic();
       } else {
         await selectByLabel(page, "#snap", /starlink/i);
+        await typeInto(page, "#win", 72);
+        await typeInto(page, "#km", 25);
         await typeInto(page, "#tq", 12);
+        await click(page, submit, { wait: 200 });
+        // Either we land on the new instance, or the form shows an error (e.g. too few conjunctions).
+        const dialog = page.getByRole("dialog");
+        const error = dialog.locator('[role="alert"]');
+        await Promise.race([
+          page.waitForURL(/\/instances\/[^/]+$/, { timeout: 180_000 }),
+          error.first().waitFor({ timeout: 180_000 }),
+        ]);
+        if (!/\/instances\/[^/]+$/.test(new URL(page.url()).pathname)) {
+          log(`  P1 creation failed (${(await error.first().textContent().catch(() => ""))?.trim()}); using a synthetic graph`);
+          await synthetic();
+        }
       }
-      await click(page, submit, { wait: 200 });
-      await page.waitForURL(/\/instances\/[^/]+$/, { timeout: 120_000 });
       state.instanceId = new URL(page.url()).pathname.split("/").pop();
       await page.locator("svg[aria-label^='Graph with']").waitFor({ timeout: 60_000 });
       await caption(page, "Conflict graph: nodes are satellites, edges are predicted conjunctions");
