@@ -22,6 +22,8 @@ docs/findings/**/figures/*.svg
 
 # Local databases
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
 

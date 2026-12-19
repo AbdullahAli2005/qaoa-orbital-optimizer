@@ -1,8 +1,8 @@
-# Hugging Face Space (Docker SDK) for the read-only demo.
+# Hosted read-only demo (Render, Koyeb, Cloud Run, any Docker host).
 #
 # Unlike deploy/demo, the experiment results are baked into the image and the database is
-# seeded at build time, because a Space cannot mount a host folder. The build context is the
-# folder produced by deploy/huggingface/prepare.sh (a copy of the repo plus results/), where
+# seeded at build time, because free hosts cannot mount a host folder. The build context is the
+# folder produced by deploy/render/prepare.sh (a copy of the repo plus results/), where
 # this file is the top-level Dockerfile.
 
 # --- 1. frontend build -------------------------------------------------------------
@@ -49,12 +49,13 @@ COPY results /repo/results
 RUN mkdir -p /repo/data/demo \
     && READ_ONLY=false python -m cli bench suite seed-demo --profile "${DEMO_PROFILE}"
 
-# Spaces run the container as uid 1000; it needs to own the database and data folders.
+# Runs as an unprivileged user (uid 1000), which needs to own the database and data folders.
 RUN useradd -m -u 1000 user && chown -R user:user /repo/data /repo/results
 USER user
 ENV HOME=/home/user \
     READ_ONLY=true \
     PORT=7860
 
+# Hosts such as Render set PORT themselves; 7860 is only the default.
 EXPOSE 7860
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]

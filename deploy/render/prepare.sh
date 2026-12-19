@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Assemble a Hugging Face Space folder: the committed repo + your results/ + the Space
-# Dockerfile and README header. Upload the folder afterwards (see deploy/huggingface/README.md).
+# Assemble the Docker build folder for the hosted read-only demo: the committed repo at HEAD
+# + your results/ for one profile + deploy/render/Dockerfile. Build and push it afterwards
+# (see deploy/render/README.md).
 #
-#   bash deploy/huggingface/prepare.sh [quick|full] [output-dir]
+#   bash deploy/render/prepare.sh [quick|full] [output-dir]
 set -euo pipefail
 
 PROFILE="${1:-quick}"
-OUT="${2:-build/hf-space}"
+OUT="${2:-build/render}"
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
@@ -15,8 +16,8 @@ if [ ! -f "results/suite-${PROFILE}/suite.json" ]; then
   echo "Run 'make experiments PROFILE=${PROFILE}' first, or copy your results/ folder here." >&2
   exit 1
 fi
-if [ -n "$(git status --porcelain -- backend frontend configs deploy/huggingface)" ]; then
-  echo "note: uncommitted changes in backend/frontend/configs are NOT included (the Space uses HEAD)." >&2
+if [ -n "$(git status --porcelain -- backend frontend configs)" ]; then
+  echo "note: uncommitted changes in backend/frontend/configs are NOT included (the image uses HEAD)." >&2
 fi
 
 echo "==> assembling ${OUT} (profile: ${PROFILE})"
@@ -25,8 +26,6 @@ mkdir -p "$OUT"
 
 # 1. The committed source tree at HEAD (no node_modules, venvs or local data).
 git archive --format=tar HEAD | tar -x -C "$OUT"
-# Keep the Space's own .gitattributes (it holds the large-file rules); drop CI config.
-rm -rf "$OUT/.gitattributes" "$OUT/.github"
 
 # 2. Results for the chosen profile: the suite index plus every experiment folder it lists.
 mkdir -p "$OUT/results"
@@ -51,9 +50,8 @@ for exp in index.get("experiments", {}).values():
 print(f"    copied {copied} experiment folders")
 PY
 
-# 3. Space Dockerfile (profile baked in) and README with the Space metadata header.
-sed "s/^ARG DEMO_PROFILE=.*/ARG DEMO_PROFILE=${PROFILE}/" deploy/huggingface/Dockerfile > "$OUT/Dockerfile"
-cat deploy/huggingface/space-header.md README.md > "$OUT/README.md"
+# 3. The Dockerfile, with the profile baked in.
+sed "s/^ARG DEMO_PROFILE=.*/ARG DEMO_PROFILE=${PROFILE}/" deploy/render/Dockerfile > "$OUT/Dockerfile"
 
 echo "==> done: $(du -sh "$OUT" | cut -f1) in ${OUT}"
-echo "Next: hf upload <your-username>/<space-name> ${OUT} . --repo-type space"
+echo "Next: docker build -t <dockerhub-user>/qaoa-orbital-demo:latest ${OUT} && docker push <dockerhub-user>/qaoa-orbital-demo:latest"
