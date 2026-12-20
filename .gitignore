@@ -75,3 +75,6 @@ desktop.ini
 
 # demo recorder scratch (frontend/scripts/record-demo.mjs)
 docs/media/.rec-*/
+
+# Internal planning notes (kept locally, not published)
+docs/demo-video.md

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automated demo-video recorder (R-07). Follows the shot list in docs/demo-video.md and saves a
+ * Automated demo-video recorder. Walks through the main pages of the app and saves a
  * 1440x900 .webm with a visible cursor, click ripples and captions.
  *
  * Run it on a machine with a browser (e.g. a GitHub Codespace), NOT the dev machine:

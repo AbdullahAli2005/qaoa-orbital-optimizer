@@ -37,7 +37,7 @@ dependencies = [
     "spiceypy>=6.0",
     # Classical solvers
     "ortools>=9.10",
-    "pulp>=2.8,<4",  # 4.x no longer bundles the CBC binary (see decision log)
+    "pulp>=2.8,<4",  # 4.x no longer bundles the CBC binary
     "dwave-neal>=0.6",
 ]
 

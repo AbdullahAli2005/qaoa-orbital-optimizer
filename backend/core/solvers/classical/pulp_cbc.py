@@ -3,7 +3,7 @@
 Uses the stable CBC 2.10.3 binary bundled with PuLP 3.x, so no system install is needed.
 PuLP 4 removed the bundled binary and rewrote its result API; its replacement
 (``pulp[cbc]`` → ``cbcbox``) currently ships a CBC "Devel (unstable)" build, so this project
-stays on PuLP 3.x for reproducible baselines (see the decision log). PuLP 3.3 emits
+stays on PuLP 3.x for reproducible baselines. PuLP 3.3 emits
 deprecation warnings about that future change; they are silenced here. CBC is a branch-and-cut MILP solver: a different algorithmic
 family from CP-SAT, which makes agreement between the two a meaningful cross-check.
 

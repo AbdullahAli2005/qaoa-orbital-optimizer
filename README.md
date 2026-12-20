@@ -16,7 +16,7 @@ experiments, a web dashboard and an API.
 | **P2** Docking port / time-slot scheduling | Weighted maximum independent set | one per (vehicle, port, slot) option |
 
 > A benchmark study, not a claim of quantum advantage, and not an operational
-> conjunction-assessment tool. See [Limitations](#limitations).
+> conjunction-assessment tool.
 
 ![Architecture](docs/diagrams/architecture.svg)
 
@@ -191,20 +191,7 @@ curl -s -X POST localhost:8000/api/v1/runs -H 'content-type: application/json' \
 
 React 18 + TypeScript + Vite, with TanStack Query, a typed client generated from OpenAPI,
 Recharts plus hand-written SVG, and Three.js with satellite.js for in-browser SGP4. See
-[docs/frontend.md](docs/frontend.md). A shot list for a demo recording is in
-[docs/demo-video.md](docs/demo-video.md).
-
-## Limitations
-
-- Public TLEs (km-level, no covariance) build realistic conflict graphs, not maneuver
-  decisions. Collision probability uses an assumed covariance and is illustrative.
-- The P2 port model is illustrative and its visiting vehicles are synthetic.
-- QAOA is simulated up to 20 qubits, where CP-SAT finds proven optima in milliseconds. QAOA
-  wall time is simulation time.
-- Results depend on fixed optimizer budgets and simple initializations. The quick profile is
-  preliminary.
-
-Full list: [docs/limitations.md](docs/limitations.md).
+[docs/frontend.md](docs/frontend.md).
 
 ## Documentation
 
